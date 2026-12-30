@@ -1,0 +1,33 @@
+<section class="pm-part" id="pm-properties" aria-labelledby="pm-properties-title">
+      
+      <div class="pm-outcomes">
+        <article><span class="pm-stage">Make it</span><h4>Fabrication yield</h4><p>Cutting, thinning, handling, and assembly impose local stresses. Strength and flaw tolerance help determine whether a component survives processing.</p><span class="pm-property-line">Strength · toughness · processability</span></article>
+        <article><span class="pm-stage">Keep it working</span><h4>Operational stability</h4><p>Thermal expansion and repeated mechanical loads can damage the semiconductor or its contacts. Stable operation requires both structural and functional integrity.</p><span class="pm-property-line">Elastic limits · cracks · fatigue</span></article>
+        <article><span class="pm-stage">Put it to use</span><h4>Application space</h4><p>A rigid package, a skin-mounted sensor, and a formed foil need different responses: dimensional stability, reversible bending, or permanent shape change.</p><span class="pm-property-line">Stiffness · flexibility · plasticity</span></article>
+      </div>
+
+      <div class="pm-curve-heading"><p class="section-kicker">A common language</p><h4>Read the stress–strain curve.</h4><p>The curve separates how easily a material deforms, how much stress it supports, and whether that deformation is recoverable.</p></div>
+      <div class="pm-curve-layout">
+        <figure class="te-figure pm-paper-figure">
+          <button class="te-figure-button" type="button" aria-label="Enlarge: Mechanical responses from the InfoMat review" data-te-figure="{{root}}assets/research/infomat-2021-stress-strain.png" data-figure-title="Mechanical response: stress–strain curves" data-figure-caption="Heyang Chen et al., InfoMat 3, 22–35 (2021), Figure 1A. Panel cropped from the supplied review; curves, labels, and colors are unchanged. Schematic material classes, not measured semiconductor data. © 2020 The Authors. DOI: 10.1002/inf2.12149.">
+            <img src="{{root}}assets/research/infomat-2021-stress-strain.png" width="882" height="728" alt="Figure 1A compares brittle ceramic, low-carbon steel, plastic semicrystalline polymer, and elastomeric polymer stress–strain curves. It labels Young’s modulus, elastic limit, yield strength, and ultimate strength." loading="lazy" decoding="async" />
+            <span class="pm-enlarge" aria-hidden="true">View figure ↗</span>
+          </button>
+          <figcaption>From my <a href="https://doi.org/10.1002/inf2.12149" target="_blank" rel="noopener">InfoMat review (2021), Fig. 1A</a>. Schematic responses; panel cropped from the original figure.</figcaption>
+        </figure>
+        <dl class="pm-glossary">
+          <div><dt><span class="pm-math"><var>E</var></span> Stiffness / Young’s modulus</dt><dd>The initial linear slope, <span class="pm-math"><var>E</var> = d<var>σ</var>/d<var>ε</var></span>. A larger modulus means more stress is needed for the same small elastic strain.</dd></div>
+          <div><dt><span class="pm-math"><var>σ</var><sub>el</sub></span> Elastic limit</dt><dd>The greatest stress that leaves no permanent strain after unloading. The usable elastic strain also depends on the modulus.</dd></div>
+          <div><dt><span class="pm-math"><var>σ</var><sub>y</sub> · <var>σ</var><sub>UTS</sub></span> Strength</dt><dd>Yield strength marks a defined onset of plastic flow; ultimate tensile strength is the peak engineering tensile stress. A high strength does not by itself imply high ductility.</dd></div>
+          <div><dt><span class="pm-math"><var>ε</var><sub>p</sub></span> Plasticity &amp; ductility</dt><dd>Plasticity leaves permanent deformation after unloading. Ductility describes tensile plastic deformation; large compression strain alone does not establish it.</dd></div>
+        </dl>
+      </div>
+      <div class="pm-toughness">
+        <div><p class="pm-stage">Energy absorption</p><h4>Toughness</h4><p>The area under a uniaxial stress–strain curve up to fracture represents absorbed energy per unit volume. Both the sustained stress and the available strain matter.</p></div>
+        <div><p class="pm-stage">Crack resistance</p><h4>Fracture toughness</h4><p>Resistance to the growth of an existing crack is a separate property. <span class="pm-math"><var>K</var><sub>IC</sub></span> (MPa m<sup>1/2</sup>) requires a suitable fracture test; it cannot be read directly from this curve.</p></div>
+      </div>
+      <p class="pt-note">Material properties set part of the operating window. Defects, specimen size, loading mode, interfaces, and temperature also affect fabrication yield and device reliability.</p>
+    </section>
+<section class="pt-references" id="references" aria-labelledby="refs-title"><div class="pt-reference-heading"><h3 id="refs-title" tabindex="-1">References</h3></div><ol class="pt-ref-list">
+<li id="ref-1" tabindex="-1" class="pt-ref-own"><span class="pt-ref-number">[1]</span><p><strong>Heyang Chen et al.</strong> <a href="https://doi.org/10.1002/inf2.12149" target="_blank" rel="noopener">Room-temperature plastic inorganic semiconductors for flexible and deformable electronics.</a> <cite>InfoMat 3, 22–35 (2021).</cite> Figure 1A and Sections 2–3.</p></li>
+</ol></section>

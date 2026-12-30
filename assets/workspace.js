@@ -6,11 +6,12 @@
  * and the exit-code-2 checklists the tools print when a physical constant is missing. */
 (() => {
   "use strict";
+  const ROOT = document.currentScript.src.replace(/assets\/workspace\.js.*$/, "");
   const page = document.getElementById("agent-workspace");
   if (!page) return;
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const FIG = "assets/workspace/v15/";
+  const FIG = `${ROOT}assets/workspace/v15/`;
   const TE = "data/demo/thermoelectric_property/{1,2,3,4,5}.csv";
   const CU = "data/demo/spb_fitting/Cu2Se";
   const PHYS = "data/demo/physics_fitting";
@@ -433,31 +434,41 @@
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
   /* ---------- Console ---------- */
-  const consoleEl = page.querySelector("[data-ws-console]");
-  const term = page.querySelector("[data-ws-term]");
-  const history = page.querySelector("[data-ws-history]");
-  const typed = page.querySelector("[data-ws-typed]");
-  const inputPs = page.querySelector(".ws-term-input .ws-ps");
-  const termTitle = page.querySelector("[data-ws-term-title]");
-  const stage = page.querySelector("[data-ws-stage]");
-  const empty = page.querySelector("[data-ws-empty]");
-  const chipBox = page.querySelector("[data-ws-chips]");
-  const pauseBtn = page.querySelector("[data-ws-pause]");
-  const board = page.querySelector("[data-ws-board]");
-  const modeBtns = Array.from(page.querySelectorAll("[data-ws-mode] button"));
-  const modeDesc = page.querySelector("[data-ws-mode-desc]");
-  const agentNote = page.querySelector("[data-ws-agent-note]");
+  // Each article shows one part of the workspace. Articles without the console get a
+  // detached copy of its markup, so the shared code below runs unchanged and draws nothing.
+  const hasConsole = Boolean(page.querySelector("[data-ws-console]"));
+  const con = hasConsole ? page : document.createElement("div");
+  if (!hasConsole) {
+    con.innerHTML = `<div data-ws-console><div data-ws-mode></div><p data-ws-mode-desc></p><div data-ws-board></div>
+      <div class="ws-term"><span data-ws-term-title></span><button data-ws-pause></button><div data-ws-term><div data-ws-history></div>
+      <div class="ws-term-input"><span class="ws-ps"></span><span data-ws-typed></span></div></div></div>
+      <div data-ws-stage><p data-ws-empty></p></div><div data-ws-chips></div></div><p data-ws-agent-note></p>`;
+  }
+  const consoleEl = con.querySelector("[data-ws-console]");
+  const term = con.querySelector("[data-ws-term]");
+  const history = con.querySelector("[data-ws-history]");
+  const typed = con.querySelector("[data-ws-typed]");
+  const inputPs = con.querySelector(".ws-term-input .ws-ps");
+  const termTitle = con.querySelector("[data-ws-term-title]");
+  const stage = con.querySelector("[data-ws-stage]");
+  const empty = con.querySelector("[data-ws-empty]");
+  const chipBox = con.querySelector("[data-ws-chips]");
+  const pauseBtn = con.querySelector("[data-ws-pause]");
+  const board = con.querySelector("[data-ws-board]");
+  const modeBtns = Array.from(con.querySelectorAll("[data-ws-mode] button"));
+  const modeDesc = con.querySelector("[data-ws-mode-desc]");
+  const agentNote = con.querySelector("[data-ws-agent-note]");
 
   // Pixel lab cat under the terminal (assets/lab-cat.js).
-  const labCat = window.LabCat ? window.LabCat.mount(page.querySelector(".ws-term")) : { set() {} };
+  const labCat = window.LabCat ? window.LabCat.mount(con.querySelector(".ws-term")) : { set() {} };
 
   const MODES = {
     cli: {
-      desc: "Pick a command. The console types it, the tool logs, and the figure lands. More commands are in the gallery below.",
+      desc: 'Pick a command. The console types it, the tool logs, and the figure lands. More commands are in the <a href="' + (page.dataset.galleryUrl || "#") + '">figure gallery</a>.',
       title: "tedex", ps: "$", empty: "Figures land here.", chips: "Choose a command to run",
     },
     agent: {
-      desc: 'Ask in plain language. The agent loads the skill that fits, runs the same <code>te</code> commands, and stops to ask when a tool exits with code 2. <a href="#agent-workspace" data-ws-jump="ws-skills">The five skills</a>',
+      desc: 'Ask in plain language. The agent loads the skill that fits, runs the same <code>te</code> commands, and stops to ask when a tool exits with code 2. <a href="' + (page.dataset.skillsUrl || "#") + '">The five skills</a>',
       title: "claude · tedex", ps: "›", empty: "Files the agent writes land here.", chips: "Choose a request for the agent",
     },
   };
@@ -840,13 +851,6 @@
     setMode(b.dataset.mode);
     run(0);
   }));
-  modeDesc.addEventListener("click", (e) => {
-    const link = e.target.closest("[data-ws-jump]");
-    if (!link) return;
-    e.preventDefault();
-    document.getElementById(link.dataset.wsJump).scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
-  });
-
   modeDesc.innerHTML = MODES.cli.desc;
   empty.textContent = MODES.cli.empty;
   buildChips();
@@ -924,6 +928,7 @@
   });
 
   /* ---------- Database walkthrough ---------- */
+  if (page.querySelector("[data-ws-tabs]")) {
   const codes = Array.from(page.querySelectorAll(".ws-db-panel .ws-code"));
   const notes = [
     "Excerpt. Excel lock files (~$…) are skipped, and .xlsx is accepted only for LFA files.",
@@ -984,7 +989,10 @@
   }, { rootMargin: "-42% 0px -52% 0px" });
   steps.forEach((s) => stepObserver.observe(s));
 
+  }
+
   /* ---------- Showcase ---------- */
+  if (page.querySelector("[data-ws-case-tabs]")) {
   const caseTabs = page.querySelector("[data-ws-case-tabs]");
   const casePanel = page.querySelector("[data-ws-case-panel]");
   let activeCase = -1;
@@ -1034,11 +1042,19 @@
     if (!reduceMotion) casePanel.animate([{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], { duration: 280, easing: "ease-out" });
   }
   setCase(0);
+  }
 
   /* ---------- Gallery ---------- */
+  const playDemo = (demo) => {
+    setAutoplay(false);
+    setMode("cli");
+    consoleEl.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+    const i = featured.indexOf(demo);
+    if (i >= 0) run(i); else run(-1, demo);
+  };
   const gallery = page.querySelector("[data-ws-gallery]");
   const galleryCards = [];
-  demos.forEach((demo) => {
+  if (gallery) demos.forEach((demo) => {
     [...demo.figs, ...(demo.more || [])].forEach((f) => {
       const card = document.createElement("figure");
       card.className = "ws-gcard";
@@ -1049,14 +1065,11 @@
           <span class="ws-gcard-kicker">${f.kicker}</span>
           <h4>${f.title}</h4>
           <code class="ws-gcard-cmd">${colorCommand(demo.cmd)}</code>
-          <button type="button" class="ws-gcard-run">Run in console <span aria-hidden="true">↑</span></button>
+          <button type="button" class="ws-gcard-run">Run in console <span aria-hidden="true">→</span></button>
         </figcaption>`;
       card.querySelector(".ws-gcard-run").addEventListener("click", () => {
-        setAutoplay(false);
-        setMode("cli");
-        consoleEl.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
-        const i = featured.indexOf(demo);
-        if (i >= 0) run(i); else run(-1, demo);
+        if (hasConsole) playDemo(demo);
+        else window.location.href = `${page.dataset.consoleUrl}#run-${demos.indexOf(demo)}`;
       });
       gallery.appendChild(card);
       galleryCards.push(card);
@@ -1069,6 +1082,10 @@
     filterBtns.forEach((b) => { b.classList.toggle("is-active", b === btn); b.setAttribute("aria-pressed", String(b === btn)); });
     galleryCards.forEach((c) => { c.hidden = f !== "all" && c.dataset.group !== f; });
   }));
+
+  // A gallery card on another page links here with #run-<number>.
+  const asked = hasConsole && /^#run-(\d+)$/.exec(window.location.hash);
+  if (asked && demos[Number(asked[1])]) playDemo(demos[Number(asked[1])]);
 
   /* ---------- Scroll reveals ---------- */
   const revealTargets = page.querySelectorAll(".ws-section-head, .ws-mode-card, .ws-skill, .ws-db-map, .ws-pipe-track, .ws-ag-rules li, .ws-ag-panel, .ws-case, .ws-eng-card, .ws-eng-figure, .ws-gcard");

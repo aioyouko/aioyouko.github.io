@@ -1,0 +1,151 @@
+<!doctype html>
+<!-- Built by site-source/build.py. Edit the files in site-source/ instead of this page. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="What each skill covers, the order they run in, and when the agent stops to ask." />
+    <title>Five skills, one command line | Heyang Chen</title>
+    <link rel="canonical" href="https://aioyouko.github.io/agent-workspace/five-agent-skills/" />
+    <link rel="icon" href="../../favicon.ico?v=2" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../../assets/profile/favicon-32.png?v=2" />
+    <link rel="apple-touch-icon" href="../../assets/profile/apple-touch-icon.png" />
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261230a" />
+    <link rel="stylesheet" href="../../assets/te-dark.css?v=20261230a" />
+    <link rel="stylesheet" href="../../assets/site-theme.css?v=20261230a" />
+    <link rel="stylesheet" href="../../assets/workspace.css?v=20261230a" />
+    <link rel="stylesheet" href="../../assets/cation.css?v=20261230a" />
+    <link rel="stylesheet" href="../../assets/blog.css?v=20261230a" />
+  </head>
+  <body class="">
+    <script>try{var t=localStorage.getItem("te-theme")||localStorage.getItem("tepb-theme");if(t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches)document.body.classList.add("te-dark")}catch(e){}</script>
+    <a class="blog-skip" href="#main">Skip to content</a>
+    <header class="site-header" data-header>
+      <a class="brand" href="../../" aria-label="Heyang Chen homepage"><span class="brand-mark" aria-hidden="true"><img src="../../assets/profile/cat-avatar-popout.png" alt="" width="36" height="48" decoding="async" /></span><span>Heyang Chen</span></a>
+      <nav class="site-nav" aria-label="Primary navigation" data-nav>
+        <a href="../../">Home</a>
+        <a href="../../plastic-te/">Plastic TE Materials</a>
+        <a href="../../te-plotbench/">TE-PlotBench</a>
+        <a href="../../agent-workspace/" aria-current=page class=is-active>Agent Workspace</a>
+        <a href="../../#about">About</a>
+        <a href="../../#contact">Contact</a>
+      </nav>
+      <div class="header-tools">
+        <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode" data-theme-toggle><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.75a7.25 7.25 0 0 0 0 14.5z" fill="currentColor"/></svg></button>
+        <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" data-nav-toggle><span></span><span></span></button>
+      </div>
+    </header>
+    <main id="main">
+<article class="page-view ws-page is-active" id="agent-workspace" data-gallery-url="../../agent-workspace/figure-gallery/" data-skills-url="../../agent-workspace/five-agent-skills/" data-console-url="../../agent-workspace/live-console/"><div class="page-shell ws-shell blog-article">
+<header class="blog-head">
+  <p class="blog-crumb"><a href="../../agent-workspace/">Agent Workspace</a><span aria-hidden="true">/</span>Start here</p>
+  <h1>Five skills, one command line</h1>
+  <p class="blog-dek">What each skill covers, the order they run in, and when the agent stops to ask.</p>
+  <p class="blog-meta">Explainer · 3 min read · Updated November 2026</p>
+</header>
+<p class="blog-intro">TEDEX keeps its domain knowledge in five skills that don't overlap, and an agent loads one only when a request needs it. Every skill routes work through the same <code>te</code> commands, so a figure an agent makes is the figure you would get by typing the command yourself.</p>
+<section class="ws-section ws-skills" id="ws-skills" aria-labelledby="ws-skills-title">
+            <div class="ws-skill-grid">
+              <article class="ws-skill" data-role="workspace">
+                <header><span class="ws-role-dot" aria-hidden="true"></span><h4>te-workspace</h4></header>
+                <p>First-run onboarding, folder mapping, batch and system grouping, instrument and unit conventions.</p>
+                <dl><div><dt>Runs</dt><dd><code>init</code></dd></div></dl>
+                <p class="ws-ag-rule">Confirms folder names and sample prefixes instead of inventing them.</p>
+              </article>
+              <article class="ws-skill" data-role="pipeline">
+                <header><span class="ws-role-dot" aria-hidden="true"></span><h4>te-data-pipeline</h4></header>
+                <p>Raw ZEM and LFA processing, the metadata ledger, batch assessment and Bayesian screening.</p>
+                <dl><div><dt>Runs</dt><dd><code>analyze</code><code>sync</code><code>assess</code><code>bayes</code></dd></div></dl>
+                <p class="ws-ag-rule">Reads density and c<sub>p</sub> from the ledger before comparing samples.</p>
+              </article>
+              <article class="ws-skill" data-role="plotting">
+                <header><span class="ws-role-dot" aria-hidden="true"></span><h4>te-plotting</h4></header>
+                <p>TE property curves, 20+ <code>sciplot</code> chart kinds, JSON recipes, palettes and figure renaming.</p>
+                <dl><div><dt>Runs</dt><dd><code>plot-te</code><code>sciplot</code></dd></div></dl>
+                <p class="ws-ag-rule">Keeps legends inside the axes unless you ask otherwise.</p>
+              </article>
+              <article class="ws-skill" data-role="xrd">
+                <header><span class="ws-role-dot" aria-hidden="true"></span><h4>te-xrd</h4></header>
+                <p>Stacked, zoomed, in-situ, Rietveld, peak-fit and Williamson–Hall layouts, PDF cards and lattice refinement.</p>
+                <dl><div><dt>Runs</dt><dd><code>plot-xrd</code><code>xrd-lattice</code></dd></div></dl>
+                <p class="ws-ag-rule">Uses your reference cards, one below and one above the patterns.</p>
+              </article>
+              <article class="ws-skill" data-role="physics">
+                <header><span class="ws-role-dot" aria-hidden="true"></span><h4>te-physics-models</h4></header>
+                <p>Debye–Callaway, Debye–Einstein, the Debye calculator, SPB, SKB and two-band transport.</p>
+                <dl><div><dt>Runs</dt><dd><code>callaway</code><code>debye-calc</code><code>debye-einstein</code><code>spb</code><code>skb</code><code>two-band</code></dd></div></dl>
+                <p class="ws-ag-rule">Stops at exit 2 when Θ<sub>D</sub>, v<sub>s</sub> or a DOS mass is missing.</p>
+              </article>
+            </div>
+            <ol class="ws-pipe-track" data-ws-pipe>
+              <li><span class="ws-pipe-dot"></span><h4>Initialize</h4><p>Confirm folders, grouping and units once per project.</p><code>init</code><span class="ws-pipe-role" data-role="workspace">te-workspace</span></li>
+              <li><span class="ws-pipe-dot"></span><h4>Sync</h4><p>Raw files and the Markdown ledger become typed JSON records.</p><code>sync metadata · markdown</code><span class="ws-pipe-role" data-role="pipeline">te-data-pipeline</span></li>
+              <li><span class="ws-pipe-dot"></span><h4>Analyze</h4><p>ZEM and LFA aligned into S, σ, κ, PF, <i>zT</i>, Lorenz, κ<sub>L</sub>, µ<sub>W</sub> and B, then ranked.</p><code>analyze · assess · bayes</code><span class="ws-pipe-role" data-role="pipeline">te-data-pipeline</span></li>
+              <li><span class="ws-pipe-dot"></span><h4>Plot</h4><p>TE curves and 20+ general chart kinds from flags or reusable recipes.</p><code>plot-te · sciplot</code><span class="ws-pipe-role" data-role="plotting">te-plotting</span></li>
+              <li><span class="ws-pipe-dot"></span><h4>Characterize</h4><p>Phase checks, in-situ maps, Rietveld profiles, peak fits and lattice parameters.</p><code>plot-xrd · xrd-lattice</code><span class="ws-pipe-role" data-role="xrd">te-xrd</span></li>
+              <li><span class="ws-pipe-dot"></span><h4>Model</h4><p>Phonon scattering, heat capacity and band transport, with uncertainty and correlation reports.</p><code>callaway · spb · skb · two-band</code><span class="ws-pipe-role" data-role="physics">te-physics-models</span></li>
+            </ol>
+            <div class="ws-ag-layout">
+              <ol class="ws-ag-rules">
+                <li>
+                  <h4>Commands first, never one-off scripts</h4>
+                  <p>Agents run <code>te &lt;command&gt; --no-show</code> instead of writing fresh matplotlib or scipy code, so typography, colours, CSV exports and reports stay the same from run to run.</p>
+                </li>
+                <li>
+                  <h4>Exit code 2 means ask</h4>
+                  <p><code>callaway</code>, <code>debye-calc</code> and <code>two-band --mode semimetal</code> stop with a checklist when a constant is missing. The agent asks which set you have and never fills in a Θ<sub>D</sub>, v<sub>s</sub> or effective mass itself.</p>
+                </li>
+                <li>
+                  <h4>Flag what the data can't separate</h4>
+                  <p>Fits write standard errors, 95% confidence intervals and a correlation matrix. At |r| ≥ 0.90 the agent suggests fixing one parameter from SEM, optical, low-<i>T</i> C<sub>p</sub> or DFT data.</p>
+                </li>
+                <li>
+                  <h4>Density before performance</h4>
+                  <p>Before comparing samples of one composition, the agent reads density, c<sub>p</sub> and processing from the ledger. It quotes a relative density only when a theoretical density is known.</p>
+                </li>
+                <li>
+                  <h4>Blank means unknown</h4>
+                  <p>Empty composition or processing fields are checked against the raw files and against you, and are never treated as confirmed conditions.</p>
+                </li>
+              </ol>
+              <div class="ws-ag-panel">
+                <div class="ws-code-window">
+                  <pre class="ws-code ws-code-static" data-lang="sh" data-hl="2-6"><code>$ te callaway data/demo/physics_fitting/paper_demo_kl_4_300K.csv --mechanisms U B PD RES --no-show
+Missing Debye lattice parameters (`--theta-d` and `--vs`).
+Please provide ONE of the following three parameter sets (or ask the user):
+  [Option 1 - Direct]      `--theta-d &lt;K&gt; --vs &lt;m/s&gt;`
+  [Option 2 - Ultrasonic]  `--vl &lt;m/s&gt; --vt &lt;m/s&gt;` plus `--atomic-volume-a3 &lt;A^3&gt;`
+  [Option 3 - Low-T Cp]    `--cp-csv &lt;path&gt;` (or `--cp-beta &lt;mJ/molK^4&gt;`) plus `--atoms-per-fu &lt;N&gt;`
+$ echo $?
+2</code></pre>
+                </div>
+                <div class="ws-code-window">
+                  <pre class="ws-code ws-code-static" data-lang="json" data-hl="2-3,8-10"><code>"fit_metrics": {
+  "r2": 0.9918,
+  "rmse_W_mK": 0.0153,
+  "diagnostics": {
+    "condition_number": 97.4,
+    "parameter_uncertainties": {
+      "rattler_theta_e_k": { "value": 29.52, "std_error": 1.65 } },
+    "collinear_pairs": [
+      { "param_a": "grain_size_nm", "param_b": "rattler_theta_e_k", "r": -0.929 }
+    ]
+  }
+}</code></pre>
+                </div>
+                <p class="ws-code-note">Top: the same fit run without Θ<sub>D</sub> and v<sub>s</sub> in a non-interactive shell (options trimmed). Bottom: an excerpt of <code>*_callaway_summary.json</code> after re-running with <code>--theta-d 146 --vs 1445</code>.</p>
+              </div>
+            </div>
+          </section>
+<nav class="blog-more" aria-label="More in this series"><a class="blog-next" href="../../agent-workspace/install-once/"><span>Previous</span><b>Install the engine once, keep data folders clean</b></a><a class="blog-next" href="../../agent-workspace/eight-worked-cases/"><span>Next</span><b>Eight cases you can reproduce</b></a><a class="blog-all" href="../../agent-workspace/">All 7 articles in Agent Workspace</a></nav>
+</div></article>
+    </main>
+    <footer class="blog-footer"><div class="blog-shell"><span>Heyang Chen</span><span><a href="../../">All articles</a><a href="../../#about">About</a><a href="../../#contact">Contact</a></span></div></footer>
+    <script src="../../assets/blog.js?v=20261230a"></script>
+    <script src="../../assets/lab-cat.js?v=20261230a"></script>
+    <script src="../../assets/workspace.js?v=20261230a"></script>
+    <script src="../../assets/te-materials.js?v=20261230a"></script>
+    <script src="../../assets/te-theme.js?v=20261230a"></script>
+    <script src="../../assets/cation.js?v=20261230a"></script>
+  </body>
+</html>

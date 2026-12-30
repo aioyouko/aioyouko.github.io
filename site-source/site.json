@@ -1,0 +1,324 @@
+{
+ "series": [
+  {
+   "id": "plastic-te",
+   "name": "Plastic TE Materials",
+   "report": null,
+   "line": "Inorganic semiconductors that deform like metals.",
+   "title": "Plastic TE Materials",
+   "lede": "Inorganic semiconductors that <em>deform like metals</em> (not polymers) for thermoelectric cooling and power.",
+   "intro": "From solid-state cooling to heat-powered flexible electronics, I study how thermoelectric performance and mechanical behavior can be designed together.",
+   "updated": "November 2026",
+   "groups": [
+    {
+     "name": "My studies",
+     "articles": [
+      {
+       "slug": "ductile-silver-chalcogenides",
+       "view": "plastic-te-ag2ssete",
+       "wrap": "pt",
+       "kind": "Study",
+       "title": "A thermoelectric that stretches by 97%",
+       "dek": "Cubic Ag₂(S,Se,Te) alloys stretch like a metal, roll into 30 μm foils and still turn heat into power.",
+       "intro": "High-entropy design in the pseudo-ternary Ag₂S–Ag₂Se–Ag₂Te system connects cubic crystal structure, tensile ductility and thermoelectric transport. The study appeared in <i>Advanced Energy Materials</i> in 2024.",
+       "img": "assets/research/plastic-te-ductility-motion.svg?v=4",
+       "alt": "A dog-bone specimen of cubic Ag2(S,Se,Te) stretches by about 97% and necks, beside a thin foil closed into a Möbius loop."
+      },
+      {
+       "slug": "tough-silver-selenide",
+       "view": "plastic-te-ag2se",
+       "wrap": "pt",
+       "kind": "Study",
+       "title": "Silver selenide that resists cracking",
+       "dek": "Ag₂Se₀.₉Te₀.₁ has about four times the fracture toughness of typical Bi₂Te₃ alloys, and a <i>zT</i> of 1.1 at 380 K.",
+       "intro": "Our Ag₂Se₁₋ₓTeₓ study connects near-room-temperature thermoelectric performance with compressibility, strength and resistance to crack propagation. It appeared in <i>National Science Open</i> in 2025.",
+       "img": "assets/research/plastic-te-toughness.svg?v=3",
+       "alt": "A notched beam whose crack tip is blunted, beside fracture toughness bars: silicon about 0.9, Bi2Te3 alloys about 1, Ag2Se0.9Te0.1 4.5 MPa m^1/2."
+      }
+     ]
+    },
+    {
+     "name": "Heat and electricity",
+     "articles": [
+      {
+       "slug": "chip-cooling",
+       "view": "plastic-te-applications",
+       "wrap": "pt te-lab",
+       "kind": "Explainer",
+       "title": "Why a chip might want a thermoelectric cooler",
+       "dek": "Fans cool the whole package. A Peltier cooler can pump heat away from one hotspot, on demand.",
+       "img": "assets/research/te-peltier.svg",
+       "alt": "Peltier effect: a current through a p–n couple pumps heat from the cold side to the hot side.",
+       "intro": "A modern system-on-chip packs CPU, GPU and AI cores into a few square centimetres, and its power is not spread evenly. A core at full load forms a hotspot whose local heat flux is far above the die average, and the whole chip throttles once that spot reaches its temperature limit. Fans, heat pipes and liquid loops cool the package as a whole; a thermoelectric cooler can pump heat away from one spot, on demand.<a class=\"pt-cite\" href=\"#ref-1\" data-te-jump=\"ref-1\" aria-label=\"Reference 1\">[1]</a><a class=\"pt-cite\" href=\"#ref-2\" data-te-jump=\"ref-2\" aria-label=\"Reference 2\">[2]</a>"
+      },
+      {
+       "slug": "thermoelectric-calculators",
+       "view": "plastic-te-applications",
+       "wrap": "pt te-lab",
+       "kind": "Interactive",
+       "title": "How much cooling or power can you get?",
+       "dek": "Move the sliders to see cooling efficiency, the cooling power of a module and the power from a temperature difference.",
+       "intro": "Three calculators built on one simple device model. The assumptions are listed at the end.",
+       "img": "assets/research/plastic-te-applications.svg",
+       "alt": "Electrical input drives thermoelectric cooling; a flexible generator harvests a temperature difference."
+      }
+     ]
+    },
+    {
+     "name": "Mechanics",
+     "articles": [
+      {
+       "slug": "which-semiconductors-stretch",
+       "view": "plastic-te",
+       "wrap": "pt",
+       "kind": "Interactive",
+       "title": "Which semiconductors stretch before they break?",
+       "dek": "An interactive map of band gap against elongation, from brittle silicon to ductile silver chalcogenides.",
+       "img": "assets/research/plastic-te-ductility.svg",
+       "alt": "Schematic of ductility in a semiconductor.",
+       "intro": "Strength, toughness, and plasticity help determine fabrication yield, device reliability, and where a semiconductor can be used. Thin geometries enable elastic bending; intrinsically plastic materials also allow permanent shaping.<a class=\"pt-cite\" href=\"#ref-1\" data-te-jump=\"ref-1\" aria-label=\"Reference 1\">[1]</a><a class=\"pt-cite\" href=\"#ref-2\" data-te-jump=\"ref-2\" aria-label=\"Reference 2\">[2]</a><a class=\"pt-cite\" href=\"#ref-3\" data-te-jump=\"ref-3\" aria-label=\"Reference 3\">[3]</a>"
+      },
+      {
+       "slug": "stress-strain-curves",
+       "view": "plastic-te-mechanics",
+       "wrap": "pt",
+       "kind": "Explainer",
+       "title": "How to read a stress–strain curve",
+       "dek": "Strength, elasticity, plasticity and toughness each say something different about how long a device will last.",
+       "img": "assets/research/plastic-te-stress-strain.svg",
+       "alt": "Schematic stress–strain curve.",
+       "intro": "Strength, elastic limits, plastic deformation, and resistance to fracture matter at different stages of a device’s life. No single mechanical metric describes them all.<a class=\"pt-cite\" href=\"#ref-1\" data-te-jump=\"ref-1\" aria-label=\"Reference 1\">[1]</a>"
+      },
+      {
+       "slug": "bending-brittle-semiconductors",
+       "view": "plastic-te-mechanics",
+       "wrap": "pt",
+       "kind": "Interactive",
+       "title": "A brittle semiconductor can still bend",
+       "dek": "Thickness matters as much as the material. Change both the sheet and the bend, and see when it breaks.",
+       "img": "assets/research/plastic-te-flexibility.svg",
+       "alt": "Two routes to deformable electronics: rigid islands on a bending substrate, and a continuous ribbon that deforms by slip.",
+       "intro": "Flexibility connects mechanical properties to the shape and motion of an application. Start with the required deformation, then choose the material and architecture."
+      },
+      {
+       "slug": "silver-chalcogenide-timeline",
+       "view": "plastic-te-mechanics",
+       "wrap": "pt",
+       "kind": "Timeline",
+       "title": "From one ductile crystal to body-heat devices",
+       "dek": "Selected milestones in silver chalcogenides, from the 2018 discovery of ductile Ag₂S to wearable generators in 2026.",
+       "img": "thumb",
+       "alt": "Schematic of mechanical response in semiconductors.",
+       "intro": "A timeline of Ag<sub>2</sub>S and its S/Se/Te alloys: from bulk plasticity to shapeable thermoelectrics, rolled foils, and wearable devices."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "te-plotbench",
+   "name": "TE-PlotBench",
+   "report": "extractbench/",
+   "line": "Can AI turn scientific figures into reliable data?",
+   "title": "TE-PlotBench",
+   "lede": "Can AI turn a scientific figure into data <em>you can trust?</em>",
+   "intro": "We gave AI models figures of thermoelectric materials and compared every point they returned with the measurements behind the figures.",
+   "updated": "December 2026",
+   "groups": [
+    {
+     "name": "Background",
+     "articles": [
+      {
+       "slug": "what-a-record-needs",
+       "ids": [
+        "background"
+       ],
+       "kind": "Explainer",
+       "title": "What a materials record needs to hold",
+       "dek": "Computed databases changed how materials are discovered. Experimental data is still locked inside papers.",
+       "img": "thumb"
+      }
+     ]
+    },
+    {
+     "name": "Bottleneck",
+     "articles": [
+      {
+       "slug": "how-figure-reading-fails",
+       "ids": [
+        "bottleneck"
+       ],
+       "kind": "Interactive",
+       "title": "Three ways AI misreads a scientific figure",
+       "dek": "Crowded curves, a wrong axis label, and a value that was calculated instead of read. Try to catch each one yourself.",
+       "img": "thumb"
+      }
+     ]
+    },
+    {
+     "name": "Design",
+     "articles": [
+      {
+       "slug": "how-the-test-works",
+       "ids": [
+        "design"
+       ],
+       "kind": "Method",
+       "title": "How to test a model on figures",
+       "dek": "Known answers, one change at a time: 36 single plots, 39 figures with several panels and 15 from published papers.",
+       "img": "thumb"
+      }
+     ]
+    },
+    {
+     "name": "Results",
+     "articles": [
+      {
+       "slug": "one-plot-or-several",
+       "ids": [
+        "reading"
+       ],
+       "kind": "Results",
+       "title": "One plot is easy. Several at once is harder.",
+       "dek": "The best models can read a single plot. Put the same curves in shared panels and most settings do worse.",
+       "img": "thumb"
+      },
+      {
+       "slug": "wrong-units",
+       "ids": [
+        "faults"
+       ],
+       "kind": "Results",
+       "title": "Finding a wrong unit is only half the job",
+       "dek": "We printed one wrong unit in each of 17 figures. Spotting it and recovering the right numbers are different skills.",
+       "img": "thumb",
+       "intro": ""
+      },
+      {
+       "slug": "same-answer-twice",
+       "ids": [
+        "repeat"
+       ],
+       "kind": "Results",
+       "title": "The same answer twice can still be wrong",
+       "dek": "If a model repeats its mistake, asking again will not reveal it.",
+       "img": "thumb"
+      },
+      {
+       "slug": "watch-the-models-think",
+       "ids": [
+        "knowledge"
+       ],
+       "kind": "Interactive",
+       "title": "Watch the models think",
+       "dek": "Ten reasoning traces show where a model reads the page and where it fills in what it expects to see.",
+       "img": "thumb"
+      },
+      {
+       "slug": "what-good-data-costs",
+       "ids": [
+        "cost",
+        "practice"
+       ],
+       "kind": "Interactive",
+       "title": "What good data costs",
+       "dek": "Set the accuracy you need and see the cheapest setting that reached it, with advice for building a database.",
+       "img": "thumb",
+       "intro": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "agent-workspace",
+   "name": "Agent Workspace",
+   "report": null,
+   "line": "A command line and five agent skills for lab data.",
+   "title": "Agent Workspace",
+   "lede": "Type a command, or ask. <em>Get a figure you can trust.</em>",
+   "intro": "TEDEX is one command line and five agent skills for thermoelectric research. Every figure in this series was made with TEDEX 1.5 from public demo data.",
+   "updated": "November 2026",
+   "groups": [
+    {
+     "name": "Start here",
+     "articles": [
+      {
+       "slug": "live-console",
+       "wrap": "ws",
+       "kind": "Interactive",
+       "title": "From one command to a finished figure",
+       "dek": "Replay real TEDEX runs in the page, or switch to agent mode and watch it choose the right skill.",
+       "img": "assets/home/agent-workspace.svg",
+       "alt": "ZEM, LFA and XRD files flow into a command-line workspace that produces a fitted zT plot, a report and a JSON record.",
+       "intro": "Instrument exports and literature tables go in. Publication figures, XRD refinements and phonon and band-transport fits come out, each with the CSV and JSON behind it. An AI coding agent drives the same commands through five skills, and when a physical constant is missing it stops and asks instead of guessing."
+      },
+      {
+       "slug": "install-once",
+       "wrap": "ws",
+       "kind": "Guide",
+       "title": "Install the engine once, keep data folders clean",
+       "dek": "Two ways to run TEDEX, and the setup check that asks before it writes anything.",
+       "img": "thumb",
+       "intro": "TEDEX 1.5 separates the software layer (the <code>te</code> command, the <code>te_analysis</code> package and five agent skills) from the folders where measurements live. Open the repository itself, or point the installed engine at any research folder."
+      },
+      {
+       "slug": "five-agent-skills",
+       "wrap": "ws",
+       "kind": "Explainer",
+       "title": "Five skills, one command line",
+       "dek": "What each skill covers, the order they run in, and when the agent stops to ask.",
+       "img": "thumb",
+       "intro": "TEDEX keeps its domain knowledge in five skills that don't overlap, and an agent loads one only when a request needs it. Every skill routes work through the same <code>te</code> commands, so a figure an agent makes is the figure you would get by typing the command yourself."
+      }
+     ]
+    },
+    {
+     "name": "Examples",
+     "articles": [
+      {
+       "slug": "eight-worked-cases",
+       "wrap": "ws",
+       "kind": "Examples",
+       "title": "Eight cases you can reproduce",
+       "dek": "Band models, XRD refinement and device cooling, each taken from a plain-language request to a finished figure.",
+       "img": "thumb",
+       "intro": "Each case starts from a plain-language request and ends in commands, figures and numbers. Inputs are public or desensitized demo data shipped in TEDEX's <code>showcase/</code> folder, so every command below runs as written from the repository root."
+      },
+      {
+       "slug": "figure-gallery",
+       "wrap": "ws",
+       "kind": "Gallery",
+       "title": "Every figure, with the command that made it",
+       "dek": "Transport curves, XRD refinements, band models and device plots, each with its command line.",
+       "intro": "Filter by type, or send any command to the live console.",
+       "img": "thumb"
+      }
+     ]
+    },
+    {
+     "name": "Under the hood",
+     "articles": [
+      {
+       "slug": "one-schema-for-samples",
+       "wrap": "ws",
+       "kind": "Explainer",
+       "title": "One schema for my samples and the literature",
+       "dek": "Lab samples and published ones share the same record shape, so they can be plotted and ranked together.",
+       "img": "thumb",
+       "intro": "Plots are only as trustworthy as the records behind them. The workspace keeps lab samples and literature samples in the same flat JSON shape, lets me edit them as a readable Markdown ledger, and normalizes every property table to the same 15 SI columns before anything is plotted or ranked."
+      },
+      {
+       "slug": "keeping-it-reliable",
+       "wrap": "ws",
+       "kind": "Engineering",
+       "title": "Keeping a research tool reliable",
+       "dek": "102 tests, fits that report their own doubts and legends that stay inside the axes.",
+       "img": "thumb"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

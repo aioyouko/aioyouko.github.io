@@ -1,0 +1,96 @@
+<!doctype html>
+<!-- Built by site-source/build.py. Edit the files in site-source/ instead of this page. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Crowded curves, a wrong axis label, and a value that was calculated instead of read. Try to catch each one yourself." />
+    <title>Three ways AI misreads a scientific figure | Heyang Chen</title>
+    <link rel="canonical" href="https://aioyouko.github.io/te-plotbench/how-figure-reading-fails/" />
+    <link rel="icon" href="../../favicon.ico?v=2" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../../assets/profile/favicon-32.png?v=2" />
+    <link rel="apple-touch-icon" href="../../assets/profile/apple-touch-icon.png" />
+    <link rel="stylesheet" href="../../assets/bench.css?v=20261230a" />
+    <link rel="stylesheet" href="../../assets/cation.css?v=20261230a" />
+    <link rel="stylesheet" href="../../assets/blog.css?v=20261230a" />
+    <script>try{var t=localStorage.getItem("te-theme")||localStorage.getItem("tepb-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  </head>
+  <body class="blog-bench">
+    <a class="blog-skip" href="#main">Skip to content</a>
+    <header class="header" data-header>
+      <a class="brand" href="../../" aria-label="Heyang Chen homepage"><span class="brand-mark" aria-hidden="true"><img src="../../assets/profile/cat-avatar-popout.png" alt="" width="36" height="48" decoding="async" /></span><span>Heyang Chen</span></a>
+      <nav class="site-nav" aria-label="Primary navigation" id="siteNav">
+        <a href="../../">Home</a>
+        <a href="../../plastic-te/">Plastic TE Materials</a>
+        <a href="../../te-plotbench/" aria-current=page class=is-active>TE-PlotBench</a>
+        <a href="../../agent-workspace/">Agent Workspace</a>
+        <a href="../../#about">About</a>
+        <a href="../../#contact">Contact</a>
+      </nav>
+      <div class="header-tools">
+        <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode" id="themeBtn"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.75a7.25 7.25 0 0 0 0 14.5z" fill="currentColor"/></svg></button>
+        <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" id="navToggle" aria-controls="siteNav"><span></span><span></span></button>
+      </div>
+    </header>
+    <main id="main">
+<div class="shell blog-article">
+<header class="blog-head">
+  <p class="blog-crumb"><a href="../../te-plotbench/">TE-PlotBench</a><span aria-hidden="true">/</span>Bottleneck</p>
+  <h1>Three ways AI misreads a scientific figure</h1>
+  <p class="blog-dek">Crowded curves, a wrong axis label, and a value that was calculated instead of read. Try to catch each one yourself.</p>
+  <p class="blog-meta">Interactive · 2 min read · Updated December 2026</p>
+</header>
+<p class="blog-intro">For every point, a model has to find the marker, match it to a sample in the legend, read both axes and convert the units. A mistake in any step can still give a smooth, believable curve. Here are three ways that happens.</p>
+<section class="block" id="bottleneck">
+    <h3 class="q"><span>A</span>Low values crowd together. Can the model still read them?</h3>
+    <div class="card">
+      <h3 id="axT"></h3>
+      <p class="sub">The same five samples and the same 94 measurements, drawn once on a linear axis and once on a log axis.</p>
+      <div class="ctl">
+        <span>Axis <span class="seg" id="axSeg" role="group" aria-label="Axis"></span></span>
+        <label>Model <select id="axSel"></select></label>
+      </div>
+      <div id="axPlot" style="margin-top:12px"></div>
+      <div class="legend" id="axLegend"></div>
+      <p class="say" id="axSay" aria-live="polite"></p>
+      <p class="note">High effort, single plot of electrical conductivity. Right means the value is within 5% and the temperature within 5 K. A thin line joins a wrong reading to the measurement it was matched with.<span id="axBreak"> The axis break leaves out an empty range. The model saw an unbroken axis.</span></p>
+    </div>
+    <h3 class="q"><span>B</span>A physics check fails. Which label is wrong?</h3>
+    <div class="card">
+      <h3>Which axis label is wrong?</h3>
+      <p class="sub">All three panels show the same five samples. Sample 1, in red, is the worked example. The physics says <var>PF</var> = <var>S</var>²/<var>ρ</var>. Point at a panel to read a temperature. Click the panel you think has the wrong unit.</p>
+      <div class="game" id="game"></div>
+      <div class="legend" id="gameLegend"></div>
+      <p class="say" id="gameRead" aria-live="polite"></p>
+      <div id="gameOut"></div>
+    </div>
+    <h3 class="q"><span>C</span>A physics check passes. Was the value read or calculated?</h3>
+    <section class="card" id="demo" aria-labelledby="demoTitle">
+    <div class="demo">
+      <div>
+        <h3 id="demoTitle"></h3>
+        <p class="sub">A figure with six panels and five samples. The filled marks are what the model returned.</p>
+        <div class="demo-top"><div class="seg" id="panelSeg" role="group" aria-label="Panel"></div></div>
+        <div id="demoPlot"></div>
+        <div class="legend" id="demoLegend"></div>
+        <div class="ctl"><button type="button" class="main-btn" id="reveal" aria-pressed="false">Show the real measurements</button></div>
+        <p class="note" id="demoNote" aria-live="polite"></p>
+      </div>
+      <div>
+        <div class="demo-score" id="demoScore"></div>
+        <h3 style="margin-top:20px">Choose a model</h3>
+        <p class="sub">Passing the check and reading correctly are different things.</p>
+        <ul class="rows" id="demoRows"></ul>
+      </div>
+    </div>
+  </section>
+  </section>
+<nav class="blog-more" aria-label="More in this series"><a class="blog-next" href="../../te-plotbench/what-a-record-needs/"><span>Previous</span><b>What a materials record needs to hold</b></a><a class="blog-next" href="../../te-plotbench/how-the-test-works/"><span>Next</span><b>How to test a model on figures</b></a><a class="blog-all" href="../../te-plotbench/">All 8 articles in TE-PlotBench</a></nav>
+</div>
+    </main>
+    <footer class="blog-footer"><div class="blog-shell"><span>Heyang Chen</span><span><a href="../../">All articles</a><a href="../../#about">About</a><a href="../../#contact">Contact</a></span></div></footer>
+    <div class="tip" id="tip" role="status"></div>
+    <script src="../../assets/bench.js?v=20261230a"></script>
+    <script src="../../assets/cation.js?v=20261230a"></script>
+  </body>
+</html>

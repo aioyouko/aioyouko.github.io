@@ -1,0 +1,32 @@
+<section class="pt-overview-section dm-overview" id="pt-mechanics" aria-labelledby="pt-mechanics-title">
+  
+  <section class="ductility-map" data-ductility-map aria-labelledby="dm-title">
+    <div class="dm-heading"><h4 id="dm-title">Band gap × elongation</h4><span class="dm-estimate">Approximate values · for orientation</span></div>
+    <p class="dm-intro">Explore the mechanical response of semiconductors and ceramics, with metals as a reference. Hover to preview a point, click to keep a selection, or filter by material family.</p>
+    <div class="dm-filters" data-dm-filters role="group" aria-label="Material categories"></div>
+    <div class="dm-toolbar"><label><input type="checkbox" data-dm-labels checked /> Material labels</label><button type="button" data-dm-reset>Reset view</button><span data-dm-count></span></div>
+    <p class="dm-mobile-hint">Swipe the plot horizontally · tap a point or use the material selector below.</p>
+    <div class="dm-layout">
+      <figure class="dm-chart">
+        <div class="dm-scroll" data-dm-scroll tabindex="0" role="region" aria-label="Scrollable materials map"><svg data-dm-plot viewBox="0 0 900 610" role="group" aria-labelledby="dm-plot-title dm-plot-desc"></svg></div>
+        <figcaption>Both numerical axes are logarithmic; near-zero-gap materials occupy a separate strip. Shaded regions are visual guides, not fitted boundaries.</figcaption>
+        <p class="dm-empty" data-dm-empty hidden>No materials shown. Choose a category or reset the view.</p>
+      </figure>
+      <aside class="dm-panel" data-dm-panel aria-label="Material details">
+        <p class="dm-panel-state" data-dm-state>Selected material</p><h5 data-dm-name>Ag₂S₁/₃Se₁/₃Te₁/₃</h5><p class="dm-group" data-dm-group></p>
+        <dl><div><dt>Band gap</dt><dd data-dm-gap>≈ 0.11 eV</dd></div><div><dt>Elongation</dt><dd data-dm-elongation>≈ 97%</dd></div></dl>
+        <p class="dm-point-note" data-dm-point-note></p>
+        <label class="dm-selector">Choose a material<select data-dm-select aria-label="Choose a material"></select></label>
+      </aside>
+    </div>
+    <details class="dm-data"><summary>View values &amp; data notes</summary><p>Values are approximate and intended to show where material families sit, not to compare individual measurements: elongation depends on test mode, temperature, grain size and specimen form. It is shown as a ductility indicator, not as recoverable bending strain. The two Ag<sub>2</sub>(S,Se,Te) points are tensile elongations from my own study.<a class="pt-cite" href="#ref-3" data-te-jump="ref-3" aria-label="Reference 3">[3]</a></p><div class="pt-table-wrap"><table class="pt-table"><caption class="visually-hidden">Approximate band gap and elongation values for the visible material categories</caption><thead><tr><th scope="col">Material / example</th><th scope="col">Category</th><th scope="col">Band gap</th><th scope="col">Elongation</th></tr></thead><tbody data-dm-table></tbody></table></div></details>
+    <p class="visually-hidden" data-dm-live aria-live="polite" aria-atomic="true"></p>
+    <noscript><p class="pt-note">Enable JavaScript to explore the material map. Values are approximate and intended for orientation.</p></noscript>
+  </section>
+  
+</section>
+<section class="pt-references" id="references" aria-labelledby="refs-title"><div class="pt-reference-heading"><h3 id="refs-title" tabindex="-1">References</h3></div><ol class="pt-ref-list">
+<li id="ref-1" tabindex="-1"><span class="pt-ref-number">[1]</span><p>J. Peng &amp; G. J. Snyder. <a href="https://doi.org/10.1126/science.aaz5704" target="_blank" rel="noopener">A figure of merit for flexibility.</a> <cite>Science 366, 690–691 (2019).</cite></p></li>
+<li id="ref-2" tabindex="-1"><span class="pt-ref-number">[2]</span><p>X. Shi et al. <a href="https://doi.org/10.1038/s41563-018-0047-z" target="_blank" rel="noopener">Room-temperature ductile inorganic semiconductor.</a> <cite>Nature Materials 17, 421–426 (2018).</cite></p></li>
+<li id="ref-3" tabindex="-1" class="pt-ref-own"><span class="pt-ref-number">[3]</span><p><strong>Heyang Chen et al.</strong> <a href="https://doi.org/10.1002/aenm.202303473" target="_blank" rel="noopener">High-Entropy Cubic Pseudo-Ternary Ag₂(S, Se, Te) Materials With Excellent Ductility and Thermoelectric Performance.</a> <cite>Advanced Energy Materials 14, 2303473 (2024).</cite></p></li>
+</ol></section>

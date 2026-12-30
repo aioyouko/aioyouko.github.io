@@ -8,7 +8,7 @@ This working copy preserves the personal homepage and the Kanatzidis Group websi
 
 ## Source of truth and branch scope
 
-- Make all shared homepage changes on **`main` first**, including TE Materials, the personal introduction, About/CV, navigation, styles, and the group website preview.
+- The homepage and articles are built on **`demo`** (see "Homepage and articles"). Make other shared changes, such as the group website preview, on **`main` first**, then merge `main` into `demo`.
 - GitHub Pages publishes from **`demo`, `/` (root)**. After validating and committing shared changes on `main`, explicitly **merge `main` into `demo`** and push `demo`. This synchronization does not happen automatically.
 - ExtractBench is maintained separately on `demo`. Keep its directory, navigation link, and homepage card on `demo`; they are intentionally absent from `main`.
 - **Do not merge the entire `demo` branch back into `main`.** Keep `main` independent of ExtractBench. Resolve any `main` → `demo` conflicts by retaining the shared homepage updates and the existing ExtractBench additions.
@@ -33,9 +33,22 @@ git switch main
 
 If a merge conflicts, resolve and commit it before continuing. Preserve the ExtractBench directory, navigation link, and homepage card on `demo`. Keep the Pages source branch unchanged unless explicitly requested.
 
-## Updating the personal homepage
+## Homepage and articles
 
-Edit `index.html`, `assets/styles.css`, `assets/home.css`, or `assets/main.js` on `main`. The homepage reuses the Plastic TE design tokens (`te-system.css`, `te-dark.css`); the TE-PlotBench card on `demo` sits in the same `.home-project-grid` as the other project cards and uses `extractbench/figures/plotbench-card.svg`. Light/dark mode is site-wide: one round toggle in the header (`assets/site-theme.css`, `assets/te-theme.js`), remembered under `te-theme` and shared with TE-PlotBench. The About page's CV is stored in `assets/cv/Heyang_Chen_CV.pdf`. Validate and commit the changes on `main`, then merge `main` into `demo` using the publishing workflow above. Existing homepage assets and section navigation are retained.
+The homepage lists 23 articles in three series: `plastic-te/`, `te-plotbench/` and `agent-workspace/`. These pages are built, so edit the sources in `site-source/` and then run the build:
+
+```sh
+python3 site-source/build.py                 # writes index.html, the series pages and the articles
+python3 site-source/build.py --out /tmp/site # preview that opens from a folder
+```
+
+- `site-source/site.json`: series, article titles, summaries, order and card images.
+- `site-source/home.html`: homepage, About and Contact.
+- `site-source/bodies/<slug>.html`: text of the Plastic TE Materials and Agent Workspace articles.
+- TE-PlotBench articles, `assets/bench.css` and `assets/bench.js` are cut from `extractbench/index.html`. Edit that report, then build.
+- `assets/blog.css`: homepage, series pages and the frame around each article. Change `V` in `build.py` after editing CSS or JavaScript.
+
+To add an article, write `bodies/<slug>.html`, add an entry to `site.json` and build. Old addresses such as `/#plastic-te` redirect to the new pages. Because the homepage includes TE-PlotBench, the articles live on `demo`; do not merge an older homepage from `main` over them.
 
 ## Updating the group demo
 

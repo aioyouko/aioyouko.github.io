@@ -98,7 +98,7 @@
 .ws-mode button.is-active .ws-mode-glyph { color: var(--ws-sub); }
 .ws-mode-desc { flex: 1 1 320px; margin: 0; color: var(--muted); font-size: 0.84rem; line-height: 1.55; }
 .ws-mode-desc a { color: var(--teal-deep); font-weight: 650; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
-.ws-mode-desc a::after { content: " ↓"; }
+.ws-mode-desc a::after { content: " →"; }
 
 /* Agent board */
 .ws-board { grid-area: board; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.5rem; }

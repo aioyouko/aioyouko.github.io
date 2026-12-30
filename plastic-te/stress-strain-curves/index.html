@@ -1,0 +1,98 @@
+<!doctype html>
+<!-- Built by site-source/build.py. Edit the files in site-source/ instead of this page. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Strength, elasticity, plasticity and toughness each say something different about how long a device will last." />
+    <title>How to read a stress–strain curve | Heyang Chen</title>
+    <link rel="canonical" href="https://aioyouko.github.io/plastic-te/stress-strain-curves/" />
+    <link rel="icon" href="../../favicon.ico?v=2" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../../assets/profile/favicon-32.png?v=2" />
+    <link rel="apple-touch-icon" href="../../assets/profile/apple-touch-icon.png" />
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261230a" />
+    <link rel="stylesheet" href="../../assets/mechanics.css?v=20261230a" />
+    <link rel="stylesheet" href="../../assets/te-materials.css?v=20261230a" />
+    <link rel="stylesheet" href="../../assets/plastic-te.css?v=20261230a" />
+    <link rel="stylesheet" href="../../assets/ductility-map.css?v=20261230a" />
+    <link rel="stylesheet" href="../../assets/thermoelectric-lab.css?v=20261230a" />
+    <link rel="stylesheet" href="../../assets/te-system.css?v=20261230a" />
+    <link rel="stylesheet" href="../../assets/te-dark.css?v=20261230a" />
+    <link rel="stylesheet" href="../../assets/site-theme.css?v=20261230a" />
+    <link rel="stylesheet" href="../../assets/cation.css?v=20261230a" />
+    <link rel="stylesheet" href="../../assets/blog.css?v=20261230a" />
+  </head>
+  <body class="plastic-te-active">
+    <script>try{var t=localStorage.getItem("te-theme")||localStorage.getItem("tepb-theme");if(t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches)document.body.classList.add("te-dark")}catch(e){}</script>
+    <a class="blog-skip" href="#main">Skip to content</a>
+    <header class="site-header" data-header>
+      <a class="brand" href="../../" aria-label="Heyang Chen homepage"><span class="brand-mark" aria-hidden="true"><img src="../../assets/profile/cat-avatar-popout.png" alt="" width="36" height="48" decoding="async" /></span><span>Heyang Chen</span></a>
+      <nav class="site-nav" aria-label="Primary navigation" data-nav>
+        <a href="../../">Home</a>
+        <a href="../../plastic-te/" aria-current=page class=is-active>Plastic TE Materials</a>
+        <a href="../../te-plotbench/">TE-PlotBench</a>
+        <a href="../../agent-workspace/">Agent Workspace</a>
+        <a href="../../#about">About</a>
+        <a href="../../#contact">Contact</a>
+      </nav>
+      <div class="header-tools">
+        <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode" data-theme-toggle><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.75a7.25 7.25 0 0 0 0 14.5z" fill="currentColor"/></svg></button>
+        <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" data-nav-toggle><span></span><span></span></button>
+      </div>
+    </header>
+    <main id="main">
+<article class="page-view pt-page te-research is-active" id="plastic-te-mechanics"><div class="page-shell blog-article">
+<header class="blog-head">
+  <p class="blog-crumb"><a href="../../plastic-te/">Plastic TE Materials</a><span aria-hidden="true">/</span>Mechanics</p>
+  <h1>How to read a stress–strain curve</h1>
+  <p class="blog-dek">Strength, elasticity, plasticity and toughness each say something different about how long a device will last.</p>
+  <p class="blog-meta">Explainer · 2 min read · Updated November 2026</p>
+</header>
+<p class="blog-intro">Strength, elastic limits, plastic deformation, and resistance to fracture matter at different stages of a device’s life. No single mechanical metric describes them all.<a class="pt-cite" href="#ref-1" data-te-jump="ref-1" aria-label="Reference 1">[1]</a></p>
+<section class="pm-part" id="pm-properties" aria-labelledby="pm-properties-title">
+      <div class="pm-outcomes">
+        <article><span class="pm-stage">Make it</span><h4>Fabrication yield</h4><p>Cutting, thinning, handling, and assembly impose local stresses. Strength and flaw tolerance help determine whether a component survives processing.</p><span class="pm-property-line">Strength · toughness · processability</span></article>
+        <article><span class="pm-stage">Keep it working</span><h4>Operational stability</h4><p>Thermal expansion and repeated mechanical loads can damage the semiconductor or its contacts. Stable operation requires both structural and functional integrity.</p><span class="pm-property-line">Elastic limits · cracks · fatigue</span></article>
+        <article><span class="pm-stage">Put it to use</span><h4>Application space</h4><p>A rigid package, a skin-mounted sensor, and a formed foil need different responses: dimensional stability, reversible bending, or permanent shape change.</p><span class="pm-property-line">Stiffness · flexibility · plasticity</span></article>
+      </div>
+      <div class="pm-curve-heading"><p class="section-kicker">A common language</p><h4>Read the stress–strain curve.</h4><p>The curve separates how easily a material deforms, how much stress it supports, and whether that deformation is recoverable.</p></div>
+      <div class="pm-curve-layout">
+        <figure class="te-figure pm-paper-figure">
+          <button class="te-figure-button" type="button" aria-label="Enlarge: Mechanical responses from the InfoMat review" data-te-figure="../../assets/research/infomat-2021-stress-strain.png" data-figure-title="Mechanical response: stress–strain curves" data-figure-caption="Heyang Chen et al., InfoMat 3, 22–35 (2021), Figure 1A. Panel cropped from the supplied review; curves, labels, and colors are unchanged. Schematic material classes, not measured semiconductor data. © 2020 The Authors. DOI: 10.1002/inf2.12149.">
+            <img src="../../assets/research/infomat-2021-stress-strain.png" width="882" height="728" alt="Figure 1A compares brittle ceramic, low-carbon steel, plastic semicrystalline polymer, and elastomeric polymer stress–strain curves. It labels Young’s modulus, elastic limit, yield strength, and ultimate strength." loading="lazy" decoding="async" />
+            <span class="pm-enlarge" aria-hidden="true">View figure ↗</span>
+          </button>
+          <figcaption>From my <a href="https://doi.org/10.1002/inf2.12149" target="_blank" rel="noopener">InfoMat review (2021), Fig. 1A</a>. Schematic responses; panel cropped from the original figure.</figcaption>
+        </figure>
+        <dl class="pm-glossary">
+          <div><dt><span class="pm-math"><var>E</var></span> Stiffness / Young’s modulus</dt><dd>The initial linear slope, <span class="pm-math"><var>E</var> = d<var>σ</var>/d<var>ε</var></span>. A larger modulus means more stress is needed for the same small elastic strain.</dd></div>
+          <div><dt><span class="pm-math"><var>σ</var><sub>el</sub></span> Elastic limit</dt><dd>The greatest stress that leaves no permanent strain after unloading. The usable elastic strain also depends on the modulus.</dd></div>
+          <div><dt><span class="pm-math"><var>σ</var><sub>y</sub> · <var>σ</var><sub>UTS</sub></span> Strength</dt><dd>Yield strength marks a defined onset of plastic flow; ultimate tensile strength is the peak engineering tensile stress. A high strength does not by itself imply high ductility.</dd></div>
+          <div><dt><span class="pm-math"><var>ε</var><sub>p</sub></span> Plasticity &amp; ductility</dt><dd>Plasticity leaves permanent deformation after unloading. Ductility describes tensile plastic deformation; large compression strain alone does not establish it.</dd></div>
+        </dl>
+      </div>
+      <div class="pm-toughness">
+        <div><p class="pm-stage">Energy absorption</p><h4>Toughness</h4><p>The area under a uniaxial stress–strain curve up to fracture represents absorbed energy per unit volume. Both the sustained stress and the available strain matter.</p></div>
+        <div><p class="pm-stage">Crack resistance</p><h4>Fracture toughness</h4><p>Resistance to the growth of an existing crack is a separate property. <span class="pm-math"><var>K</var><sub>IC</sub></span> (MPa m<sup>1/2</sup>) requires a suitable fracture test; it cannot be read directly from this curve.</p></div>
+      </div>
+      <p class="pt-note">Material properties set part of the operating window. Defects, specimen size, loading mode, interfaces, and temperature also affect fabrication yield and device reliability.</p>
+    </section>
+<section class="pt-references" id="references" aria-labelledby="refs-title"><div class="pt-reference-heading"><h3 id="refs-title" tabindex="-1">References</h3></div><ol class="pt-ref-list">
+<li id="ref-1" tabindex="-1" class="pt-ref-own"><span class="pt-ref-number">[1]</span><p><strong>Heyang Chen et al.</strong> <a href="https://doi.org/10.1002/inf2.12149" target="_blank" rel="noopener">Room-temperature plastic inorganic semiconductors for flexible and deformable electronics.</a> <cite>InfoMat 3, 22–35 (2021).</cite> Figure 1A and Sections 2–3.</p></li>
+</ol></section>
+<nav class="blog-more" aria-label="More in this series"><a class="blog-next" href="../../plastic-te/which-semiconductors-stretch/"><span>Previous</span><b>Which semiconductors stretch before they break?</b></a><a class="blog-next" href="../../plastic-te/bending-brittle-semiconductors/"><span>Next</span><b>A brittle semiconductor can still bend</b></a><a class="blog-all" href="../../plastic-te/">All 8 articles in Plastic TE Materials</a></nav>
+</div></article>
+<dialog class="te-figure-dialog" id="te-figure-dialog" aria-labelledby="te-figure-title" aria-describedby="te-figure-caption">
+  <div class="te-dialog-header"><h3 id="te-figure-title">Research figure</h3><button class="te-dialog-close" type="button" aria-label="Close figure" data-te-close autofocus>×</button></div>
+  <img alt="" />
+  <p id="te-figure-caption"></p>
+  <a class="te-dialog-original" data-te-full-size target="_blank" rel="noopener">Open full-resolution figure ↗</a>
+</dialog>
+    </main>
+    <footer class="blog-footer"><div class="blog-shell"><span>Heyang Chen</span><span><a href="../../">All articles</a><a href="../../#about">About</a><a href="../../#contact">Contact</a></span></div></footer>
+    <script src="../../assets/blog.js?v=20261230a"></script>
+    <script src="../../assets/te-materials.js?v=20261230a"></script>
+    <script src="../../assets/te-theme.js?v=20261230a"></script>
+    <script src="../../assets/cation.js?v=20261230a"></script>
+  </body>
+</html>

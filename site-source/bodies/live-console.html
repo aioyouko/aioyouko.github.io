@@ -1,0 +1,82 @@
+<div class="ws-console" id="ws-console" data-ws-console data-mode="cli" aria-label="Interactive demo: commands or agent requests, and the files they produce">
+            <div class="ws-modebar">
+              <div class="ws-mode" role="group" aria-label="Console mode" data-ws-mode>
+                <button type="button" class="is-active" data-mode="cli" aria-pressed="true"><span class="ws-mode-glyph" aria-hidden="true">$</span>Commands</button>
+                <button type="button" data-mode="agent" aria-pressed="false"><span class="ws-mode-glyph" aria-hidden="true">✦</span>Agent mode</button>
+              </div>
+              <p class="ws-mode-desc" data-ws-mode-desc></p>
+            </div>
+            <div class="ws-board" data-ws-board hidden aria-label="The agent and the skills it loads"></div>
+            <div class="ws-term">
+              <div class="ws-term-bar">
+                <span class="ws-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="ws-term-title" data-ws-term-title>tedex</span>
+                <button class="ws-term-toggle" type="button" data-ws-pause aria-pressed="false">Pause</button>
+              </div>
+              <div class="ws-term-body" data-ws-term aria-live="polite">
+                <div class="ws-term-history" data-ws-history></div>
+                <div class="ws-term-line ws-term-input"><span class="ws-ps" aria-hidden="true">$</span><span data-ws-typed></span><span class="ws-caret" aria-hidden="true"></span></div>
+              </div>
+            </div>
+            <div class="ws-stage" data-ws-stage>
+              <div class="ws-stage-grid" aria-hidden="true"></div>
+              <p class="ws-stage-empty" data-ws-empty>Figures land here.</p>
+            </div>
+            <div class="ws-chips" role="group" aria-label="Choose a command to run" data-ws-chips></div>
+          </div>
+<p class="ws-console-note" data-ws-agent-note hidden>
+            Agent transcripts are condensed. Command lines and tool output come from real TEDEX 1.5 runs on the public
+            demo data, including the exit-code-2 checklists, trimmed to fit (long lists shortened, absolute paths removed).
+            The agent's own sentences are paraphrased.
+          </p>
+<dl class="ws-stats" aria-label="Workspace at a glance">
+              <div><dt>Launcher</dt><dd><code>te</code> · <code>python main.py</code></dd></div>
+              <div><dt>Commands</dt><dd>14 tools · spb, model, sync groups</dd></div>
+              <div><dt>Agent skills</dt><dd>5, loaded on demand</dd></div>
+              <div><dt>Tests</dt><dd>102 across 20 suites</dd></div>
+            </dl>
+<section class="reference-panel" id="workspace-references" aria-labelledby="workspace-references-title">
+            <h3 id="workspace-references-title">References</h3>
+            <ol class="reference-list">
+              <li>
+                Deng, Qian, et al.
+                <cite>“Lattice Defect Engineering Advances n-Type PbSe Thermoelectrics.”</cite>
+                <span>Nature Communications 16.1 (2025): 656.</span>
+              </li>
+              <li>
+                Jiang, Binbin, et al.
+                <cite>“High-Entropy-Stabilized Chalcogenides with High Thermoelectric Performance.”</cite>
+                <span>Science 371.6531 (2021): 830–834.</span>
+              </li>
+              <li>
+                Jin, Min, et al.
+                <cite>“Investigation on Low-Temperature Thermoelectric Properties of Ag<sub>2</sub>Se Polycrystal Fabricated by Using Zone-Melting Method.”</cite>
+                <span>The Journal of Physical Chemistry Letters 12.34 (2021): 8246–8255.</span>
+              </li>
+              <li>
+                Liu, Shibo, et al.
+                <cite>“Ultralow Chromium Doping Enables All-PbSe Thermoelectric Cooling.”</cite>
+                <span>Science 392.6802 (2026): 1056–1060.</span>
+              </li>
+              <li>
+                Mao, Jun, et al.
+                <cite>“High Thermoelectric Cooling Performance of n-Type Mg<sub>3</sub>Bi<sub>2</sub>-Based Materials.”</cite>
+                <span>Science 365.6452 (2019): 495–498.</span>
+              </li>
+              <li>
+                Sun, Chuanyao, et al.
+                <cite>“Flexible Thermoelectric Device with Blade-Like Structure for Ultrahigh Output Performance.”</cite>
+                <span>Watt 1.1 (2026): 3.</span>
+              </li>
+              <li>
+                Zhao, Kunpeng, et al.
+                <cite>“Enhanced Thermoelectric Performance through Tuning Bonding Energy in Cu<sub>2</sub>Se<sub>1−<i>x</i></sub>S<sub><i>x</i></sub> Liquid-Like Materials.”</cite>
+                <span>Chemistry of Materials 29.15 (2017): 6367–6377.</span>
+              </li>
+              <li>
+                Zhao, Kunpeng, et al.
+                <cite>“Are Cu<sub>2</sub>Te-Based Compounds Excellent Thermoelectric Materials?”</cite>
+                <span>Advanced Materials 31.49 (2019): 1903480.</span>
+              </li>
+            </ol>
+          </section>

@@ -1,0 +1,135 @@
+<section class="pm-part" id="pm-flexibility" aria-labelledby="pm-flexibility-title">
+      
+      <div class="pm-applications">
+        <article>
+          <svg viewBox="0 0 280 115" aria-hidden="true" focusable="false"><path class="pm-app-base" d="M28 94 Q75 82 96 59 Q130 20 175 38 Q218 57 252 49 L252 85 Q214 92 181 73 Q148 55 122 83 Q88 111 28 113Z"/><path class="pm-app-device" d="M81 67 Q126 14 180 37 L192 26 Q128 0 70 56Z"/><path class="pm-app-line" d="M83 60 Q126 17 184 31"/><circle cx="130" cy="28" r="3"/><circle cx="146" cy="26" r="3"/></svg>
+          <p class="pm-stage">Conform &amp; follow motion</p><h4>Wearables &amp; skin sensors</h4><p>Fit a curved surface and move with the body while maintaining contact and electrical function.</p><p class="pm-check"><strong>Evaluate</strong> Bending radius, repeated cycles, contact stability, and output under motion.</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 280 115" aria-hidden="true" focusable="false"><path class="pm-app-base" d="M28 103 Q140 18 252 103 V114 H28Z"/><path class="pm-app-device" d="M42 84 Q140 6 238 84 L238 94 Q140 16 42 94Z"/><path class="pm-app-line" d="M42 89 Q140 11 238 89 M81 60V70 M120 45V55 M159 46V56 M198 61V71"/><circle cx="232" cy="22" r="10" class="pm-app-sun"/><path class="pm-app-line" d="M232 5V0 M249 22H256 M216 22H209 M232 39V45"/></svg>
+          <p class="pm-stage">Wrap a curved surface</p><h4>Conformal solar cells</h4><p>Use thin semiconductor sheets on curved supports. Edge and surface quality become part of the mechanical design.<a class="pt-cite" href="#ref-1" data-te-jump="ref-1" aria-label="Reference 1">[1]</a></p><p class="pm-check"><strong>Evaluate</strong> Surface strain, edge defects, thermal cycling, and retained efficiency.</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 280 115" aria-hidden="true" focusable="false"><path class="pm-app-base" d="M28 94H252V101H28Z"/><path class="pm-app-device" d="M43 62 L104 62 Q122 62 125 44 Q130 12 158 12 Q190 12 194 47 Q197 74 237 74 L237 88 Q185 88 180 53 Q177 25 158 25 Q142 25 138 48 Q132 76 104 76 H43Z"/><path class="pm-app-line" d="M44 69H102 Q129 69 132 46 Q136 18 158 18 Q183 18 187 50 Q191 81 236 81"/></svg>
+          <p class="pm-stage">Form &amp; retain a shape</p><h4>Deformable TE foils</h4><p>Roll or form a plastic semiconductor into a useful geometry, then operate it within an appropriate service window.<a class="pt-cite" href="#ref-2" data-te-jump="ref-2" aria-label="Reference 2">[2]</a></p><p class="pm-check"><strong>Evaluate</strong> Forming strain, cracking, and transport properties after deformation.</p>
+        </article>
+      </div>
+      <div class="pm-bending">
+        <div class="pm-bending-copy"><p class="section-kicker">Material × geometry</p><h4>A brittle material can still bend.</h4><p>For a thin, homogeneous sheet of thickness <var>h</var> bent to radius <var>R</var>, reducing thickness lowers both the surface strain at a given radius and the force needed to bend it. This gives an elastic route to flexibility.<a class="pt-cite" href="#ref-3" data-te-jump="ref-3" aria-label="Reference 3">[3]</a></p></div>
+        <div class="pm-equations"><div><span>Surface strain</span><strong class="pm-math"><var>ε</var><sub>max</sub> ≈ <var>h</var> / (2<var>R</var>)</strong><p>Thinner sheet → less strain at the same radius.</p></div><div><span>Elastic bending limit</span><strong class="pm-math"><var>R</var><sub>min</sub> ≈ <var>h</var> / (2<var>ε</var><sub>limit</sub>)</strong><p>Use the recoverable strain limit; fracture can set the limit in brittle materials.</p></div><small>Simple bending of a free-standing sheet; <var>R</var> is measured at the neutral plane. At fixed modulus and width, bending rigidity scales with <span class="pm-math"><var>h</var><sup>3</sup></span>.</small></div>
+      </div>
+      <div class="pm-route-note"><p><strong>Elastic flexibility</strong><br />Bend and recover during use.</p><span aria-hidden="true">+</span><p><strong>Intrinsic plasticity</strong><br />Form a permanent shape without fracture.</p><p class="pm-route-takeaway">A ductile thin foil can use both: plastic forming during fabrication and elastic bending during service.</p></div>
+      <details open class="pm-flex-explainer" id="pm-flexibility-explorer">
+        <summary>Explore flexibility: compare the routes &amp; try the thickness demo <span aria-hidden="true">+</span></summary>
+        <div class="pm-flex-explainer-body">
+<div class="pt-detailed-diagram"><figure class="pt-diagram"><picture><source media="(max-width: 520px)" srcset="{{root}}assets/research/plastic-te-flexibility-mobile.svg" width="320" height="636" /><img src="{{root}}assets/research/plastic-te-flexibility.svg" width="640" height="360" alt="Compliant architecture around rigid semiconductor islands versus plastic flow inside a continuous semiconductor." loading="lazy" decoding="async" /></picture><figcaption>Original schematic. The slip lines are symbolic, not a crystallographic model.</figcaption></figure></div>
+<div class="pt-table-wrap"><table class="pt-table"><caption class="visually-hidden">Comparison of extrinsic flexibility and intrinsic plasticity</caption><thead><tr><th scope="col">Design question</th><th scope="col">Extrinsic flexibility</th><th scope="col">Intrinsic plasticity</th></tr></thead><tbody><tr><th scope="row">What changes?</th><td>Thickness, geometry, interconnects, or the supporting architecture.</td><td>Permanent deformation within the semiconductor.</td></tr><tr><th scope="row">How does it work?</th><td>Reduce strain in a thin sheet or accommodate bending between rigid elements.</td><td>Enable slip and other plastic deformation mechanisms before fracture.</td></tr><tr><th scope="row">Examples</th><td>Thin silicon sheets; rigid TE pillars in flexible supports.</td><td>Ductile α-Ag<sub>2</sub>S and selected Ag<sub>2</sub>S-based alloys.</td></tr><tr><th scope="row">What must be checked?</th><td>Curvature, surface strain, interfaces, and cyclic reliability.</td><td>Loading mode, plastic strain, toughness, and retained transport properties.</td></tr></tbody></table></div><p class="pt-note">The two routes can be combined. Thin foils made from a ductile semiconductor benefit from both their material response and their geometry.<a class="pt-cite" href="#ref-4" data-te-jump="ref-4" aria-label="Reference 4">[4]</a><a class="pt-cite" href="#ref-3" data-te-jump="ref-3" aria-label="Reference 3">[3]</a><a class="pt-cite" href="#ref-5" data-te-jump="ref-5" aria-label="Reference 5">[5]</a><a class="pt-cite" href="#ref-2" data-te-jump="ref-2" aria-label="Reference 2">[2]</a></p>
+          <section class="flexibility-section" aria-labelledby="flexibility-title">
+            <div class="mechanics-section-heading">
+              <p class="section-kicker">Interactive / Extrinsic flexibility</p>
+              <h3 id="flexibility-title">Same material. Different thickness.</h3>
+              <p>A thin silicon sheet can bend elastically even though bulk silicon is brittle. Drag the thickness to explore why.</p>
+            </div>
+
+            <div class="flex-demo" data-flex-demo data-state="elastic">
+              <div class="flex-stage">
+                <div class="flex-stage-top">
+                  <span class="flex-specimen"><span class="flex-si">Si</span>Free-standing silicon sheet</span>
+                  <span class="flex-state" data-flex-state>Elastic bending</span>
+                </div>
+                <svg class="flex-wafer" viewBox="0 0 700 410" role="img" aria-labelledby="flex-svg-title flex-svg-desc">
+                  <title id="flex-svg-title">Thickness-dependent bending of a silicon sheet</title>
+                  <desc id="flex-svg-desc">An illustrative silicon sheet bends without fracture when its surface strain stays below the assumed failure strain.</desc>
+                  <defs>
+                    <linearGradient id="flex-silicon" x1="0" y1="1" x2="0.8" y2="0">
+                      <stop offset="0" stop-color="#243b55" />
+                      <stop offset="0.38" stop-color="#446480" />
+                      <stop offset="0.7" stop-color="#8196ad" />
+                      <stop offset="1" stop-color="#343b67" />
+                    </linearGradient>
+                    <linearGradient id="flex-edge" x1="0" y1="0" x2="0" y2="1">
+                      <stop stop-color="#adbed0" /><stop offset="1" stop-color="#41566e" />
+                    </linearGradient>
+                    <radialGradient id="flex-shadow"><stop stop-color="#304957" stop-opacity="0.18" /><stop offset="1" stop-color="#304957" stop-opacity="0" /></radialGradient>
+                  </defs>
+                  <ellipse cx="350" cy="331" rx="242" ry="37" fill="url(#flex-shadow)" />
+                  <path d="M65 337 H635" stroke="#cbd7d7" stroke-width="1" />
+                  <g data-flex-guide fill="none" stroke="#6c8b89" stroke-width="1.2" stroke-dasharray="4 5"></g>
+                  <g data-flex-sheet></g>
+                  <g data-flex-annotations></g>
+                </svg>
+                <div class="flex-stage-bottom">
+                  <p data-flex-caption>Thin enough to reach the target radius and recover on release.</p>
+                  <button class="flex-load-button" type="button" data-flex-load aria-pressed="true"><span aria-hidden="true">↗</span> Release sample</button>
+                </div>
+                <p class="flex-scale-note">Geometry schematic · thickness exaggerated · no substrate</p>
+              </div>
+
+              <div class="flex-controls">
+                <div class="flex-control-heading"><span class="meta">Explore the geometry</span><button type="button" class="flex-reset" data-flex-reset>Reset</button></div>
+                <div class="flex-thickness-heading"><label for="flex-thickness">Sheet thickness <i>h</i></label><output for="flex-thickness" data-flex-thickness-output>60 <span>μm</span></output></div>
+                <div class="flex-range-wrap">
+                  <input id="flex-thickness" type="range" min="20" max="500" step="1" value="60" aria-describedby="flex-thickness-help flex-threshold" />
+                  <span class="flex-critical-tick" data-flex-critical-tick aria-hidden="true"></span>
+                </div>
+                <div class="flex-range-labels" id="flex-thickness-help"><span>20 μm · thin</span><span>thick · 500 μm</span></div>
+                <div class="flex-presets" aria-label="Thickness presets">
+                  <button type="button" data-flex-preset="60" aria-pressed="true">60 μm</button>
+                  <button type="button" data-flex-preset="180" aria-pressed="false">180 μm</button>
+                  <button type="button" data-flex-preset="500" aria-pressed="false">500 μm</button>
+                </div>
+                <fieldset class="flex-radius">
+                  <legend>Target bending radius <i>R</i></legend>
+                  <div class="flex-radius-options">
+                    <label><input type="radio" name="flex-radius" value="5" /><span>5 mm</span></label>
+                    <label><input type="radio" name="flex-radius" value="10" checked /><span>10 mm</span></label>
+                    <label><input type="radio" name="flex-radius" value="20" /><span>20 mm</span></label>
+                  </div>
+                </fieldset>
+                <div class="flex-strain">
+                  <div><span>Strain required at target <i>R</i></span><strong data-flex-strain>0.30%</strong></div>
+                  <div class="flex-strain-track" aria-hidden="true"><span data-flex-strain-bar></span><i></i></div>
+                  <p>Assumed failure strain <strong>0.50%</strong></p>
+                </div>
+                <p class="flex-threshold" id="flex-threshold">At this radius, <strong>h<sub>c</sub> = <span data-flex-critical>100</span> μm</strong></p>
+                <p class="flex-assumption">Illustrative failure criterion, not a measured Si threshold. Actual limits depend on defects, surfaces, orientation, and loading.</p>
+                <p class="visually-hidden" data-flex-live aria-live="polite" aria-atomic="true"></p>
+              </div>
+
+              <div class="flex-metrics" aria-label="Bending relationships">
+                <div><span>Surface strain at target radius</span><strong>ε = h / (2R)</strong><p>Less thickness → less strain.</p></div>
+                <div><span>Minimum radius in this model</span><strong>R<sub>min</sub> = <output data-flex-min-radius>6.0</output> <small>mm</small></strong><p>R<sub>min</sub> = h / (2ε<sub>limit</sub>)</p></div>
+                <div><span>Relative bending rigidity</span><strong><output data-flex-rigidity>0.0017</output><small> ×</small></strong><p>∝ h³ · normalized to a 500 μm sheet</p></div>
+              </div>
+            </div>
+            <noscript><p class="flex-no-script">Enable JavaScript to adjust the sheet. At h = 60 μm and R = 10 mm, ε = 0.30%, below the illustrative 0.50% failure strain.</p></noscript>
+
+            <div class="flex-reading">
+              <div class="flex-takeaway"><span class="meta">What changes?</span><p>Geometry changes the bending response. <strong>The material remains intrinsically brittle.</strong> Elastic bending recovers on unloading; plastic deformation leaves a permanent shape change.</p></div>
+              <details class="flex-model-notes"><summary>Model &amp; assumptions <span aria-hidden="true">+</span></summary>
+                <div>
+                  <p>For a homogeneous, free-standing sheet in elastic bending, the neutral plane lies at mid-thickness and ε<sub>max</sub> = h/(2R). Here, R is measured at that plane. The illustrative limit ε<sub>limit</sub> = 0.50% is held constant as thickness changes; equality marks the failure boundary.</p>
+                  <p>At a chosen R, h<sub>c</sub> = 2Rε<sub>limit</sub>. This is a geometry-dependent boundary, not a universal brittle-to-flexible transition. Above it, the schematic shows fracture before the target curvature is reached; the strain readout is the required target strain, not a post-fracture measurement. Changing thickness or radius starts a new specimen.</p>
+                  <p>For fixed width, elastic modulus, and Poisson ratio, bending rigidity scales as h³. The visualization prescribes curvature rather than force. Real strength may also depend on thickness, surface damage, edge quality, and flaw statistics. Substrates and multilayers shift the neutral plane.</p>
+                  <p>Peng and Snyder express flexibility as 1/R<sub>min</sub> = (2/h)(σ<sub>y</sub>/E), with σ<sub>y</sub>/E as the material figure of merit. For this brittle-Si illustration, ε<sub>limit</sub> denotes a fracture limit rather than plastic yielding.</p>
+                </div>
+              </details>
+            </div>
+          </section>
+
+          <aside class="mechanics-literature" aria-labelledby="flex-literature-title">
+            <div class="mechanics-literature-label"><span class="meta">From geometry to devices</span><h3 id="flex-literature-title">Flexible silicon solar cells</h3></div>
+            <div><p>Liu and colleagues demonstrated flexible solar cells using approximately 60 μm silicon wafers with blunted edges. Thinning and edge treatment work together: the latter reduces fracture initiation at sharp surface features near the wafer edge.</p><a href="https://doi.org/10.1038/s41586-023-05921-z" target="_blank" rel="noopener">Liu et al. · Nature 617, 717–723 (2023) <span aria-hidden="true">↗</span></a></div>
+          </aside>
+<section class="pt-detail-section"><p class="section-kicker">Material response / Intrinsic plasticity</p><h3>The Ag<sub>2</sub>S family opens another route.</h3><p>Room-temperature ductility in α-Ag<sub>2</sub>S showed that an inorganic semiconductor can undergo substantial plastic deformation. The reported bonding picture combines relatively weak interactions between planes with bonding rearrangements that suppress cleavage during slip.<a class="pt-cite" href="#ref-5" data-te-jump="ref-5" aria-label="Reference 5">[5]</a></p><p>Alloying within silver chalcogenides then provides a way to connect deformability with thermoelectric transport. Ag<sub>2</sub>S-based materials have been used in flexible inorganic thermoelectric devices; my cubic Ag<sub>2</sub>(S,Se,Te) study extends the composition–structure–property design space.<a class="pt-cite" href="#ref-6" data-te-jump="ref-6" aria-label="Reference 6">[6]</a><a class="pt-cite" href="#ref-2" data-te-jump="ref-2" aria-label="Reference 2">[2]</a></p><p class="pt-note">Plasticity depends on composition, phase, temperature, and loading. The ductility of one Ag<sub>2</sub>S-based material should not be assigned to every silver chalcogenide.</p></section>
+        </div>
+      </details>
+    </section>
+<section class="pt-references" id="references" aria-labelledby="refs-title"><div class="pt-reference-heading"><h3 id="refs-title" tabindex="-1">References</h3></div><ol class="pt-ref-list">
+<li id="ref-1" tabindex="-1"><span class="pt-ref-number">[1]</span><p>W. Liu et al. <a href="https://doi.org/10.1038/s41586-023-05921-z" target="_blank" rel="noopener">Flexible solar cells based on foldable silicon wafers with blunted edges.</a> <cite>Nature 617, 717–723 (2023).</cite></p></li>
+<li id="ref-2" tabindex="-1" class="pt-ref-own"><span class="pt-ref-number">[2]</span><p><strong>Heyang Chen et al.</strong> <a href="https://doi.org/10.1002/aenm.202303473" target="_blank" rel="noopener">High-Entropy Cubic Pseudo-Ternary Ag₂(S, Se, Te) Materials With Excellent Ductility and Thermoelectric Performance.</a> <cite>Advanced Energy Materials 14, 2303473 (2024).</cite></p></li>
+<li id="ref-3" tabindex="-1"><span class="pt-ref-number">[3]</span><p>J. Peng &amp; G. J. Snyder. <a href="https://doi.org/10.1126/science.aaz5704" target="_blank" rel="noopener">A figure of merit for flexibility.</a> <cite>Science 366, 690–691 (2019).</cite></p></li>
+<li id="ref-4" tabindex="-1"><span class="pt-ref-number">[4]</span><p>S. Hong et al. <a href="https://doi.org/10.1126/sciadv.aaw0536" target="_blank" rel="noopener">Wearable thermoelectrics for personalized thermoregulation.</a> <cite>Science Advances 5, eaaw0536 (2019).</cite></p></li>
+<li id="ref-5" tabindex="-1"><span class="pt-ref-number">[5]</span><p>X. Shi et al. <a href="https://doi.org/10.1038/s41563-018-0047-z" target="_blank" rel="noopener">Room-temperature ductile inorganic semiconductor.</a> <cite>Nature Materials 17, 421–426 (2018).</cite></p></li>
+<li id="ref-6" tabindex="-1"><span class="pt-ref-number">[6]</span><p>J. Liang et al. <a href="https://doi.org/10.1039/C9EE01777A" target="_blank" rel="noopener">Flexible thermoelectrics: from silver chalcogenides to full-inorganic devices.</a> <cite>Energy &amp; Environmental Science 12, 2983–2990 (2019).</cite></p></li>
+</ol></section>

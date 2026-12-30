@@ -1,0 +1,663 @@
+<!doctype html>
+<!-- Built by site-source/build.py from site-source/home.html. -->
+<html lang="en">
+  <head>
+    <script>
+      // Old addresses such as /#plastic-te now have their own pages.
+      (function () {
+        var moved = {
+          "plastic-te": "{{page:plastic-te/}}", "te-materials": "{{page:plastic-te/}}",
+          "plastic-te-applications": "{{page:plastic-te/chip-cooling/}}",
+          "plastic-te-mechanics": "{{page:plastic-te/stress-strain-curves/}}", "mechanics": "{{page:plastic-te/stress-strain-curves/}}",
+          "plastic-te-flexibility": "{{page:plastic-te/bending-brittle-semiconductors/}}",
+          "plastic-te-ag2se": "{{page:plastic-te/tough-silver-selenide/}}", "plastic-te-ag2ssete": "{{page:plastic-te/ductile-silver-chalcogenides/}}",
+          "agent-workspace": "{{page:agent-workspace/}}", "current-work": "{{page:agent-workspace/}}"
+        };
+        var to = function () { var url = moved[location.hash.slice(1)]; if (url) location.replace(url); };
+        to();
+        addEventListener("hashchange", to);
+      })();
+    </script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Heyang Chen's personal homepage for thermoelectric research, materials data workflows, and research software."
+    />
+    <meta name="theme-color" content="#f8f3ea" />
+    <title>Heyang Chen</title>
+    <link rel="icon" href="favicon.ico?v=2" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/profile/favicon-32.png?v=2" />
+    <link rel="icon" type="image/png" sizes="64x64" href="assets/profile/favicon-64.png?v=2" />
+    <link rel="apple-touch-icon" href="assets/profile/apple-touch-icon.png" />
+    <link rel="stylesheet" href="assets/styles.css?v={{v}}" />
+    <link rel="stylesheet" href="assets/plastic-te.css?v={{v}}" />
+    <link rel="stylesheet" href="assets/te-system.css?v={{v}}" />
+    <link rel="stylesheet" href="assets/te-dark.css?v={{v}}" />
+    <link rel="stylesheet" href="assets/site-theme.css?v={{v}}" />
+    <link rel="stylesheet" href="assets/cation.css?v={{v}}" />
+    <link rel="stylesheet" href="assets/blog.css?v={{v}}" />
+  </head>
+  <body>
+    <script>try{var t=localStorage.getItem("te-theme")||localStorage.getItem("tepb-theme");if(t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches)document.body.classList.add("te-dark")}catch(e){}</script>
+    <header class="site-header" data-header>
+      <a class="brand" href="#home" aria-label="Heyang Chen homepage" data-view-link="home">
+        <span class="brand-mark" aria-hidden="true"><img src="assets/profile/cat-avatar-popout.png" alt="" width="36" height="48" decoding="async" /></span>
+        <span>Heyang Chen</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation" data-nav>
+        <a href="#home" data-view-link="home">Home</a>
+        <a href="{{page:plastic-te/}}">Plastic TE Materials</a>
+        <a href="{{page:te-plotbench/}}">TE-PlotBench</a>
+        <a href="{{page:agent-workspace/}}">Agent Workspace</a>
+        <a href="#about" data-view-link="about">About</a>
+        <a href="#contact" data-view-link="contact">Contact</a>
+      </nav>
+      <div class="header-tools">
+        <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode" data-theme-toggle>
+          <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.75a7.25 7.25 0 0 0 0 14.5z" fill="currentColor"/></svg>
+        </button>
+        <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" data-nav-toggle>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="page-view pt-page home-view is-active" id="home" data-view="home" aria-labelledby="hero-title">
+        <div class="blog-shell">
+          <header class="blog-mast">
+            <img src="assets/profile/heyang-chen-portrait.jpg" alt="Heyang Chen standing in front of an ornate campus building" width="1000" height="1250" decoding="async" />
+            <div>
+              <h1 id="hero-title">Heyang Chen</h1>
+              <p class="blog-dek">Thermoelectric semiconductors that bend, <em>and materials data you can trust.</em></p>
+            </div>
+            <div class="blog-bio">
+              <p>I study how structure, transport and mechanics shape functional semiconductors, and build agent workflows that make materials data easier to trust, compare and reuse.</p>
+              <p>Research Fellow at Nanyang Technological University. Visiting Postdoctoral Fellow in the Kanatzidis Group at Northwestern University.</p>
+              <p class="blog-links"><a href="#about" data-view-link="about">About me</a><a href="assets/cv/Heyang_Chen_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a><a href="#contact" data-view-link="contact">Contact</a></p>
+            </div>
+          </header>
+
+          {{lead}}
+
+          <nav class="blog-nav" aria-label="Series">{{series-nav}}</nav>
+
+          {{series}}
+
+          <section class="blog-block blog-else" aria-labelledby="else-h">
+            <header><h2 id="else-h">Also here</h2></header>
+            <div class="blog-cards">
+              <a class="blog-card is-photo" href="#about" data-view-link="about"><img src="assets/astro/andromeda-m31.jpg" width="640" height="360" alt="The Andromeda Galaxy (M31) from my astrophotography gallery" loading="lazy" /><b>Night-sky photographs</b><span>Nine deep-sky images, with field notes, on the About page.</span></a>
+              <div class="blog-card is-text"><b>Kanatzidis Group website preview</b><span>A proposed new website for the group’s research, people, publications and news. Suggestions on content, navigation and design are welcome.</span><p class="blog-links"><a href="/kanatzidis-demo/">Open the preview</a><a href="mailto:heyang.chen@northwestern.edu?subject=Kanatzidis%20website%20demo%20feedback">Share feedback</a></p></div>
+              <div class="blog-card is-text"><b>Get in touch</b><span>Email is the best way to reach me. Code, notes and project updates are on GitHub.</span><p class="blog-links"><a href="mailto:heyang.chen@northwestern.edu">heyang.chen@northwestern.edu</a><a href="https://github.com/aioyouko">github.com/aioyouko</a></p></div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section class="page-view" id="about" data-view="about" hidden aria-labelledby="about-title">
+        <div class="page-shell">
+          <a class="back-link" href="#home" data-view-link="home">&larr; Overview</a>
+          <div class="profile-layout about-intro">
+            <div class="profile-copy">
+              <p class="section-kicker hero-kicker">Heyang Chen</p>
+              <h2 id="about-title" class="hero-title">About me</h2>
+              <p class="hero-lede">My research connects <em>materials synthesis, transport physics, and mechanical properties.</em></p>
+              <p class="hero-intro">I am a Research Fellow at Nanyang Technological University and a Visiting Postdoctoral Fellow at Northwestern University.</p>
+              <p class="hero-intro">
+                My work spans high-entropy thermoelectric materials, ductile inorganic semiconductors, and flexible
+                devices. I also develop <a class="profile-inline-link" href="{{page:agent-workspace/}}">TEDEX</a>,
+                a command-line harness and set of AI agent skills for experimental data management, transport modeling,
+                scientific plotting, and materials screening.
+              </p>
+              <div class="profile-links" aria-label="CV and academic profiles">
+                <a href="assets/cv/Heyang_Chen_CV.pdf" target="_blank" rel="noopener">CV (PDF) <span aria-hidden="true">&nearr;</span></a>
+                <a href="https://scholar.google.com/citations?user=YEV-WyIAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar <span aria-hidden="true">&nearr;</span></a>
+                <a href="https://orcid.org/0009-0004-5136-6317" target="_blank" rel="noopener">ORCID <span aria-hidden="true">&nearr;</span></a>
+              </div>
+            </div>
+          </div>
+
+          <nav class="page-contents" data-cols="3" aria-label="About sections"><a href="#about" data-te-jump="about-experience"><span>01</span> Work experience</a><a href="#about" data-te-jump="about-education"><span>02</span> Education</a><a href="#about" data-te-jump="about-personal"><span>03</span> Outside the lab</a></nav>
+
+          <div class="about-background">
+            <section class="career-section" id="about-experience" aria-labelledby="experience-title">
+              <div class="career-heading">
+                <p class="section-kicker">Research appointments</p>
+                <h3 id="experience-title">Work experience</h3>
+              </div>
+              <ol class="career-list">
+                <li class="career-entry">
+                  <p class="career-date"><time datetime="2025-11">Nov 2025</time> &ndash; Present</p>
+                  <div class="career-details">
+                    <h4>Northwestern University</h4>
+                    <p class="career-role">Visiting Postdoctoral Fellow &middot; Department of Chemistry</p>
+                    <p class="career-location">Evanston, IL, USA</p>
+                    <p class="career-advisors">Supervisor: Prof. Mercouri G. Kanatzidis</p>
+                    <p class="career-summary">
+                      Exploring new chalcogenides and high-entropy thermoelectric materials with low thermal
+                      conductivity, alongside TEDEX workflows for data analysis and AI-assisted materials screening.
+                    </p>
+                    <div class="career-links" aria-label="Research at Northwestern">
+                      <a href="{{page:agent-workspace/}}">Agent Workspace <span aria-hidden="true">&rarr;</span></a>
+                    </div>
+                  </div>
+                </li>
+                <li class="career-entry">
+                  <p class="career-date"><time datetime="2025-05">May 2025</time> &ndash; Present</p>
+                  <div class="career-details">
+                    <h4>Nanyang Technological University</h4>
+                    <p class="career-role">Research Fellow &middot; School of Materials Science and Engineering</p>
+                    <p class="career-location">Singapore</p>
+                    <p class="career-advisors">Supervisor: Prof. Qingyu Yan</p>
+                    <p class="career-summary">Research in thermoelectric materials and their electrical and thermal transport properties.</p>
+                  </div>
+                </li>
+              </ol>
+            </section>
+
+            <section class="career-section" id="about-education" aria-labelledby="education-title">
+              <div class="career-heading">
+                <p class="section-kicker">Academic background</p>
+                <h3 id="education-title">Education</h3>
+              </div>
+              <ol class="career-list">
+                <li class="career-entry">
+                  <p class="career-date"><time datetime="2019-09">Sep 2019</time> &ndash; <time datetime="2025-03">Mar 2025</time></p>
+                  <div class="career-details">
+                    <h4>Shanghai Jiao Tong University</h4>
+                    <p class="career-role">Ph.D. in Materials Science and Engineering</p>
+                    <p class="career-location">Shanghai, China</p>
+                    <p class="career-advisors">Supervisors: Prof. Xun Shi and Prof. Tian-Ran Wei</p>
+                    <p class="career-summary">
+                      Doctoral research on thermoelectric transport and plasticity in inorganic semiconductors,
+                      including silver chalcogenides and van der Waals materials for flexible thermoelectric devices,
+                      wearable electronics, and sensors.
+                    </p>
+                    <div class="career-links" aria-label="Doctoral research themes">
+                      <a href="{{page:plastic-te/}}" data-view-link="plastic-te">Plastic TE Materials <span aria-hidden="true">&rarr;</span></a>
+                    </div>
+                  </div>
+                </li>
+                <li class="career-entry">
+                  <p class="career-date"><time datetime="2015-09">Sep 2015</time> &ndash; <time datetime="2019-06">Jun 2019</time></p>
+                  <div class="career-details">
+                    <h4>Shanghai Jiao Tong University</h4>
+                    <p class="career-role">B.S. in Materials Science and Engineering</p>
+                    <p class="career-location">Shanghai, China</p>
+                  </div>
+                </li>
+              </ol>
+            </section>
+          </div>
+
+          <section class="personal-pages" id="about-personal" aria-labelledby="personal-pages-title">
+            <div class="personal-pages-heading">
+              <div>
+                <p class="section-kicker">Beyond research</p>
+                <h3 id="personal-pages-title">Small records outside the lab</h3>
+              </div>
+              <p>
+                Outside the lab, I enjoy astrophotography and keeping small visual records of the world around me.
+                This is a home for deep-sky images and personal notes.
+              </p>
+            </div>
+
+            <div class="personal-topic-row" role="tablist" aria-label="Personal content sections">
+              <button
+                class="personal-topic is-active"
+                type="button"
+                role="tab"
+                aria-selected="true"
+                aria-controls="astro-gallery-panel"
+                data-personal-tab="astro-gallery-panel"
+              >
+                <span>Astro</span>
+                <small>Deep-sky frames</small>
+              </button>
+              <button
+                class="personal-topic"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                aria-controls="pet-notes"
+                data-personal-tab="pet-notes"
+              >
+                <span>Pet</span>
+                <small>Quiet moments</small>
+              </button>
+              <button
+                class="personal-topic"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                aria-controls="bird-notes"
+                data-personal-tab="bird-notes"
+              >
+                <span>Bird</span>
+                <small>Field sightings</small>
+              </button>
+              <button
+                class="personal-topic"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                aria-controls="running-notes"
+                data-personal-tab="running-notes"
+              >
+                <span>Running</span>
+                <small>Routes and races</small>
+              </button>
+            </div>
+
+            <section
+              class="personal-page is-active"
+              id="astro-gallery-panel"
+              role="tabpanel"
+              aria-labelledby="gallery-title"
+              data-personal-panel
+            >
+              <div class="personal-page-header">
+                <div>
+                  <p class="section-kicker">Astrophotography</p>
+                  <h3 id="gallery-title">Deep-sky gallery</h3>
+                </div>
+                <p>
+                  My own nebula and Milky Way frames, paired with a few object facts. Distances are approximate, and
+                  wide-field images can include structures at many depths along the same line of sight.
+                </p>
+              </div>
+
+              <div class="astro-gallery" aria-label="Astrophotography deep-sky gallery">
+              <figure>
+                <a class="astro-image-link" href="assets/astro/andromeda-m31.jpg" target="_blank" rel="noopener">
+                  <img
+                    class="astro-crop-center"
+                    src="assets/astro/andromeda-m31.jpg"
+                    alt="Astrophotograph of Messier 31, the Andromeda Galaxy"
+                    decoding="async"
+                  />
+                </a>
+                <figcaption>
+                  <h4>M31 | Andromeda Galaxy</h4>
+                  <p>
+                    The nearest major spiral galaxy to the Milky Way, bright enough to see from a dark site.
+                  </p>
+                  <dl class="astro-facts">
+                    <div>
+                      <dt>Type</dt>
+                      <dd>Spiral galaxy</dd>
+                    </div>
+                    <div>
+                      <dt>Constellation</dt>
+                      <dd>Andromeda</dd>
+                    </div>
+                    <div>
+                      <dt>Distance</dt>
+                      <dd>About 2.5 million ly</dd>
+                    </div>
+                  </dl>
+                </figcaption>
+              </figure>
+
+              <figure>
+                <a class="astro-image-link" href="assets/astro/veil-nebula-east-west.jpg" target="_blank" rel="noopener">
+                  <img
+                    class="astro-crop-center"
+                    src="assets/astro/veil-nebula-east-west.jpg"
+                    alt="Astrophotograph of the eastern and western Veil Nebula"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </a>
+                <figcaption>
+                  <h4>Veil Nebula | Cygnus Loop</h4>
+                  <p>
+                    Lace-like shock fronts from an ancient stellar explosion, spread across a huge patch of Cygnus.
+                  </p>
+                  <dl class="astro-facts">
+                    <div>
+                      <dt>Type</dt>
+                      <dd>Supernova remnant</dd>
+                    </div>
+                    <div>
+                      <dt>Constellation</dt>
+                      <dd>Cygnus</dd>
+                    </div>
+                    <div>
+                      <dt>Distance</dt>
+                      <dd>About 2,100 ly</dd>
+                    </div>
+                  </dl>
+                </figcaption>
+              </figure>
+
+              <figure>
+                <a class="astro-image-link" href="assets/astro/eagle-nebula-m16.jpg" target="_blank" rel="noopener">
+                  <img
+                    class="astro-crop-center"
+                    src="assets/astro/eagle-nebula-m16.jpg"
+                    alt="Astrophotograph of Messier 16, the Eagle Nebula"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </a>
+                <figcaption>
+                  <h4>M16 | Eagle Nebula</h4>
+                  <p>
+                    A star-forming emission nebula that contains the famous Pillars of Creation region.
+                  </p>
+                  <dl class="astro-facts">
+                    <div>
+                      <dt>Type</dt>
+                      <dd>Emission nebula</dd>
+                    </div>
+                    <div>
+                      <dt>Constellation</dt>
+                      <dd>Serpens</dd>
+                    </div>
+                    <div>
+                      <dt>Distance</dt>
+                      <dd>About 7,000 ly</dd>
+                    </div>
+                  </dl>
+                </figcaption>
+              </figure>
+
+              <figure>
+                <a class="astro-image-link" href="assets/astro/jellyfish-nebula-ic443.jpg" target="_blank" rel="noopener">
+                  <img
+                    class="astro-crop-center"
+                    src="assets/astro/jellyfish-nebula-ic443.jpg"
+                    alt="Astrophotograph of IC 443, the Jellyfish Nebula"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </a>
+                <figcaption>
+                  <h4>IC 443 | Jellyfish Nebula</h4>
+                  <p>
+                    A turbulent supernova remnant where the blast wave is interacting with surrounding gas clouds.
+                  </p>
+                  <dl class="astro-facts">
+                    <div>
+                      <dt>Type</dt>
+                      <dd>Supernova remnant</dd>
+                    </div>
+                    <div>
+                      <dt>Constellation</dt>
+                      <dd>Gemini</dd>
+                    </div>
+                    <div>
+                      <dt>Distance</dt>
+                      <dd>About 5,000 ly</dd>
+                    </div>
+                  </dl>
+                </figcaption>
+              </figure>
+
+              <figure>
+                <a class="astro-image-link" href="assets/astro/north-america-nebula-ngc7000.jpg" target="_blank" rel="noopener">
+                  <img
+                    class="astro-crop-center"
+                    src="assets/astro/north-america-nebula-ngc7000.jpg"
+                    alt="Astrophotograph of NGC 7000, the North America Nebula"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </a>
+                <figcaption>
+                  <h4>NGC 7000 | North America Nebula</h4>
+                  <p>
+                    A broad H II region shaped by glowing hydrogen gas and dark dust lanes near Deneb.
+                  </p>
+                  <dl class="astro-facts">
+                    <div>
+                      <dt>Type</dt>
+                      <dd>Emission nebula</dd>
+                    </div>
+                    <div>
+                      <dt>Constellation</dt>
+                      <dd>Cygnus</dd>
+                    </div>
+                    <div>
+                      <dt>Distance</dt>
+                      <dd>About 2,000 ly</dd>
+                    </div>
+                  </dl>
+                </figcaption>
+              </figure>
+
+              <figure>
+                <a class="astro-image-link" href="assets/astro/rosette-nebula-ngc2237.jpg" target="_blank" rel="noopener">
+                  <img
+                    class="astro-crop-center"
+                    src="assets/astro/rosette-nebula-ngc2237.jpg"
+                    alt="Astrophotograph of the Rosette Nebula"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </a>
+                <figcaption>
+                  <h4>Rosette Nebula | NGC 2237</h4>
+                  <p>
+                    A circular stellar nursery whose central young cluster has carved a cavity in the gas.
+                  </p>
+                  <dl class="astro-facts">
+                    <div>
+                      <dt>Type</dt>
+                      <dd>H II region</dd>
+                    </div>
+                    <div>
+                      <dt>Constellation</dt>
+                      <dd>Monoceros</dd>
+                    </div>
+                    <div>
+                      <dt>Distance</dt>
+                      <dd>About 5,000 ly</dd>
+                    </div>
+                  </dl>
+                </figcaption>
+              </figure>
+
+              <figure>
+                <a class="astro-image-link" href="assets/astro/california-nebula-ngc1499.jpg" target="_blank" rel="noopener">
+                  <img
+                    class="astro-crop-center"
+                    src="assets/astro/california-nebula-ngc1499.jpg"
+                    alt="Astrophotograph of NGC 1499, the California Nebula"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </a>
+                <figcaption>
+                  <h4>NGC 1499 | California Nebula</h4>
+                  <p>
+                    A long, faint emission nebula ionized by nearby hot stars in the Perseus region.
+                  </p>
+                  <dl class="astro-facts">
+                    <div>
+                      <dt>Type</dt>
+                      <dd>Emission nebula</dd>
+                    </div>
+                    <div>
+                      <dt>Constellation</dt>
+                      <dd>Perseus</dd>
+                    </div>
+                    <div>
+                      <dt>Distance</dt>
+                      <dd>About 1,800 ly</dd>
+                    </div>
+                  </dl>
+                </figcaption>
+              </figure>
+
+              <figure>
+                <a class="astro-image-link" href="assets/astro/cygnus-milky-way-widefield.jpg" target="_blank" rel="noopener">
+                  <img
+                    class="astro-crop-center"
+                    src="assets/astro/cygnus-milky-way-widefield.jpg"
+                    alt="Wide-field astrophotograph of the Milky Way in Cygnus"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </a>
+                <figcaption>
+                  <h4>Cygnus Milky Way Wide Field</h4>
+                  <p>
+                    A dense summer Milky Way field with dark dust, bright stars, and layered hydrogen emission.
+                  </p>
+                  <dl class="astro-facts">
+                    <div>
+                      <dt>Type</dt>
+                      <dd>Milky Way star field</dd>
+                    </div>
+                    <div>
+                      <dt>Constellation</dt>
+                      <dd>Cygnus</dd>
+                    </div>
+                    <div>
+                      <dt>Distance</dt>
+                      <dd>Many depths</dd>
+                    </div>
+                  </dl>
+                </figcaption>
+              </figure>
+
+              <figure>
+                <a class="astro-image-link" href="assets/astro/lagoon-trifid-nebulae.jpg" target="_blank" rel="noopener">
+                  <img
+                    class="astro-crop-lower"
+                    src="assets/astro/lagoon-trifid-nebulae.jpg"
+                    alt="Astrophotograph of the Lagoon Nebula and Trifid Nebula"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </a>
+                <figcaption>
+                  <h4>M8 + M20 | Lagoon and Trifid</h4>
+                  <p>
+                    Two Sagittarius nebulae in one frame: glowing star formation, blue reflection, and dark lanes.
+                  </p>
+                  <dl class="astro-facts">
+                    <div>
+                      <dt>Type</dt>
+                      <dd>Emission and reflection nebulae</dd>
+                    </div>
+                    <div>
+                      <dt>Constellation</dt>
+                      <dd>Sagittarius</dd>
+                    </div>
+                    <div>
+                      <dt>Distance</dt>
+                      <dd>About 5,000 ly</dd>
+                    </div>
+                  </dl>
+                </figcaption>
+              </figure>
+              </div>
+            </section>
+
+            <section class="personal-page personal-note-page" id="pet-notes" role="tabpanel" hidden data-personal-panel>
+              <div class="personal-page-header">
+                <div>
+                  <p class="section-kicker">Pet</p>
+                  <h3>Pet notes</h3>
+                </div>
+                <p>Photos and small records can live here later.</p>
+              </div>
+            </section>
+
+            <section class="personal-page personal-note-page" id="bird-notes" role="tabpanel" hidden data-personal-panel>
+              <div class="personal-page-header">
+                <div>
+                  <p class="section-kicker">Bird</p>
+                  <h3>Bird notes</h3>
+                </div>
+                <p>Field sightings, photos, and short notes can live here later.</p>
+              </div>
+            </section>
+
+            <section class="personal-page personal-note-page" id="running-notes" role="tabpanel" hidden data-personal-panel>
+              <div class="personal-page-header">
+                <div>
+                  <p class="section-kicker">Running</p>
+                  <h3>Running notes</h3>
+                </div>
+                <p>Routes, races, and training snapshots can live here later.</p>
+              </div>
+            </section>
+          </section>
+        </div>
+      </section>
+
+      <section class="page-view" id="contact" data-view="contact" hidden aria-labelledby="contact-title">
+        <div class="page-shell contact-shell">
+          <a class="back-link" href="#home" data-view-link="home">&larr; Overview</a>
+          <div class="contact-panel">
+            <div>
+              <p class="section-kicker hero-kicker">Contact</p>
+              <h2 id="contact-title" class="hero-title">Get in Touch</h2>
+              <p class="hero-lede"><em>Email is the best way to reach me.</em></p>
+              <p class="hero-intro">You can also find code, notes, and project updates on GitHub.</p>
+            </div>
+            <div class="contact-links" aria-label="Contact links">
+              <a href="mailto:heyang.chen@northwestern.edu">heyang.chen@northwestern.edu</a>
+              <a href="mailto:heyang.chen@ntu.edu.sg">heyang.chen@ntu.edu.sg</a>
+              <a href="mailto:aioyouko@gmail.com">aioyouko@gmail.com</a>
+              <a href="https://github.com/aioyouko">github.com/aioyouko</a>
+            </div>
+          </div>
+
+          <section class="affiliation-section" aria-labelledby="research-homes-title">
+            <div class="affiliation-heading">
+              <p class="section-kicker">Research homes</p>
+              <h3 id="research-homes-title">Groups connected to my current work</h3>
+            </div>
+            <div class="affiliation-grid">
+              <a
+                class="affiliation-card"
+                href="https://chemgroups.northwestern.edu/kanatzidis/index.html"
+                target="_blank"
+                rel="noopener"
+              >
+                <span class="affiliation-logo-wrap">
+                  <img src="assets/contact/kanatzidis-logo.png" alt="Kanatzidis Research Group logo" />
+                </span>
+                <span class="affiliation-copy">
+                  <span class="meta">Northwestern University</span>
+                  <strong>Kanatzidis Research Group</strong>
+                  <span>Solid-state chemistry, chalcogenides, and thermoelectric materials.</span>
+                </span>
+              </a>
+              <a
+                class="affiliation-card"
+                href="https://personal.ntu.edu.sg/alexyan/"
+                target="_blank"
+                rel="noopener"
+              >
+                <span class="affiliation-logo-wrap">
+                  <img src="assets/contact/ntu-logo.svg" alt="Nanyang Technological University logo" />
+                </span>
+                <span class="affiliation-copy">
+                  <span class="meta">Nanyang Technological University</span>
+                  <strong>Alex Yan Group</strong>
+                  <span>Functional materials for energy technologies, including thermoelectrics.</span>
+                </span>
+              </a>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <footer class="blog-footer"><div class="blog-shell"><span>Heyang Chen</span><span><a href="#home" data-view-link="home">All articles</a><a href="#about" data-view-link="about">About</a><a href="#contact" data-view-link="contact">Contact</a></span></div></footer>
+
+    <script src="assets/main.js?v={{v}}"></script>
+    <script src="assets/te-materials.js?v={{v}}"></script>
+    <script src="assets/te-theme.js?v={{v}}"></script>
+    <script src="assets/cation.js?v={{v}}"></script>
+  </body>
+</html>

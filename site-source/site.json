@@ -132,11 +132,11 @@
   },
   {
    "id": "te-plotbench",
-   "name": "TE-PlotBench",
+   "name": "Can MLLMs Reliably Recover Data from Interrelated Figures?",
    "report": "extractbench/",
-   "line": "A benchmark of how accurately AI models read scientific figures.",
-   "lede": "A benchmark of how accurately <em>AI models read scientific figures.</em>",
-   "intro": "We gave AI models figures of thermoelectric materials and compared every point they returned with the measurements behind the figures.",
+   "line": "Results from TE-PlotBench, our benchmark of how accurately multimodal large language models (MLLMs) read scientific figures.",
+   "lede": "At high reasoning effort, the two best models get more than 99% of points right in single plots, <em>but eight of the nine main models do worse</em> when the same measurements appear in figures with several panels.",
+   "intro": "TE-PlotBench is our benchmark for multimodal large language models (MLLMs). We gave the models figures of thermoelectric materials and compared every point they returned with the measurements behind the figures.",
    "updated": "December 2026",
    "groups": [
     {
@@ -260,9 +260,10 @@
      ]
     }
    ],
-   "overview": "Overview of TE-PlotBench",
+   "overview": "Overview of the benchmark",
    "summary": "Why materials databases need data from figures, how the benchmark works, and the main results for 18 model versions.",
-   "img": "chart"
+   "img": "chart",
+   "short": "Figures to Data"
   },
   {
    "id": "agent-workspace",

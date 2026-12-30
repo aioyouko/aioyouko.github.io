@@ -16,7 +16,7 @@ SRC = pathlib.Path(__file__).resolve().parent
 REPO = SRC.parent
 PREVIEW = "--out" in sys.argv
 OUT = pathlib.Path(sys.argv[sys.argv.index("--out") + 1]) if PREVIEW else REPO
-V = "20261230c"  # change after editing css or js, so browsers fetch the new file
+V = "20261230d"  # change after editing css or js, so browsers fetch the new file
 
 site = json.loads((SRC / "site.json").read_text())
 SERIES = site["series"]
@@ -24,6 +24,8 @@ report = (REPO / "extractbench/index.html").read_text()
 BENCH = json.JSONDecoder().raw_decode(report[report.index("const D=") + 8:])[0]
 ARTICLES = []
 for s in SERIES:
+    s.setdefault("short", s["name"])  # breadcrumb label for a section with a long name
+    s["head"] = s["name"] if s["short"] != s["name"] else s["overview"]
     s["list"] = [dict(a, group=g["name"], series=s) for g in s["groups"] for a in g["articles"]]
     ARTICLES += s["list"]
 VIEWS = {"home": "", "about": "#about", "contact": "#contact", "plastic-te": "plastic-te/", "agent-workspace": "agent-workspace/",
@@ -181,7 +183,7 @@ def article(a):
     prev, nxt = (s["list"][i - 1] if i else None), (s["list"][i + 1] if i + 1 < len(s["list"]) else None)
     more = "".join(f'<a class="blog-next" href="{{{{page:{x["path"]}}}}}"><span>{w}</span><b>{x["title"]}</b></a>' for w, x in (("Previous", prev), ("Next", nxt)) if x)
     head = f'''<header class="blog-head">
-  <p class="blog-crumb"><a href="{{{{page:blog/}}}}">Blog</a><span aria-hidden="true">/</span><a href="{{{{page:{s["id"]}/}}}}">{s["name"]}</a><span aria-hidden="true">/</span>{a["group"]}</p>
+  <p class="blog-crumb"><a href="{{{{page:blog/}}}}">Blog</a><span aria-hidden="true">/</span><a href="{{{{page:{s["id"]}/}}}}">{s["short"]}</a><span aria-hidden="true">/</span>{a["group"]}</p>
   <h1>{a["title"]}</h1>
   <p class="blog-dek">{a["dek"]}</p>
   <p class="blog-meta">{a["kind"]} · {a["min"]} min read · Updated {s["updated"]}</p>
@@ -244,14 +246,14 @@ def series(s):
     if s["id"] == "agent-workspace":
         tools = '<aside class="blog-tools"><a href="https://github.com/aioyouko/TEDEX" target="_blank" rel="noopener"><b>TEDEX on GitHub</b><span>The code, the demo data and all eight worked cases.</span></a></aside>'
     main = f'''<div class="blog-shell blog-series">
-<header class="blog-head"><p class="blog-crumb"><a href="{{{{page:blog/}}}}">Blog</a><span aria-hidden="true">/</span>{s["name"]}</p><h1>{s["overview"]}</h1><p class="blog-dek">{s["lede"]}</p>
+<header class="blog-head"><p class="blog-crumb"><a href="{{{{page:blog/}}}}">Blog</a><span aria-hidden="true">/</span>{s["short"]}</p><h1>{s["head"]}</h1><p class="blog-dek">{s["lede"]}</p>
 <p class="blog-meta">Overview · {len(s["list"])} articles · Updated {s["updated"]}</p></header>
 <p class="blog-intro">{s["intro"]}</p>
 <div class="blog-keys">{keys}</div>
 {"".join(parts)}
 {tools}
 </div>'''
-    page(s["overview"], s["summary"], s["id"] + "/", "blog", main, ["styles", "te-dark", "site-theme", "cation", "blog"], ["blog", "te-theme", "cation"])
+    page(s["head"], s["summary"], s["id"] + "/", "blog", main, ["styles", "te-dark", "site-theme", "cation", "blog"], ["blog", "te-theme", "cation"])
 
 
 # ---------- blog page and homepage ----------
@@ -287,7 +289,7 @@ def blog():
         pic = svg if s["img"] == "chart" else f'<figure><img src="{{{{root}}}}{s["img"]}" width="640" height="360" alt="" loading="lazy" /></figure>'
         extra = '<p class="blog-extra"><a href="{{page:extractbench/}}">Full report</a><a href="{{page:extractbench/explorer/}}">Curve Explorer</a></p>' if s["report"] else ""
         blocks.append(f'''<section class="blog-block" id="{s["id"]}" aria-labelledby="{s["id"]}-h">
-  <header><h2 id="{s["id"]}-h" tabindex="-1">{s["name"]}</h2><p>{s["line"]}</p></header>
+  <header{" class=is-long" if len(s["name"]) > 40 else ""}><h2 id="{s["id"]}-h" tabindex="-1">{s["name"]}</h2><p>{s["line"]}</p></header>
   <a class="blog-over" href="{{{{page:{s["id"]}/}}}}">{pic}<div><h3>{s["overview"]}</h3><p>{s["summary"]}</p><span class="blog-meta">Overview · Updated {s["updated"]}</span></div></a>
   <div class="blog-cards">{"".join(card(a) for a in s["list"])}</div>{extra}
 </section>''')

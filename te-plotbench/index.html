@@ -5,16 +5,16 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Why materials databases need data from figures, how the benchmark works, and the main results for 18 model versions." />
-    <title>Overview of TE-PlotBench | Heyang Chen</title>
+    <title>Can MLLMs Reliably Recover Data from Interrelated Figures? | Heyang Chen</title>
     <link rel="canonical" href="https://aioyouko.github.io/te-plotbench/" />
     <link rel="icon" href="../favicon.ico?v=2" sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href="../assets/profile/favicon-32.png?v=2" />
     <link rel="apple-touch-icon" href="../assets/profile/apple-touch-icon.png" />
-    <link rel="stylesheet" href="../assets/styles.css?v=20261230c" />
-    <link rel="stylesheet" href="../assets/te-dark.css?v=20261230c" />
-    <link rel="stylesheet" href="../assets/site-theme.css?v=20261230c" />
-    <link rel="stylesheet" href="../assets/cation.css?v=20261230c" />
-    <link rel="stylesheet" href="../assets/blog.css?v=20261230c" />
+    <link rel="stylesheet" href="../assets/styles.css?v=20261230d" />
+    <link rel="stylesheet" href="../assets/te-dark.css?v=20261230d" />
+    <link rel="stylesheet" href="../assets/site-theme.css?v=20261230d" />
+    <link rel="stylesheet" href="../assets/cation.css?v=20261230d" />
+    <link rel="stylesheet" href="../assets/blog.css?v=20261230d" />
   </head>
   <body class="">
     <script>try{var t=localStorage.getItem("te-theme")||localStorage.getItem("tepb-theme");if(t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches)document.body.classList.add("te-dark")}catch(e){}</script>
@@ -34,17 +34,17 @@
     </header>
     <main id="main">
 <div class="blog-shell blog-series">
-<header class="blog-head"><p class="blog-crumb"><a href="../blog/">Blog</a><span aria-hidden="true">/</span>TE-PlotBench</p><h1>Overview of TE-PlotBench</h1><p class="blog-dek">A benchmark of how accurately <em>AI models read scientific figures.</em></p>
+<header class="blog-head"><p class="blog-crumb"><a href="../blog/">Blog</a><span aria-hidden="true">/</span>Figures to Data</p><h1>Can MLLMs Reliably Recover Data from Interrelated Figures?</h1><p class="blog-dek">At high reasoning effort, the two best models get more than 99% of points right in single plots, <em>but eight of the nine main models do worse</em> when the same measurements appear in figures with several panels.</p>
 <p class="blog-meta">Overview · 8 articles · Updated December 2026</p></header>
-<p class="blog-intro">We gave AI models figures of thermoelectric materials and compared every point they returned with the measurements behind the figures.</p>
+<p class="blog-intro">TE-PlotBench is our benchmark for multimodal large language models (MLLMs). We gave the models figures of thermoelectric materials and compared every point they returned with the measurements behind the figures.</p>
 <div class="blog-keys"><a href="../te-plotbench/how-the-test-works/"><strong>90</strong><span>figures with known measurements</span></a><a href="../te-plotbench/how-the-test-works/"><strong>19,803</strong><span>points to recover</span></a><a href="../te-plotbench/one-plot-or-several/"><strong>18</strong><span>model versions from six providers</span></a><a href="../te-plotbench/one-plot-or-several/"><strong>69</strong><span>settings, each a model at one effort level</span></a></div>
 <section class="blog-part"><div><h2>Background</h2><p>One paper reports what a material is made of, how it was made and how it performs, spread over text, tables and figures. Many properties exist only as plotted curves. A useful database needs all of it in one record.</p></div><ol class="blog-rows"><li><a href="../te-plotbench/what-a-record-needs/"><img src="../assets/articles/what-a-record-needs.webp" width="640" height="360" alt="" loading="lazy" /><span><b>Materials databases and records</b><span>What a structured record of a material contains, and why figure data is needed to build one.</span><em>3 min</em></span></a></li></ol></section><section class="blog-part"><div><h2>Bottleneck</h2><p>For every point, a model has to find the marker, match it to a sample in the legend, read both axes and convert the units. A mistake in any step can still give a smooth, believable curve.</p></div><ol class="blog-rows"><li><a href="../te-plotbench/how-figure-reading-fails/"><img src="../assets/articles/how-figure-reading-fails.webp" width="640" height="360" alt="" loading="lazy" /><span><b>Common errors in figure reading</b><span>Three examples: crowded curves, a wrong axis label, and values that were calculated instead of read.</span><em>2 min</em></span></a></li></ol></section><section class="blog-part"><div><h2>Design</h2><p>The figures are drawn from laboratory measurements with known numbers, so every returned point can be scored. The layout, the axis, the units or the prompt is then changed. A last set uses published figures with source data from the authors.</p></div><ol class="blog-rows"><li><a href="../te-plotbench/how-the-test-works/"><img src="../assets/articles/how-the-test-works.webp" width="640" height="360" alt="" loading="lazy" /><span><b>How the benchmark is built</b><span>36 single plots, 39 figures with several panels and 15 published figures, all with known measurements.</span><em>2 min</em></span></a></li></ol></section><section class="blog-part"><div><h2>Results</h2><p>The two best models get more than 99% of the points right on single plots at high effort. Figures with several panels are harder: 63 of the 66 settings that gave complete answers did worse on the same measurements.</p><p>Passing a physics check does not prove that a reading is right. In one example, the values fit the equation at all 55 points, and 4 of the 94 measurements were right.</p></div><ol class="blog-rows"><li><a href="../te-plotbench/one-plot-or-several/"><img src="../assets/articles/one-plot-or-several.webp" width="640" height="360" alt="" loading="lazy" /><span><b>Single plots and multi-panel figures</b><span>Accuracy of every model and effort level on single plots, on figures with several panels and on published figures.</span><em>4 min</em></span></a></li><li><a href="../te-plotbench/wrong-units/"><img src="../assets/articles/wrong-units.webp" width="640" height="360" alt="" loading="lazy" /><span><b>Wrong units in figures</b><span>How often models notice a wrong unit, name the right panel and recover the data, in 17 figures.</span><em>3 min</em></span></a></li><li><a href="../te-plotbench/same-answer-twice/"><img src="../assets/articles/same-answer-twice.webp" width="640" height="360" alt="" loading="lazy" /><span><b>Repeated readings of the same data</b><span>How consistent the models are when the same measurements appear in 16 to 46 questions.</span><em>2 min</em></span></a></li><li><a href="../te-plotbench/watch-the-models-think/"><img src="../assets/articles/watch-the-models-think.webp" width="640" height="360" alt="" loading="lazy" /><span><b>Reasoning traces from three models</b><span>Ten sessions from Qwen 4 Max, Kimi K3 and DeepSeek V4.1 Flash (1214), with replay.</span><em>3 min</em></span></a></li><li><a href="../te-plotbench/what-good-data-costs/"><img src="../assets/articles/what-good-data-costs.webp" width="640" height="360" alt="" loading="lazy" /><span><b>Cost and accuracy</b><span>The cheapest setting for a chosen accuracy, and practical advice for building a database.</span><em>2 min</em></span></a></li></ol></section>
 <aside class="blog-tools"><a href="../extractbench/"><b>Full report</b><span>Every section and chart of the benchmark on one page.</span></a><a href="../extractbench/explorer/"><b>Curve Explorer</b><span>Every curve each model returned, next to the measurements.</span></a></aside>
 </div>
     </main>
     <footer class="blog-footer"><div class="blog-shell"><span>Heyang Chen</span><span><a href="../blog/">Blog</a><a href="../#about">About</a><a href="../#contact">Contact</a></span></div></footer>
-    <script src="../assets/blog.js?v=20261230c"></script>
-    <script src="../assets/te-theme.js?v=20261230c"></script>
-    <script src="../assets/cation.js?v=20261230c"></script>
+    <script src="../assets/blog.js?v=20261230d"></script>
+    <script src="../assets/te-theme.js?v=20261230d"></script>
+    <script src="../assets/cation.js?v=20261230d"></script>
   </body>
 </html>

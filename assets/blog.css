@@ -47,7 +47,7 @@ p.blog-dek.blog-dek { line-height: 1.36; }
 
 /* Section index under the masthead */
 .blog-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 2.4rem; border-block: 1px solid var(--line); }
-.blog-nav a { display: grid; gap: 0.2rem; padding: 1.1rem 1.4rem; border-left: 1px solid var(--line); color: var(--ink); }
+.blog-nav a { display: grid; align-content: start; gap: 0.2rem; padding: 1.1rem 1.4rem; border-left: 1px solid var(--line); color: var(--ink); }
 .blog-nav a:first-child { padding-left: 0; border-left: 0; }
 .blog-nav span { color: var(--muted); font-size: 0.92rem; line-height: 1.5; }
 .blog-nav em { margin-top: 0.2rem; color: var(--b-deep); font-size: 0.88rem; font-style: normal; font-weight: 650; }
@@ -57,6 +57,8 @@ p.blog-dek.blog-dek { line-height: 1.36; }
 .blog-block { padding: 3.6rem 0 0; scroll-margin-top: 60px; }
 .blog-block > header { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0.4rem 1.4rem; align-items: baseline; padding-bottom: 0.9rem; border-bottom: 2px solid var(--ink); }
 .blog-block > header h2 { font-size: clamp(1.6rem, 2.6vw, 2rem); font-weight: 650; line-height: 1.15; letter-spacing: -0.03em; }
+.blog-block > header.is-long { grid-template-columns: minmax(0, 1fr); }
+.blog-block > header.is-long h2 { text-wrap: balance; }
 .blog-block > header h2 a { color: inherit; }
 .blog-block > header h2:focus { outline: none; }
 .blog-block > header p { color: var(--muted); }

@@ -2,7 +2,7 @@
  * Colours come from the page it sits on (styles.css / te-dark.css, or bench.css for the
  * TE-PlotBench articles), so light and dark follow the site-wide switch. Loaded last. */
 .blog-shell, .blog-article, .blog-footer { --b-deep: var(--teal-deep, var(--deep)); --b-card: var(--pt-paper, var(--surface)); --b-ok: #0b766b; --b-no: #c23b3b; }
-.te-dark :is(.blog-shell, .blog-article, .blog-footer) { --b-ok: #8bd5ca; --b-no: #ed8796; }
+.te-dark :is(.blog-shell, .blog-article, .blog-footer) { --b-ok: #8bd5ca; --b-no: #ed8796; --b-card: #1e2030; }
 .blog-shell { width: min(1120px, 100% - 2 * max(5vw, 16px)); margin-inline: auto; }
 .blog-shell :is(h1, h2, p, ol, figure), .blog-head :is(h1, p), .blog-intro { margin: 0; }
 .blog-skip { position: absolute; left: -999px; }
@@ -61,6 +61,18 @@ p.blog-dek.blog-dek { line-height: 1.36; }
 .blog-block > header h2:focus { outline: none; }
 .blog-block > header p { color: var(--muted); }
 .blog-extra { padding-top: 1.4rem; }
+
+/* Homepage: the three sections side by side */
+.blog-home > header { align-items: baseline; }
+.blog-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem 1.8rem; padding-top: 1.6rem; }
+.blog-col .blog-card > b { font-size: 1.3rem; letter-spacing: -0.02em; }
+.blog-col ul { margin: 1rem 0 0.9rem; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.blog-col li { border-bottom: 1px solid var(--line); }
+.blog-col li a { display: block; padding: 0.6rem 0; color: var(--ink); font-size: 0.95rem; line-height: 1.4; }
+.blog-col li a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* Blog page */
+.blog-index { padding: 3rem 0 4.5rem; }
 
 /* Article rows on the overview pages */
 .blog-part { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: 1.4rem 3.2rem; padding: 2.4rem 0; border-bottom: 1px solid var(--line); }
@@ -142,7 +154,7 @@ p.blog-dek.blog-dek { line-height: 1.36; }
   .blog-mast { grid-template-columns: 84px minmax(0, 1fr); }
   .blog-mast > img { width: 84px; height: 100px; }
   .blog-chart text { font-size: 19px; }
-  .blog-nav, .blog-cards.blog-cards { grid-template-columns: minmax(0, 1fr); }
+  .blog-nav, .blog-cols, .blog-cards.blog-cards { grid-template-columns: minmax(0, 1fr); }
   .blog-nav a, .blog-nav a:first-child { padding: 0.9rem 0; border-left: 0; }
   .blog-nav a + a { border-top: 1px solid var(--line); }
   .blog-block { padding-top: 2.8rem; }
@@ -151,7 +163,7 @@ p.blog-dek.blog-dek { line-height: 1.36; }
   .blog-more { grid-template-columns: minmax(0, 1fr); }
   .blog-over { padding: 1rem; }
   .blog-cards.blog-cards { gap: 1.3rem; }
-  .blog-card:not(.is-text, .is-photo) { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 0.25rem 1rem; }
-  .blog-card:not(.is-text, .is-photo) img { grid-row: 1 / span 4; margin: 0; }
+  .blog-cards .blog-card:not(.is-text, .is-photo) { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 0.25rem 1rem; }
+  .blog-cards .blog-card:not(.is-text, .is-photo) img { grid-row: 1 / span 4; margin: 0; }
   .blog-rows a { grid-template-columns: 112px minmax(0, 1fr); gap: 1rem; }
 }

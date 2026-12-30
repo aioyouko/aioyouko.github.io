@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Builds the homepage, the three overview pages and every article.
+"""Builds the homepage, the blog page, the three overview pages and every article.
 
     python3 site-source/build.py                  # write the pages into the repository
     python3 site-source/build.py --out DIR        # local preview: links name index.html
 
 Edit these:
   site.json          sections, overview text, article titles, summaries and order
-  home.html          homepage, About and Contact ({{series-nav}} and {{series}} are filled in)
+  home.html          homepage, About and Contact ({{sections}} is filled in)
   bodies/<slug>.html article text for Plastic TE Materials and Agent Workspace
 TE-PlotBench articles are cut from extractbench/index.html, so that report stays their only source.
 """
@@ -16,7 +16,7 @@ SRC = pathlib.Path(__file__).resolve().parent
 REPO = SRC.parent
 PREVIEW = "--out" in sys.argv
 OUT = pathlib.Path(sys.argv[sys.argv.index("--out") + 1]) if PREVIEW else REPO
-V = "20261230b"  # change after editing css or js, so browsers fetch the new file
+V = "20261230c"  # change after editing css or js, so browsers fetch the new file
 
 site = json.loads((SRC / "site.json").read_text())
 SERIES = site["series"]
@@ -114,8 +114,7 @@ THEME_ICON = '<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><cir
 
 
 def nav(current):
-    items = [("home", "{{page:}}", "Home")] + [(s["id"], "{{page:%s/}}" % s["id"], s["name"]) for s in SERIES]
-    items += [("about", "{{page:#about}}", "About"), ("contact", "{{page:#contact}}", "Contact")]
+    items = [("home", "{{page:}}", "Home"), ("blog", "{{page:blog/}}", "Blog"), ("about", "{{page:#about}}", "About"), ("contact", "{{page:#contact}}", "Contact")]
     return "\n        ".join(f'<a href="{h}"{" aria-current=page class=is-active" if k == current else ""}>{t}</a>' for k, h, t in items)
 
 
@@ -155,7 +154,7 @@ def page(a_title, desc, path, current, main, css, js, bench=False, body_class=""
     <main id="main">
 {main}
     </main>
-    <footer class="blog-footer"><div class="blog-shell"><span>Heyang Chen</span><span><a href="{{{{page:}}}}">All articles</a><a href="{{{{page:#about}}}}">About</a><a href="{{{{page:#contact}}}}">Contact</a></span></div></footer>
+    <footer class="blog-footer"><div class="blog-shell"><span>Heyang Chen</span><span><a href="{{{{page:blog/}}}}">Blog</a><a href="{{{{page:#about}}}}">About</a><a href="{{{{page:#contact}}}}">Contact</a></span></div></footer>
     {'<div class="tip" id="tip" role="status"></div>' if bench else ""}
     {"    ".join(f'<script src="{{{{root}}}}assets/{j}.js?v={V}"></script>{chr(10)}' for j in js)}  </body>
 </html>
@@ -182,7 +181,7 @@ def article(a):
     prev, nxt = (s["list"][i - 1] if i else None), (s["list"][i + 1] if i + 1 < len(s["list"]) else None)
     more = "".join(f'<a class="blog-next" href="{{{{page:{x["path"]}}}}}"><span>{w}</span><b>{x["title"]}</b></a>' for w, x in (("Previous", prev), ("Next", nxt)) if x)
     head = f'''<header class="blog-head">
-  <p class="blog-crumb"><a href="{{{{page:{s["id"]}/}}}}">{s["name"]}</a><span aria-hidden="true">/</span>{a["group"]}</p>
+  <p class="blog-crumb"><a href="{{{{page:blog/}}}}">Blog</a><span aria-hidden="true">/</span><a href="{{{{page:{s["id"]}/}}}}">{s["name"]}</a><span aria-hidden="true">/</span>{a["group"]}</p>
   <h1>{a["title"]}</h1>
   <p class="blog-dek">{a["dek"]}</p>
   <p class="blog-meta">{a["kind"]} · {a["min"]} min read · Updated {s["updated"]}</p>
@@ -191,7 +190,7 @@ def article(a):
     foot = f'<nav class="blog-more" aria-label="More in this series">{more}<a class="blog-all" href="{{{{page:{s["id"]}/}}}}">{s["overview"]}</a></nav>'
     if bench:
         main = f'<div class="shell blog-article">\n{head}\n{body}\n{foot}\n</div>'
-        return page(a["title"], a["dek"], a["path"], s["id"], main, ["bench", "cation", "blog"], ["bench", "cation"], bench=True, body_class="blog-bench")
+        return page(a["title"], a["dek"], a["path"], "blog", main, ["bench", "cation", "blog"], ["bench", "cation"], bench=True, body_class="blog-bench")
     js = ["blog"]
     if "data-flex-demo" in body: js.append("mechanics")
     if "data-ductility-map" in body: js += ["research/ductility-map-data", "ductility-map"]
@@ -206,7 +205,7 @@ def article(a):
         css, shell = PT_CSS, "page-shell"
     dialog = DIALOG if "data-te-figure" in body else ""
     main = f'<article {attrs}><div class="{shell} blog-article">\n{head}\n{body}\n{foot}\n</div></article>\n{dialog}'
-    page(a["title"], a["dek"], a["path"], s["id"], main, css + ["cation", "blog"], js, body_class="" if ws else "plastic-te-active")
+    page(a["title"], a["dek"], a["path"], "blog", main, css + ["cation", "blog"], js, body_class="" if ws else "plastic-te-active")
 
 
 PT_CSS = ["styles", "mechanics", "te-materials", "plastic-te", "ductility-map", "thermoelectric-lab", "te-system", "te-dark", "site-theme"]
@@ -245,17 +244,17 @@ def series(s):
     if s["id"] == "agent-workspace":
         tools = '<aside class="blog-tools"><a href="https://github.com/aioyouko/TEDEX" target="_blank" rel="noopener"><b>TEDEX on GitHub</b><span>The code, the demo data and all eight worked cases.</span></a></aside>'
     main = f'''<div class="blog-shell blog-series">
-<header class="blog-head"><p class="blog-crumb">{s["name"]}</p><h1>{s["overview"]}</h1><p class="blog-dek">{s["lede"]}</p>
+<header class="blog-head"><p class="blog-crumb"><a href="{{{{page:blog/}}}}">Blog</a><span aria-hidden="true">/</span>{s["name"]}</p><h1>{s["overview"]}</h1><p class="blog-dek">{s["lede"]}</p>
 <p class="blog-meta">Overview · {len(s["list"])} articles · Updated {s["updated"]}</p></header>
 <p class="blog-intro">{s["intro"]}</p>
 <div class="blog-keys">{keys}</div>
 {"".join(parts)}
 {tools}
 </div>'''
-    page(s["overview"], s["summary"], s["id"] + "/", s["id"], main, ["styles", "te-dark", "site-theme", "cation", "blog"], ["blog", "te-theme", "cation"])
+    page(s["overview"], s["summary"], s["id"] + "/", "blog", main, ["styles", "te-dark", "site-theme", "cation", "blog"], ["blog", "te-theme", "cation"])
 
 
-# ---------- homepage ----------
+# ---------- blog page and homepage ----------
 def chart():
     """Power factors one model returned, over the measurements (data from the report)."""
     hero, gold = BENCH["hero"][-1], BENCH["gold"][2]
@@ -276,23 +275,43 @@ def chart():
     return "".join(o) + "</svg>", hero
 
 
-def home():
+def blog():
+    """The blog page: every section with its overview and all its articles."""
     svg, hero = chart()
     k = '<svg viewBox="0 0 12 12" aria-hidden="true"><circle class="%s" cx="6" cy="6" r="4"/></svg>'
     svg = (f'<figure class="blog-plot">{svg}<figcaption><span class="key">{k % "m"}Measured</span><span class="key">{k % "ok"}Returned, right</span><span class="key">{k % "no"}Returned, wrong</span>'
            f'<span>{hero["m"]}</span></figcaption></figure>')
-    navhtml = "".join(f'<a href="#{s["id"]}-articles" data-te-jump="{s["id"]}-articles"><strong>{s["name"]}</strong><span>{s["line"]}</span><em>Overview and {len(s["list"])} articles</em></a>' for s in SERIES)
+    navhtml = "".join(f'<a href="#{s["id"]}"><strong>{s["name"]}</strong><span>{s["line"]}</span><em>Overview and {len(s["list"])} articles</em></a>' for s in SERIES)
     blocks = []
     for s in SERIES:
         pic = svg if s["img"] == "chart" else f'<figure><img src="{{{{root}}}}{s["img"]}" width="640" height="360" alt="" loading="lazy" /></figure>'
         extra = '<p class="blog-extra"><a href="{{page:extractbench/}}">Full report</a><a href="{{page:extractbench/explorer/}}">Curve Explorer</a></p>' if s["report"] else ""
-        blocks.append(f'''<section class="blog-block" id="{s["id"]}-articles" aria-labelledby="{s["id"]}-h">
+        blocks.append(f'''<section class="blog-block" id="{s["id"]}" aria-labelledby="{s["id"]}-h">
   <header><h2 id="{s["id"]}-h" tabindex="-1">{s["name"]}</h2><p>{s["line"]}</p></header>
   <a class="blog-over" href="{{{{page:{s["id"]}/}}}}">{pic}<div><h3>{s["overview"]}</h3><p>{s["summary"]}</p><span class="blog-meta">Overview · Updated {s["updated"]}</span></div></a>
   <div class="blog-cards">{"".join(card(a) for a in s["list"])}</div>{extra}
 </section>''')
+    main = f'''<div class="blog-shell blog-index">
+<header class="blog-head"><h1>Blog</h1><p class="blog-dek">Articles on thermoelectric materials, reading scientific figures with AI, and tools for lab data.</p></header>
+<nav class="blog-nav" aria-label="Sections">{navhtml}</nav>
+{"".join(blocks)}
+</div>'''
+    page("Blog", "Articles by Heyang Chen on plastic thermoelectric materials, the TE-PlotBench benchmark and the Agent Workspace.", "blog/", "blog", main, ["styles", "te-dark", "site-theme", "cation", "blog"], ["blog", "te-theme", "cation"])
+
+
+def home():
+    """The homepage shows each section once, with a few of its articles."""
+    PICK = {"plastic-te": ["ductile-silver-chalcogenides", "tough-silver-selenide", "which-semiconductors-stretch"],
+            "te-plotbench": ["how-figure-reading-fails", "one-plot-or-several", "what-good-data-costs"],
+            "agent-workspace": ["live-console", "eight-worked-cases", "figure-gallery"]}
+    cols = []
+    for s in SERIES:
+        img = "assets/articles/how-figure-reading-fails.webp" if s["img"] == "chart" else s["img"]
+        items = "".join(f'<li><a href="{{{{page:{a["path"]}}}}}">{a["title"]}</a></li>' for a in s["list"] if a["slug"] in PICK[s["id"]])
+        cols.append(f'''<div class="blog-col"><a class="blog-card" href="{{{{page:{s["id"]}/}}}}"><img src="{{{{root}}}}{img}" width="640" height="360" alt="" /><b>{s["name"]}</b><span>{s["line"]}</span></a>
+<ul>{items}</ul><a class="blog-all" href="{{{{page:blog/#{s["id"]}}}}}">All {len(s["list"])} articles</a></div>''')
     t = (SRC / "home.html").read_text()
-    for a, b in (("{{series-nav}}", navhtml), ("{{series}}", "\n".join(blocks)), ("{{nav}}", nav("home")), ("{{v}}", V), ("{{count}}", str(len(ARTICLES)))):
+    for a, b in (("{{sections}}", "\n".join(cols)), ("{{v}}", V), ("{{count}}", str(len(ARTICLES)))):
         t = t.replace(a, b)
     write("index.html", finish(t, ""))
 
@@ -324,8 +343,9 @@ for a in ARTICLES:
     article(a)
 for s in SERIES:
     series(s)
+blog()
 home()
-print(len(ARTICLES), "articles,", len(SERIES), "overview pages and the homepage written to", OUT)
+print(len(ARTICLES), "articles,", len(SERIES), "overview pages, the blog page and the homepage written to", OUT)
 for a in ARTICLES:
     if not (REPO / a["thumb"].split("?")[0]).exists():
         print("missing image:", a["thumb"])

@@ -35,10 +35,10 @@ If a merge conflicts, resolve and commit it before continuing. Preserve the Extr
 
 ## Homepage and articles
 
-The homepage lists 23 articles in three sections, each with an overview page: `plastic-te/`, `te-plotbench/` and `agent-workspace/`. These pages are built, so edit the sources in `site-source/` and then run the build:
+`blog/` lists 23 articles in three sections, each with an overview page: `plastic-te/`, `te-plotbench/` and `agent-workspace/`. These pages are built, so edit the sources in `site-source/` and then run the build:
 
 ```sh
-python3 site-source/build.py                 # writes index.html, the overview pages and the articles
+python3 site-source/build.py                 # writes index.html, the blog page, the overview pages and the articles
 python3 site-source/build.py --out /tmp/site # preview that opens from a folder
 ```
 

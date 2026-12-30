@@ -44,7 +44,7 @@
     const conditions = state.difficulty === "D1" ? ["different", "same"] : ["without", "with"];
     if (!conditions.includes(state.condition)) state.condition = conditions[0];
     const source = DATASETS[state.difficulty + "_" + state.condition];
-    D = {...source, models: source.models.filter(model => model.complete || state.incomplete === "1")
+    D = {...source, models: source.models.filter(model => model.main || state.incomplete === "1")
       .map(model => model.complete ? model : {...model, label: `${model.label} [${model.returned}/114 returned]`})};
     fields = D.metric_fields;
     modelBy = Object.fromEntries(D.models.map((model) => [model.key, model]));
@@ -667,18 +667,18 @@
   }
 
   function renderDatasetContext() {
-    $("browserIntro").textContent = `${state.difficulty}: ${D.models.length} model settings × ${D.properties.length} thermoelectric properties. User-defined model and effort order. Updated 9 Nov 2026 from the selected 4 Nov results.`;
+    $("browserIntro").textContent = `${state.difficulty}: ${D.models.length} model settings × ${D.properties.length} thermoelectric properties. Updated 26 Dec 2026 from the 17 Dec 2026 score export.`;
     const d1 = state.difficulty === "D1";
     $("reportLink").href = "methods.html";
     $("reportLink").textContent = "Methods & provenance";
     $("curveCsvLink").href = `data/${D.dataset}_csv.zip`;
     $("browserFootnote").textContent = d1
       ? "D1 compares a canonical single-panel extraction (Track A) with a valid unit, temperature-scale, or axis-presentation variant (Track B). Every point fraction uses all Gold points in the selected question as denominator. Robustness here describes agreement across the paired presentations, not repeated-call randomness."
-      : "Every point-level fraction uses all Gold points in the current question as its denominator; “Lost” means uncovered Gold points. Cross-question slot coverage, median-scale-normalized robust spread, and normalized shape bias use the same definitions as Fig. 10 of the main report. Here, robustness measures whether the same curve is extracted consistently from different questions and contexts; it is not the random variance of repeated calls to one identical prompt.";
+      : "Every point-level fraction uses all Gold points in the current question as its denominator; “Lost” means uncovered Gold points. Cross-question slot coverage, median-scale-normalized robust spread, and normalized shape bias use the same definitions as the methods page. Here, robustness measures whether the same curve is extracted consistently from different questions and contexts; it is not the random variance of repeated calls to one identical prompt.";
     const model = modelBy[state.model];
     const prediction = pred();
     $("sourceNote").textContent = `${d1 ? (state.condition === "same" ? "D1 same source" : "D1 different source") : (state.condition === "with" ? "D2 detail (with instructions)" : "D2 normal (without instructions)")} · ${model.returned}/114 responses returned · Selected source: ${prediction.source_key} · Response status: ${prediction.st}.`;
-    if (d1 && state.condition === "different") $("sourceNote").textContent += " Set 1 Gold/image binding remains provisional.";
+    if (d1 && state.condition === "different") $("sourceNote").textContent += " Set 1 includes the corrected Gold values for Samples 5 and 6.";
     if (!model.complete) $("sourceNote").textContent += " Incomplete configuration: observed curves only; no complete benchmark ranking.";
   }
 
@@ -688,7 +688,7 @@
     if (pendingDatasets.has(key)) return pendingDatasets.get(key);
     const promise = new Promise((resolve, reject) => {
       const script = document.createElement("script");
-      script.src = `data/${key}.js`;
+      script.src = `data/${key}.js?v=20261226`;
       script.onload = () => DATASETS[key] ? resolve() : reject(new Error("Dataset unavailable"));
       script.onerror = () => { script.remove(); pendingDatasets.delete(key); reject(new Error("Download failed")); };
       document.head.appendChild(script);
@@ -759,9 +759,11 @@
   $("sidebarSearch").oninput = filterSidebar;
 
   const audit = window.TE_AUDIT;
-  $("coverageSummary").textContent = `64 complete configurations / 76 requested · 7,637 returned responses / 8,664 planned slots · 1,047 returned output anomalies retained`;
+  $("coverageSummary").textContent = `${audit.main} main configurations, each with all 114 responses returned · ${audit.configurations - audit.main} older or partial configurations hidden by default`;
   $("coverageTable").innerHTML = audit.coverage.map(row => `<tr><td>${esc(row.model)} ${esc(row.effort)}</td><td>${row.schema_ok + row.output_error}/114</td><td>${row.schema_ok}</td><td>${row.output_error}</td><td>${row.api_failed}</td><td>${row.unrequested + row.not_tested}</td></tr>`).join("");
-  $("coverageCounts").textContent = `API failures: ${audit.counts.api_raw || 0}; empty responses: ${audit.counts.api_empty_response || 0}; unrequested: ${audit.counts.unrequested || 0}; untested without a source: ${audit.counts.not_tested || 0}; JSON/parse anomalies: ${audit.counts.parse_json || 0}; structure/schema anomalies: ${audit.counts.structure_schema || 0}. Returned anomalies count as completed tests.`;
+  const mainRows = audit.coverage.filter(row => row.main_set);
+  const total = key => mainRows.reduce((sum, row) => sum + row[key], 0);
+  $("coverageCounts").textContent = `Main configurations: ${total("schema_ok").toLocaleString()} valid responses and ${total("output_error").toLocaleString()} returned with a format problem (truncated, unreadable JSON, or the wrong structure). Format problems count as completed tests and keep their scored outcome.`;
 
   $("modelSelect").onchange = (event) => {
     state.model = event.target.value;

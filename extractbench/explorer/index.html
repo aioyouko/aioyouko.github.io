@@ -35,7 +35,7 @@
     <aside class="sidebar">
       <p class="eyebrow">Scientific figure extraction</p>
       <h1>Curve Explorer</h1>
-      <p class="intro" id="browserIntro">Updated 9 Nov 2026. Loading the selected D1/D2 responses…</p>
+      <p class="intro" id="browserIntro">Updated 26 Dec 2026. Loading the selected D1/D2 responses…</p>
       <label class="field-label" for="sidebarSearch">Find a primary model</label>
       <input id="sidebarSearch" type="search" placeholder="Model or effort">
       <div id="modelList"></div>
@@ -50,19 +50,19 @@
           <a href="../">← TE-PlotBench overview</a>
           <a id="reportLink" href="methods.html">Methods &amp; provenance</a>
           <a id="curveCsvLink" href="data/D2_without_csv.zip">Dataset CSV (ZIP)</a>
-          <a href="data/Plot_Condition_Reliability.csv">Summary CSV</a>
+          <a href="data/Model_Summary.csv">Summary CSV</a>
           <a href="data/Target_Coverage.csv">Coverage CSV</a>
         </div>
       </header>
 
       <section class="snapshot" aria-label="Data snapshot and test coverage">
-        <p><strong>9 Nov 2026 update</strong> · Selected benchmark snapshot: 4 Nov 2026. GPT-6 official retests, Claude completion, DeepSeek, and completed Qwen configurations are included.</p>
-        <p id="coverageSummary">64 complete configurations / 76 requested</p>
-        <label><input id="includeIncomplete" type="checkbox"> Include 12 incomplete configurations for inspection</label>
+        <p><strong>26 Dec 2026 update</strong> · Scores from the 17 Dec 2026 export. Adds Qwen 4 Max, DeepSeek V4.1 Flash (1214), Qwen 3.8 Max with a 48k thinking budget, and completed Kimi K3. The Gold values of Samples 5 and 6 in the different-source D1 set were exchanged in the November version and are corrected here.</p>
+        <p id="coverageSummary">69 main configurations</p>
+        <label><input id="includeIncomplete" type="checkbox"> Also show 15 older or partial configurations</label>
         <details>
-          <summary>Test coverage and response status for all 76 configurations</summary>
+          <summary>Test coverage and response status for all 84 configurations</summary>
           <p id="coverageCounts"></p>
-          <p><a href="data/Target_Track_Audit.csv">Per-track audit CSV</a> · <a href="data/Target_Budget_Variants.csv">Budget variants CSV</a></p>
+          <p><a href="data/Target_Track_Audit.csv">Per-track audit CSV</a></p>
           <div class="table-wrap"><table><thead><tr><th>Configuration</th><th>Returned</th><th>Schema OK</th><th>Output anomalies</th><th>API / empty</th><th>Untested</th></tr></thead><tbody id="coverageTable"></tbody></table></div>
         </details>
       </section>
@@ -160,12 +160,12 @@
         </div>
       </section>
 
-      <p class="footnote" id="browserFootnote">Every point-level fraction uses all Gold points in the current question as its denominator; “Lost” means uncovered Gold points. Cross-question slot coverage, median-scale-normalized robust spread, and normalized shape bias use the same definitions as Fig. 10 of the main report. Here, robustness measures whether the same curve is extracted consistently from different questions and contexts; it is not the random variance of repeated calls to one identical prompt.</p>
+      <p class="footnote" id="browserFootnote">Every point-level fraction uses all Gold points in the current question as its denominator; “Lost” means uncovered Gold points. Cross-question slot coverage, median-scale-normalized robust spread, and normalized shape bias use the same definitions as the methods page. Here, robustness measures whether the same curve is extracted consistently from different questions and contexts; it is not the random variance of repeated calls to one identical prompt.</p>
       <footer class="explorer-footer"><a href="../../#home">← Heyang Chen</a><span>TE-PlotBench · Thermoelectric figure extraction</span><a href="../#findings">Explore the findings ↗</a></footer>
     </main>
   </div>
-  <script src="data/audit.js"></script>
-  <script src="browser.js?v=20261109-home-theme"></script>
+  <script src="data/audit.js?v=20261226"></script>
+  <script src="browser.js?v=20261226"></script>
   <script src="theme.js?v=20261121"></script>
 <script src="../../assets/cation.js?v=20261122c"></script>
 </body>

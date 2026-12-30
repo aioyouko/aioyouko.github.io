@@ -590,34 +590,55 @@
 
 /* ---------- Dark mode ---------- */
 body.te-dark .ws-page {
-  --ws-paper: #141d1a;
-  --ws-panel: #18231f;
+  --ws-paper: #1e2030;
+  --ws-panel: #2d3145;
   --ws-rule: rgba(255, 255, 255, 0.11);
-  --ws-faint: #8c9b93;
+  --ws-faint: #939ab7;
 }
-body.te-dark .ws-console { background: linear-gradient(135deg, rgba(79, 184, 168, 0.06), rgba(217, 146, 94, 0.05)); }
+body.te-dark .ws-console { background: linear-gradient(135deg, rgba(139, 213, 202, 0.06), rgba(245, 169, 127, 0.05)); }
 body.te-dark .ws-term, body.te-dark .ws-code-window { box-shadow: none; border: 1px solid var(--ws-rule); }
-body.te-dark .ws-stage { background: #111a17; }
+body.te-dark .ws-stage { background: #181926; }
 body.te-dark .ws-fig { border-color: transparent; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45); }
-body.te-dark .ws-chip.is-active, body.te-dark .ws-filter button.is-active { border-color: #e3eae6; background: #e3eae6; color: #0f1614; }
-body.te-dark .ws-db-tag.is-lit { color: #e0a676; background: rgba(217, 146, 94, 0.14); }
-body.te-dark .ws-db-tag.is-core { background: #8fd6c8; color: #0f1614; }
-body.te-dark .ws-code-tab.is-active { border-color: #2a3833; }
+body.te-dark .ws-chip.is-active, body.te-dark .ws-filter button.is-active { border-color: #cad3f5; background: #cad3f5; color: #24273a; }
+body.te-dark .ws-db-tag.is-lit { color: #f5a97f; background: rgba(245, 169, 127, 0.14); }
+body.te-dark .ws-db-tag.is-core { background: #8bd5ca; color: #24273a; }
+body.te-dark .ws-code-tab.is-active { border-color: #363a4f; }
 body.te-dark .ws-gcard-img { border-bottom-color: transparent; }
 body.te-dark .ws-gcard:hover { box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4); }
-body.te-dark .ws-privacy { background: rgba(217, 146, 94, 0.07); }
+body.te-dark .ws-privacy { background: rgba(245, 169, 127, 0.07); }
 body.te-dark .ws-eng-figure { border-color: transparent; }
-body.te-dark .ws-page { --r-lead: #e3eae6; --r-workspace: #8fd6c8; --r-pipeline: #8fd49a; --r-plotting: #93c2f2; --r-xrd: #f0b37e; --r-physics: #cba8f2; }
-body.te-dark .ws-mode button.is-active { background: #e3eae6; color: #0f1614; }
-body.te-dark .ws-mode button.is-active .ws-mode-glyph { color: var(--teal-deep); }
-body.te-dark .ws-role[data-state="stopped"] .ws-role-state { background: rgba(217, 146, 94, 0.16); color: #e0a676; }
+body.te-dark .ws-page { --r-lead: #cad3f5; --r-workspace: #8bd5ca; --r-pipeline: #a6da95; --r-plotting: #8aadf4; --r-xrd: #f5a97f; --r-physics: #c6a0f6; }
+body.te-dark .ws-mode button.is-active { background: #cad3f5; color: #24273a; }
+body.te-dark .ws-mode button.is-active .ws-mode-glyph { color: #17534d; }
+body.te-dark .ws-role[data-state="stopped"] .ws-role-state { background: rgba(245, 169, 127, 0.16); color: #f5a97f; }
 body.te-dark .ws-role[data-state="running"], body.te-dark .ws-role[data-state="delegating"] { box-shadow: none; border-color: color-mix(in srgb, var(--rc) 45%, transparent); border-top-color: var(--rc); }
-body.te-dark .ws-mode-card.is-rec { border-color: rgba(143, 214, 200, 0.3); }
+body.te-dark .ws-mode-card.is-rec { border-color: rgba(139, 213, 202, 0.3); }
 body.te-dark :is(.ws-tree, .ws-case-cmds) { border: 1px solid var(--ws-rule); }
-body.te-dark .ws-case-tab.is-active { border-color: #e3eae6; background: #e3eae6; color: #0f1614; }
-body.te-dark .ws-case-tab.is-active .ws-case-n { color: var(--teal-deep); }
-body.te-dark .ws-case-tab.is-active .ws-chip-dots i { border-color: #e3eae6; }
+body.te-dark .ws-case-tab.is-active { border-color: #cad3f5; background: #cad3f5; color: #24273a; }
+body.te-dark .ws-case-tab.is-active .ws-case-n { color: #17534d; }
+body.te-dark .ws-case-tab.is-active .ws-chip-dots i { border-color: #cad3f5; }
 body.te-dark .ws-case-fig > div { background: #fff; }
+
+/* Terminal and code windows: Catppuccin Macchiato, like the TE-PlotBench code blocks. */
+body.te-dark .ws-page {
+  --ws-term: #24273a; --ws-term-2: #1e2030; --ws-term-ink: #cad3f5; --ws-term-dim: #939ab7; --ws-term-line: #363a4f;
+  --ws-flag: #f5a97f; --ws-sub: #8bd5ca; --ws-ok: #a6da95;
+  --rt-lead: #cad3f5; --rt-workspace: #8bd5ca; --rt-pipeline: #a6da95; --rt-plotting: #8aadf4; --rt-xrd: #f5a97f; --rt-physics: #c6a0f6;
+}
+body.te-dark :is(.ws-a-lead, .ws-a-cmd, .ws-term-cmd, .ws-term-input, .ws-t-bin, .ws-tree b, .tk-h) { color: #cad3f5; }
+body.te-dark .ws-code-tab.is-active { color: #cad3f5; }
+body.te-dark :is(.ws-term-line.is-warn, .ws-a-json.is-exit2) { color: #eed49f; }
+body.te-dark .ws-ln::before, body.te-dark .tk-p { color: #8087a2; }
+body.te-dark .tk-c { color: #939ab7; }
+body.te-dark .tk-s { color: #a6da95; }
+body.te-dark .tk-k { color: #c6a0f6; }
+body.te-dark .tk-n { color: #f5a97f; }
+body.te-dark .tk-f { color: #8aadf4; }
+body.te-dark .tk-key { color: #8aadf4; }
+body.te-dark .ws-dots i { background: #ed8796; }
+body.te-dark .ws-dots i:nth-child(2) { background: #eed49f; }
+body.te-dark .ws-dots i:nth-child(3) { background: #a6da95; }
+body.te-dark .lab-cat { background: #1e2030; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 980px) {

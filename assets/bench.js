@@ -461,7 +461,7 @@ function drawPub(){
     M.forEach((m,j)=>s.append(S('text',{...(rot?{transform:`translate(${L+cw*(j+.5)+4} ${T-8}) rotate(-90)`}:{x:L+cw*(j+.5),y:26,'text-anchor':'middle'}),class:'t-ink',style:'font-size:11.5px'},short(m.n).replace('DeepSeek V4.1','DeepSeek').replace(' Max',''))));
     s.append(S('text',{x:w,y:T-14,'text-anchor':'end'},'Mean'));
     O.forEach((i,r)=>{const y=T+r*rh+up;s.append(S('text',{x:0,y:sm?y-5:y+19,class:'t-ink',style:'font-size:13px'},PF[i]));
-      M.forEach((m,j)=>{const v=m.p.f[i],g=S('g',{});g.append(S('rect',{x:L+cw*j+1,y:y+1,width:cw-2,height:bar-2,rx:4,fill:'var(--teal)','fill-opacity':(.04+.86*Math.pow(v/100,2)).toFixed(2)}),S('text',{x:L+cw*(j+.5),y:y+bar/2+4,'text-anchor':'middle',style:`fill:${v>=82?'var(--on-heat)':'var(--ink)'};font-size:${sm?11:12.5}px;font-weight:600`},v));hover(g,`${m.n}, high effort`,[PF[i],`${v}% of ${D.pubN[i]} points right`]);s.append(g);});
+      M.forEach((m,j)=>{const v=m.p.f[i],g=S('g',{});g.append(S('rect',{x:L+cw*j+1,y:y+1,width:cw-2,height:bar-2,rx:4,fill:'var(--heat)','fill-opacity':(.04+.86*Math.pow(v/100,2)).toFixed(2)}),S('text',{x:L+cw*(j+.5),y:y+bar/2+4,'text-anchor':'middle',style:`fill:${v>=82?'var(--heat-ink)':'var(--ink)'};font-size:${sm?11:12.5}px;font-weight:600`},v));hover(g,`${m.n}, high effort`,[PF[i],`${v}% of ${D.pubN[i]} points right`]);s.append(g);});
       s.append(S('text',{x:w,y:y+bar/2+4,'text-anchor':'end',class:'t-b'},Math.round(mean(i))+'%'));});
     $('pubPlot').replaceChildren(s); $('pubLegend').replaceChildren();
     const lowI=O[0], best=M.map(m=>m.p).sort((a,b)=>b.j-a.j)[0];
@@ -740,7 +740,7 @@ let rw=innerWidth,rt; addEventListener('resize',()=>{if(innerWidth===rw)return;r
   const HM_COLS=[["Overall","All 36 figures"],["Set 1","Dataset also used in the figures with several panels"],["Set 2","Second dataset"],["Set 3","Third dataset"],
     ["<var>S</var>","Seebeck coefficient <var>S</var>"],["<var>σ</var>","Electrical conductivity <var>σ</var>"],["<var>ρ</var>","Electrical resistivity <var>ρ</var>"],["<var>PF</var>","Power factor <var>PF</var>"],["<var>κ</var><sub>tot</sub>","Total thermal conductivity <var>κ</var><sub>tot</sub>"],["<var>zT</var>","Figure of merit <var>zT</var>"]];
   const RAMP_LIGHT=[[0,"#e9898b"],[25,"#f3b9b5"],[50,"#f7e3df"],[75,"#f3f1ee"],[83.3,"#d6e5f5"],[91.7,"#a9cbee"],[100,"#74a9e2"]];
-  const RAMP_DARK=[[0,"#e46f7a"],[25,"#a84a54"],[50,"#5e3a3e"],[75,"#323a40"],[83.3,"#2f4f72"],[91.7,"#4178b8"],[100,"#6aa8f0"]];
+  const RAMP_DARK=[[0,"#ed8796"],[25,"#a85f72"],[50,"#654a5c"],[75,"#363a4f"],[83.3,"#3f5280"],[91.7,"#6283c4"],[100,"#8aadf4"]];
   const isDark=()=>root.dataset.theme?root.dataset.theme==="dark":matchMedia('(prefers-color-scheme: dark)').matches;
   const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
   function ramp(v){

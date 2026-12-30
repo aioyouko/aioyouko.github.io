@@ -4,17 +4,17 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Type a command, or ask. Get a figure you can trust." />
-    <title>Agent Workspace | Heyang Chen</title>
+    <meta name="description" content="What TEDEX does, how the command line and the agent skills work together, and where to see examples." />
+    <title>Overview of the Agent Workspace | Heyang Chen</title>
     <link rel="canonical" href="https://aioyouko.github.io/agent-workspace/" />
     <link rel="icon" href="../favicon.ico?v=2" sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href="../assets/profile/favicon-32.png?v=2" />
     <link rel="apple-touch-icon" href="../assets/profile/apple-touch-icon.png" />
-    <link rel="stylesheet" href="../assets/styles.css?v=20261230a" />
-    <link rel="stylesheet" href="../assets/te-dark.css?v=20261230a" />
-    <link rel="stylesheet" href="../assets/site-theme.css?v=20261230a" />
-    <link rel="stylesheet" href="../assets/cation.css?v=20261230a" />
-    <link rel="stylesheet" href="../assets/blog.css?v=20261230a" />
+    <link rel="stylesheet" href="../assets/styles.css?v=20261230b" />
+    <link rel="stylesheet" href="../assets/te-dark.css?v=20261230b" />
+    <link rel="stylesheet" href="../assets/site-theme.css?v=20261230b" />
+    <link rel="stylesheet" href="../assets/cation.css?v=20261230b" />
+    <link rel="stylesheet" href="../assets/blog.css?v=20261230b" />
   </head>
   <body class="">
     <script>try{var t=localStorage.getItem("te-theme")||localStorage.getItem("tepb-theme");if(t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches)document.body.classList.add("te-dark")}catch(e){}</script>
@@ -36,18 +36,17 @@
     </header>
     <main id="main">
 <div class="blog-shell blog-series">
-<header class="blog-head"><h1>Agent Workspace</h1><p class="blog-dek">Type a command, or ask. <em>Get a figure you can trust.</em></p></header>
-<p class="blog-intro">TEDEX is one command line and five agent skills for thermoelectric research. Every figure in this series was made with TEDEX 1.5 from public demo data.</p>
+<header class="blog-head"><p class="blog-crumb">Agent Workspace</p><h1>Overview of the Agent Workspace</h1><p class="blog-dek">A command line and five agent skills <em>for thermoelectric data.</em></p>
+<p class="blog-meta">Overview · 7 articles · Updated November 2026</p></header>
+<p class="blog-intro">TEDEX takes in instrument exports and literature tables, and returns publication figures, XRD refinements and phonon and band-transport fits, each with the CSV and JSON behind it. Every figure in this section was made with TEDEX 1.5 from public demo data.</p>
 <div class="blog-keys"><a href="../agent-workspace/live-console/"><strong>14</strong><span>command-line tools</span></a><a href="../agent-workspace/five-agent-skills/"><strong>5</strong><span>agent skills</span></a><a href="../agent-workspace/eight-worked-cases/"><strong>8</strong><span>worked cases</span></a><a href="../agent-workspace/keeping-it-reliable/"><strong>102</strong><span>tests</span></a></div>
-<section class="blog-group"><h2>Start here</h2><div class="blog-cards" data-n="3"><a class="blog-card" href="../agent-workspace/live-console/"><img src="../assets/home/agent-workspace.svg" width="640" height="360" alt="" loading="lazy" /><b>From one command to a finished figure</b><span>Replay real TEDEX runs in the page, or switch to agent mode and watch it choose the right skill.</span><span class="blog-meta">Interactive · 2 min</span></a><a class="blog-card" href="../agent-workspace/install-once/"><img src="../assets/articles/install-once.webp" width="640" height="360" alt="" loading="lazy" /><b>Install the engine once, keep data folders clean</b><span>Two ways to run TEDEX, and the setup check that asks before it writes anything.</span><span class="blog-meta">Guide · 3 min</span></a><a class="blog-card" href="../agent-workspace/five-agent-skills/"><img src="../assets/articles/five-agent-skills.webp" width="640" height="360" alt="" loading="lazy" /><b>Five skills, one command line</b><span>What each skill covers, the order they run in, and when the agent stops to ask.</span><span class="blog-meta">Explainer · 3 min</span></a></div></section>
-<section class="blog-group"><h2>Examples</h2><div class="blog-cards" data-n="2"><a class="blog-card" href="../agent-workspace/eight-worked-cases/"><img src="../assets/articles/eight-worked-cases.webp" width="640" height="360" alt="" loading="lazy" /><b>Eight cases you can reproduce</b><span>Band models, XRD refinement and device cooling, each taken from a plain-language request to a finished figure.</span><span class="blog-meta">Examples · 2 min</span></a><a class="blog-card" href="../agent-workspace/figure-gallery/"><img src="../assets/articles/figure-gallery.webp" width="640" height="360" alt="" loading="lazy" /><b>Every figure, with the command that made it</b><span>Transport curves, XRD refinements, band models and device plots, each with its command line.</span><span class="blog-meta">Gallery · 2 min</span></a></div></section>
-<section class="blog-group"><h2>Under the hood</h2><div class="blog-cards" data-n="2"><a class="blog-card" href="../agent-workspace/one-schema-for-samples/"><img src="../assets/articles/one-schema-for-samples.webp" width="640" height="360" alt="" loading="lazy" /><b>One schema for my samples and the literature</b><span>Lab samples and published ones share the same record shape, so they can be plotted and ranked together.</span><span class="blog-meta">Explainer · 4 min</span></a><a class="blog-card" href="../agent-workspace/keeping-it-reliable/"><img src="../assets/articles/keeping-it-reliable.webp" width="640" height="360" alt="" loading="lazy" /><b>Keeping a research tool reliable</b><span>102 tests, fits that report their own doubts and legends that stay inside the axes.</span><span class="blog-meta">Engineering · 2 min</span></a></div></section>
+<section class="blog-part"><div><h2>Getting started</h2><p>An AI coding agent drives the same commands through five skills, and when a physical constant is missing it stops and asks instead of guessing. The console replays real runs, so you can see both ways of working before you install anything.</p></div><ol class="blog-rows"><li><a href="../agent-workspace/live-console/"><img src="../assets/articles/live-console.webp" width="640" height="360" alt="" loading="lazy" /><span><b>The live console</b><span>Real TEDEX runs replayed in the page, as typed commands or as requests to an agent.</span><em>2 min</em></span></a></li><li><a href="../agent-workspace/install-once/"><img src="../assets/articles/install-once.webp" width="640" height="360" alt="" loading="lazy" /><span><b>Installation and project folders</b><span>Two ways to run TEDEX, the folder layout and the setup check.</span><em>3 min</em></span></a></li><li><a href="../agent-workspace/five-agent-skills/"><img src="../assets/articles/five-agent-skills.webp" width="640" height="360" alt="" loading="lazy" /><span><b>The five agent skills</b><span>What each skill covers, the order they run in, and when the agent asks for input.</span><em>3 min</em></span></a></li></ol></section><section class="blog-part"><div><h2>Examples</h2><p>The worked cases go from a plain-language request to commands, figures and numbers. The gallery collects the figures by type, and each one can be sent to the live console.</p></div><ol class="blog-rows"><li><a href="../agent-workspace/eight-worked-cases/"><img src="../assets/articles/eight-worked-cases.webp" width="640" height="360" alt="" loading="lazy" /><span><b>Eight worked cases</b><span>Band models, XRD refinement and device cooling, each with its request, commands and figures.</span><em>2 min</em></span></a></li><li><a href="../agent-workspace/figure-gallery/"><img src="../assets/articles/figure-gallery.webp" width="640" height="360" alt="" loading="lazy" /><span><b>Figure gallery</b><span>Transport curves, XRD refinements, band models and device plots, each with its command.</span><em>2 min</em></span></a></li></ol></section><section class="blog-part"><div><h2>Data and reliability</h2><p>Lab samples and literature samples share one JSON format, and every property table is normalized to the same 15 SI columns before anything is plotted or ranked. Tests cover the commands, the fits and the plots.</p></div><ol class="blog-rows"><li><a href="../agent-workspace/one-schema-for-samples/"><img src="../assets/articles/one-schema-for-samples.webp" width="640" height="360" alt="" loading="lazy" /><span><b>The materials database</b><span>One record format for lab samples and literature samples, and how property tables are normalized.</span><em>4 min</em></span></a></li><li><a href="../agent-workspace/keeping-it-reliable/"><img src="../assets/articles/keeping-it-reliable.webp" width="640" height="360" alt="" loading="lazy" /><span><b>Tests and reliability</b><span>The 102 tests, fit diagnostics and automatic checks behind the plots.</span><em>2 min</em></span></a></li></ol></section>
 <aside class="blog-tools"><a href="https://github.com/aioyouko/TEDEX" target="_blank" rel="noopener"><b>TEDEX on GitHub</b><span>The code, the demo data and all eight worked cases.</span></a></aside>
 </div>
     </main>
     <footer class="blog-footer"><div class="blog-shell"><span>Heyang Chen</span><span><a href="../">All articles</a><a href="../#about">About</a><a href="../#contact">Contact</a></span></div></footer>
-    <script src="../assets/blog.js?v=20261230a"></script>
-    <script src="../assets/te-theme.js?v=20261230a"></script>
-    <script src="../assets/cation.js?v=20261230a"></script>
+    <script src="../assets/blog.js?v=20261230b"></script>
+    <script src="../assets/te-theme.js?v=20261230b"></script>
+    <script src="../assets/cation.js?v=20261230b"></script>
   </body>
 </html>

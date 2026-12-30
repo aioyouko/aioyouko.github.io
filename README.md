@@ -35,18 +35,18 @@ If a merge conflicts, resolve and commit it before continuing. Preserve the Extr
 
 ## Homepage and articles
 
-The homepage lists 23 articles in three series: `plastic-te/`, `te-plotbench/` and `agent-workspace/`. These pages are built, so edit the sources in `site-source/` and then run the build:
+The homepage lists 23 articles in three sections, each with an overview page: `plastic-te/`, `te-plotbench/` and `agent-workspace/`. These pages are built, so edit the sources in `site-source/` and then run the build:
 
 ```sh
-python3 site-source/build.py                 # writes index.html, the series pages and the articles
+python3 site-source/build.py                 # writes index.html, the overview pages and the articles
 python3 site-source/build.py --out /tmp/site # preview that opens from a folder
 ```
 
-- `site-source/site.json`: series, article titles, summaries, order and card images.
+- `site-source/site.json`: sections, overview text, article titles, summaries, order and card images.
 - `site-source/home.html`: homepage, About and Contact.
 - `site-source/bodies/<slug>.html`: text of the Plastic TE Materials and Agent Workspace articles.
 - TE-PlotBench articles, `assets/bench.css` and `assets/bench.js` are cut from `extractbench/index.html`. Edit that report, then build.
-- `assets/blog.css`: homepage, series pages and the frame around each article. Change `V` in `build.py` after editing CSS or JavaScript.
+- `assets/blog.css`: homepage, overview pages and the frame around each article. Change `V` in `build.py` after editing CSS or JavaScript.
 
 To add an article, write `bodies/<slug>.html`, add an entry to `site.json` and build. Old addresses such as `/#plastic-te` redirect to the new pages. Because the homepage includes TE-PlotBench, the articles live on `demo`; do not merge an older homepage from `main` over them.
 
@@ -83,3 +83,5 @@ The preview is labeled for feedback and requests that search engines do not inde
 - Curves load by dataset. Each dataset ZIP contains curves, Gold, metrics, and stability CSVs.
 - `extractbench/explorer/data/release.json` records source and public-data SHA-256 checksums. Original API responses and operational source paths stay in the research archive.
 - Publish updates to `demo`, the existing GitHub Pages source branch.
+
+Dark mode uses the Catppuccin Macchiato palette on every page: page `#24273a`, cards `#1e2030`, plot areas `#181926`, controls `#363a4f`, text `#cad3f5`.

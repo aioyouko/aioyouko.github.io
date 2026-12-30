@@ -4,15 +4,15 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Ten reasoning traces show where a model reads the page and where it fills in what it expects to see." />
-    <title>Watch the models think | Heyang Chen</title>
+    <meta name="description" content="Ten sessions from Qwen 4 Max, Kimi K3 and DeepSeek V4.1 Flash (1214), with replay." />
+    <title>Reasoning traces from three models | Heyang Chen</title>
     <link rel="canonical" href="https://aioyouko.github.io/te-plotbench/watch-the-models-think/" />
     <link rel="icon" href="../../favicon.ico?v=2" sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href="../../assets/profile/favicon-32.png?v=2" />
     <link rel="apple-touch-icon" href="../../assets/profile/apple-touch-icon.png" />
-    <link rel="stylesheet" href="../../assets/bench.css?v=20261230a" />
-    <link rel="stylesheet" href="../../assets/cation.css?v=20261230a" />
-    <link rel="stylesheet" href="../../assets/blog.css?v=20261230a" />
+    <link rel="stylesheet" href="../../assets/bench.css?v=20261230b" />
+    <link rel="stylesheet" href="../../assets/cation.css?v=20261230b" />
+    <link rel="stylesheet" href="../../assets/blog.css?v=20261230b" />
     <script>try{var t=localStorage.getItem("te-theme")||localStorage.getItem("tepb-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
   </head>
   <body class="blog-bench">
@@ -36,8 +36,8 @@
 <div class="shell blog-article">
 <header class="blog-head">
   <p class="blog-crumb"><a href="../../te-plotbench/">TE-PlotBench</a><span aria-hidden="true">/</span>Results</p>
-  <h1>Watch the models think</h1>
-  <p class="blog-dek">Ten reasoning traces show where a model reads the page and where it fills in what it expects to see.</p>
+  <h1>Reasoning traces from three models</h1>
+  <p class="blog-dek">Ten sessions from Qwen 4 Max, Kimi K3 and DeepSeek V4.1 Flash (1214), with replay.</p>
   <p class="blog-meta">Interactive · 3 min read · Updated December 2026</p>
 </header>
 <p class="blog-intro">Knowing the field helps a model find a wrong unit. It can also replace what is printed on the page. The reasoning text that three of the models return shows how.</p>
@@ -59,7 +59,7 @@
     </div>
     <div class="card" role="tabpanel" id="pane0" aria-labelledby="tab0">
       <h3>The five samples were measured at different temperatures</h3>
-      <p class="sub">Each tick is one measured temperature. Each dot is a temperature the model returned, in the same six-panel figure as in the <a href="../../te-plotbench/how-figure-reading-fails/#bottleneck">misreading examples</a>.</p>
+      <p class="sub">Each tick is one measured temperature. Each dot is a temperature the model returned, in the same six-panel figure as in the <a href="../../te-plotbench/how-figure-reading-fails/#bottleneck">common errors</a>.</p>
       <div class="ctl"><label>Model <select id="gridSel"></select></label></div>
       <div id="gridPlot" style="margin-top:12px"></div>
       <p class="say" id="gridSay" aria-live="polite"></p>
@@ -67,7 +67,7 @@
     </div>
     <div class="card" role="tabpanel" id="pane1" aria-labelledby="tab1" hidden>
       <h3>One digit in a sample’s name</h3>
-      <p class="sub">The legend prints 0.76 in the names of four samples. In the six-panel figure from the <a href="../../te-plotbench/how-figure-reading-fails/#bottleneck">misreading examples</a>, DeepSeek (1214) returned 0.75 for three of them.</p>
+      <p class="sub">The legend prints 0.76 in the names of four samples. In the six-panel figure from the <a href="../../te-plotbench/how-figure-reading-fails/#bottleneck">common errors</a>, DeepSeek (1214) returned 0.75 for three of them.</p>
       <div class="subs">
         <div><span>Sample 1</span><b>0.76</b><span aria-hidden="true">→</span><b>0.76</b><small>matched</small></div>
         <div class="bad"><span>Sample 3</span><b>0.76</b><span aria-hidden="true">→</span><b>0.75</b><small>its 21 points per panel cannot be matched</small></div>
@@ -79,7 +79,7 @@
     </div>
     <div class="card" role="tabpanel" id="pane2" aria-labelledby="tab2" hidden>
       <h3>Agreement with physics says little about accuracy</h3>
-      <p class="sub">The six-panel figure from the <a href="../../te-plotbench/how-figure-reading-fails/#bottleneck">misreading examples</a>. Each dot is one model. Far right means its power factor agrees with <var>S</var>²<var>σ</var>. High up means its power factor matches the measurements.</p>
+      <p class="sub">The six-panel figure from the <a href="../../te-plotbench/how-figure-reading-fails/#bottleneck">common errors</a>. Each dot is one model. Far right means its power factor agrees with <var>S</var>²<var>σ</var>. High up means its power factor matches the measurements.</p>
       <div id="calcPlot" style="margin-top:12px"></div>
       <p class="say"><b>All 55 power factors from DeepSeek (1214) equal <var>S</var>²<var>σ</var> exactly.</b> A check that uses the calculated values cannot fail, so it tells you nothing.</p>
       <p class="note">Other models do this too. In 75 of 488 answers from the GPT-5.6 models, every power factor equalled <var>S</var>²<var>σ</var> to the last decimal. That suggests calculated values, although the answers alone cannot prove it.</p>
@@ -96,12 +96,12 @@
         <details class="tbl"><summary>Show as a table</summary><div class="scroll" id="verTbl"></div></details>
       </div>
     </section>
-<nav class="blog-more" aria-label="More in this series"><a class="blog-next" href="../../te-plotbench/same-answer-twice/"><span>Previous</span><b>The same answer twice can still be wrong</b></a><a class="blog-next" href="../../te-plotbench/what-good-data-costs/"><span>Next</span><b>What good data costs</b></a><a class="blog-all" href="../../te-plotbench/">All 8 articles in TE-PlotBench</a></nav>
+<nav class="blog-more" aria-label="More in this series"><a class="blog-next" href="../../te-plotbench/same-answer-twice/"><span>Previous</span><b>Repeated readings of the same data</b></a><a class="blog-next" href="../../te-plotbench/what-good-data-costs/"><span>Next</span><b>Cost and accuracy</b></a><a class="blog-all" href="../../te-plotbench/">Overview of TE-PlotBench</a></nav>
 </div>
     </main>
     <footer class="blog-footer"><div class="blog-shell"><span>Heyang Chen</span><span><a href="../../">All articles</a><a href="../../#about">About</a><a href="../../#contact">Contact</a></span></div></footer>
     <div class="tip" id="tip" role="status"></div>
-    <script src="../../assets/bench.js?v=20261230a"></script>
-    <script src="../../assets/cation.js?v=20261230a"></script>
+    <script src="../../assets/bench.js?v=20261230b"></script>
+    <script src="../../assets/cation.js?v=20261230b"></script>
   </body>
 </html>

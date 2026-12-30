@@ -13,7 +13,7 @@
      "name": "My studies",
      "articles": [
       {
-       "slug": "ductile-silver-chalcogenides",
+       "slug": "ductile-ag2ssete-thermoelectrics",
        "view": "plastic-te-ag2ssete",
        "wrap": "pt",
        "kind": "Study",
@@ -24,7 +24,7 @@
        "alt": "A dog-bone specimen of cubic Ag2(S,Se,Te) stretches by about 97% and necks, beside a thin foil closed into a Möbius loop."
       },
       {
-       "slug": "tough-silver-selenide",
+       "slug": "ag2se-fracture-toughness",
        "view": "plastic-te-ag2se",
        "wrap": "pt",
        "kind": "Study",
@@ -45,7 +45,7 @@
      "name": "Heat and electricity",
      "articles": [
       {
-       "slug": "chip-cooling",
+       "slug": "thermoelectric-cooling-for-chips",
        "view": "plastic-te-applications",
        "wrap": "pt te-lab",
        "kind": "Explainer",
@@ -56,7 +56,7 @@
        "intro": "A modern system-on-chip packs CPU, GPU and AI cores into a few square centimetres, and its power is not spread evenly. A core at full load forms a hotspot whose local heat flux is far above the die average, and the whole chip throttles once that spot reaches its temperature limit. Fans, heat pipes and liquid loops cool the package as a whole; a thermoelectric cooler can pump heat away from one spot, on demand.<a class=\"pt-cite\" href=\"#ref-1\" data-te-jump=\"ref-1\" aria-label=\"Reference 1\">[1]</a><a class=\"pt-cite\" href=\"#ref-2\" data-te-jump=\"ref-2\" aria-label=\"Reference 2\">[2]</a>"
       },
       {
-       "slug": "thermoelectric-calculators",
+       "slug": "thermoelectric-device-calculators",
        "view": "plastic-te-applications",
        "wrap": "pt te-lab",
        "kind": "Interactive",
@@ -76,7 +76,7 @@
      "name": "Mechanics",
      "articles": [
       {
-       "slug": "which-semiconductors-stretch",
+       "slug": "ductility-map-of-semiconductors",
        "view": "plastic-te",
        "wrap": "pt",
        "kind": "Interactive",
@@ -98,7 +98,7 @@
        "intro": "Strength, elastic limits, plastic deformation, and resistance to fracture matter at different stages of a device’s life. No single mechanical metric describes them all.<a class=\"pt-cite\" href=\"#ref-1\" data-te-jump=\"ref-1\" aria-label=\"Reference 1\">[1]</a>"
       },
       {
-       "slug": "bending-brittle-semiconductors",
+       "slug": "flexibility-and-thickness",
        "view": "plastic-te-mechanics",
        "wrap": "pt",
        "kind": "Interactive",
@@ -109,7 +109,7 @@
        "intro": "Flexibility connects mechanical properties to the shape and motion of an application. Start with the required deformation, then choose the material and architecture."
       },
       {
-       "slug": "silver-chalcogenide-timeline",
+       "slug": "ductile-silver-chalcogenide-timeline",
        "view": "plastic-te-mechanics",
        "wrap": "pt",
        "kind": "Timeline",
@@ -131,7 +131,7 @@
    "img": "assets/research/plastic-te-flexibility.svg"
   },
   {
-   "id": "te-plotbench",
+   "id": "figures-to-data",
    "name": "Can MLLMs Reliably Recover Data from Interrelated Figures?",
    "report": "extractbench/",
    "line": "Results from TE-PlotBench, our benchmark of how accurately multimodal large language models (MLLMs) read scientific figures.",
@@ -143,7 +143,7 @@
      "name": "Background",
      "articles": [
       {
-       "slug": "what-a-record-needs",
+       "slug": "materials-databases-and-records",
        "ids": [
         "background"
        ],
@@ -162,7 +162,7 @@
      "name": "Bottleneck",
      "articles": [
       {
-       "slug": "how-figure-reading-fails",
+       "slug": "common-errors-in-figure-reading",
        "ids": [
         "bottleneck"
        ],
@@ -181,7 +181,7 @@
      "name": "Design",
      "articles": [
       {
-       "slug": "how-the-test-works",
+       "slug": "how-the-benchmark-is-built",
        "ids": [
         "design"
        ],
@@ -200,7 +200,7 @@
      "name": "Results",
      "articles": [
       {
-       "slug": "one-plot-or-several",
+       "slug": "single-plots-and-multi-panel-figures",
        "ids": [
         "reading"
        ],
@@ -210,7 +210,7 @@
        "img": "thumb"
       },
       {
-       "slug": "wrong-units",
+       "slug": "wrong-units-in-figures",
        "ids": [
         "faults"
        ],
@@ -221,7 +221,7 @@
        "intro": ""
       },
       {
-       "slug": "same-answer-twice",
+       "slug": "repeated-readings",
        "ids": [
         "repeat"
        ],
@@ -231,7 +231,7 @@
        "img": "thumb"
       },
       {
-       "slug": "watch-the-models-think",
+       "slug": "reasoning-traces",
        "ids": [
         "knowledge"
        ],
@@ -241,7 +241,7 @@
        "img": "thumb"
       },
       {
-       "slug": "what-good-data-costs",
+       "slug": "cost-and-accuracy",
        "ids": [
         "cost",
         "practice"
@@ -287,7 +287,7 @@
        "intro": "Instrument exports and literature tables go in. Publication figures, XRD refinements and phonon and band-transport fits come out, each with the CSV and JSON behind it. An AI coding agent drives the same commands through five skills, and when a physical constant is missing it stops and asks instead of guessing."
       },
       {
-       "slug": "install-once",
+       "slug": "installation-and-project-folders",
        "wrap": "ws",
        "kind": "Guide",
        "title": "Installation and project folders",
@@ -341,7 +341,7 @@
      "name": "Data and reliability",
      "articles": [
       {
-       "slug": "one-schema-for-samples",
+       "slug": "materials-database",
        "wrap": "ws",
        "kind": "Explainer",
        "title": "The materials database",
@@ -350,7 +350,7 @@
        "intro": "Plots are only as trustworthy as the records behind them. The workspace keeps lab samples and literature samples in the same flat JSON shape, lets me edit them as a readable Markdown ledger, and normalizes every property table to the same 15 SI columns before anything is plotted or ranked."
       },
       {
-       "slug": "keeping-it-reliable",
+       "slug": "tests-and-reliability",
        "wrap": "ws",
        "kind": "Engineering",
        "title": "Tests and reliability",

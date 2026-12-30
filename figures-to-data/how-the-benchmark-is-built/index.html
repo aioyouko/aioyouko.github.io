@@ -1,0 +1,69 @@
+<!doctype html>
+<!-- Built by site-source/build.py. Edit the files in site-source/ instead of this page. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="36 single plots, 39 figures with several panels and 15 published figures, all with known measurements." />
+    <title>How the benchmark is built | Heyang Chen</title>
+    <link rel="canonical" href="https://aioyouko.github.io/figures-to-data/how-the-benchmark-is-built/" />
+    <link rel="icon" href="../../favicon.ico?v=2" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../../assets/profile/favicon-32.png?v=2" />
+    <link rel="apple-touch-icon" href="../../assets/profile/apple-touch-icon.png" />
+    <link rel="stylesheet" href="../../assets/bench.css?v=20261230e" />
+    <link rel="stylesheet" href="../../assets/cation.css?v=20261230e" />
+    <link rel="stylesheet" href="../../assets/blog.css?v=20261230e" />
+    <script>try{var t=localStorage.getItem("te-theme")||localStorage.getItem("tepb-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  </head>
+  <body class="blog-bench">
+    <a class="blog-skip" href="#main">Skip to content</a>
+    <header class="header" data-header>
+      <a class="brand" href="../../" aria-label="Heyang Chen homepage"><span class="brand-mark" aria-hidden="true"><img src="../../assets/profile/cat-avatar-popout.png" alt="" width="36" height="48" decoding="async" /></span><span>Heyang Chen</span></a>
+      <nav class="site-nav" aria-label="Primary navigation" id="siteNav">
+        <a href="../../">Home</a>
+        <a href="../../blog/" aria-current=page class=is-active>Blog</a>
+        <a href="../../#about">About</a>
+        <a href="../../#contact">Contact</a>
+      </nav>
+      <div class="header-tools">
+        <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode" id="themeBtn"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.75a7.25 7.25 0 0 0 0 14.5z" fill="currentColor"/></svg></button>
+        <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" id="navToggle" aria-controls="siteNav"><span></span><span></span></button>
+      </div>
+    </header>
+    <main id="main">
+<div class="shell blog-article">
+<header class="blog-head">
+  <p class="blog-crumb"><a href="../../blog/">Blog</a><span aria-hidden="true">/</span><a href="../../figures-to-data/">Figures to Data</a><span aria-hidden="true">/</span>Design</p>
+  <h1>How the benchmark is built</h1>
+  <p class="blog-dek">36 single plots, 39 figures with several panels and 15 published figures, all with known measurements.</p>
+  <p class="blog-meta">Method · 2 min read · Updated December 2026</p>
+</header>
+<p class="blog-intro">We draw figures from laboratory measurements and keep the numbers, so every returned point can be scored. Then we change the layout, the axis, the units or the prompt. A last set uses published figures with source data from the authors.</p>
+<section class="block" id="design">
+    <div class="facts">
+      <div><strong>90</strong><span>figures with known measurements</span></div>
+      <div><strong>19,803</strong><span>points to recover in 129 questions</span></div>
+      <div><strong>18</strong><span>model versions from six providers</span></div>
+      <div><strong>69</strong><span>settings, each a model at one effort level</span></div>
+    </div>
+    <span id="methods"></span>
+    <div class="tracks2">
+      <div class="card"><p class="eyebrow">36 single plots</p><h3>Can the model read one plot?</h3><ul><li>Three datasets, six properties</li><li>Each property drawn twice, with other units or a log axis</li><li>2,988 points</li></ul></div>
+      <div class="card"><p class="eyebrow">39 figures with several panels</p><h3>Can it keep linked panels straight?</h3><ul><li>Three or six panels that share one legend</li><li>22 without a fault, 17 with one wrong unit planted on purpose</li><li>Each asked with a plain and a detailed prompt, 13,536 points</li></ul></div>
+      <div class="card"><p class="eyebrow">15 published figures</p><h3>Does it work on real papers?</h3><ul><li>From <i>Nature Materials</i> and <i>Nature Communications</i>, 2021 to 2026</li><li>Insets, mixed °C and K, literature curves, Hall data</li><li>3,279 points</li></ul></div>
+    </div>
+    <div class="defs">
+      <div><h3>What counts as right</h3><p>The value is within 5% and the temperature is within 5 K. We always divide by all measured points, so missing points count as wrong. A model cannot do well by returning only the easy ones.</p></div>
+      <div><h3>What counts as fixing a fault</h3><p>Three separate scores: did the model notice a wrong unit, did it name the right panel, and how many of that panel’s points did it return with the corrected value within 10%?</p></div>
+      <div><h3>What to keep in mind</h3><p>Each question was asked once per setting. All figures show thermoelectric data. Effort levels and output limits differ between providers. DeepSeek V4.1 Flash was tested in two versions, 1017 and 1214. Every chart names the version. Charts with nine models use 1214.</p></div>
+    </div>
+  </section>
+<nav class="blog-more" aria-label="More in this series"><a class="blog-next" href="../../figures-to-data/common-errors-in-figure-reading/"><span>Previous</span><b>Common errors in figure reading</b></a><a class="blog-next" href="../../figures-to-data/single-plots-and-multi-panel-figures/"><span>Next</span><b>Single plots and multi-panel figures</b></a><a class="blog-all" href="../../figures-to-data/">Overview of the benchmark</a></nav>
+</div>
+    </main>
+    <footer class="blog-footer"><div class="blog-shell"><span>Heyang Chen</span><span><a href="../../blog/">Blog</a><a href="../../#about">About</a><a href="../../#contact">Contact</a></span></div></footer>
+    <div class="tip" id="tip" role="status"></div>
+    <script src="../../assets/bench.js?v=20261230e"></script>
+    <script src="../../assets/cation.js?v=20261230e"></script>
+  </body>
+</html>

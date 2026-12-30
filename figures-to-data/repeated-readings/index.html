@@ -1,0 +1,82 @@
+<!doctype html>
+<!-- Built by site-source/build.py. Edit the files in site-source/ instead of this page. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="How consistent the models are when the same measurements appear in 16 to 46 questions." />
+    <title>Repeated readings of the same data | Heyang Chen</title>
+    <link rel="canonical" href="https://aioyouko.github.io/figures-to-data/repeated-readings/" />
+    <link rel="icon" href="../../favicon.ico?v=2" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../../assets/profile/favicon-32.png?v=2" />
+    <link rel="apple-touch-icon" href="../../assets/profile/apple-touch-icon.png" />
+    <link rel="stylesheet" href="../../assets/bench.css?v=20261230e" />
+    <link rel="stylesheet" href="../../assets/cation.css?v=20261230e" />
+    <link rel="stylesheet" href="../../assets/blog.css?v=20261230e" />
+    <script>try{var t=localStorage.getItem("te-theme")||localStorage.getItem("tepb-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  </head>
+  <body class="blog-bench">
+    <a class="blog-skip" href="#main">Skip to content</a>
+    <header class="header" data-header>
+      <a class="brand" href="../../" aria-label="Heyang Chen homepage"><span class="brand-mark" aria-hidden="true"><img src="../../assets/profile/cat-avatar-popout.png" alt="" width="36" height="48" decoding="async" /></span><span>Heyang Chen</span></a>
+      <nav class="site-nav" aria-label="Primary navigation" id="siteNav">
+        <a href="../../">Home</a>
+        <a href="../../blog/" aria-current=page class=is-active>Blog</a>
+        <a href="../../#about">About</a>
+        <a href="../../#contact">Contact</a>
+      </nav>
+      <div class="header-tools">
+        <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode" id="themeBtn"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.75a7.25 7.25 0 0 0 0 14.5z" fill="currentColor"/></svg></button>
+        <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" id="navToggle" aria-controls="siteNav"><span></span><span></span></button>
+      </div>
+    </header>
+    <main id="main">
+<div class="shell blog-article">
+<header class="blog-head">
+  <p class="blog-crumb"><a href="../../blog/">Blog</a><span aria-hidden="true">/</span><a href="../../figures-to-data/">Figures to Data</a><span aria-hidden="true">/</span>Results</p>
+  <h1>Repeated readings of the same data</h1>
+  <p class="blog-dek">How consistent the models are when the same measurements appear in 16 to 46 questions.</p>
+  <p class="blog-meta">Results · 2 min read · Updated December 2026</p>
+</header>
+<p class="blog-intro">The same 564 points appear in 16 to 46 questions, with other layouts, units or prompts. That shows whether a model reads a point the same way each time.</p>
+<section class="part" id="repeat">
+      <div class="card">
+      <h3>A model can give the same wrong answer every time</h3>
+      <p class="sub">Each measured point appears in 16 to 46 questions. This shows what happened to those repeated readings, at high effort.</p>
+      <div class="ctl"><label>Property <select id="robSel"></select></label></div>
+      <div class="legend"><span><i class="sq" style="background:var(--rep)"></i>Repeated and right</span><span><i class="sq" style="background:var(--repbad)"></i>Repeated but wrong</span><span><i class="sq" style="background:var(--vary)"></i>Changes between figures</span><span><i class="sq" style="background:var(--gone)"></i>Not returned or not matched</span></div>
+      <div id="robPlot" style="margin-top:10px"></div>
+      <p class="say" id="robSay" aria-live="polite"></p>
+      <p class="note">Repeated means within 5 K and a factor of 1.10 of the model’s own usual reading. Right means within 5 K and 10% of the measurement.</p>
+      <details class="tbl"><summary>Show as a table</summary><div class="scroll" id="robTbl"></div></details>
+    </div>
+      <div class="card">
+        <h3>More effort makes the readings steadier for most models</h3>
+        <p class="sub">Share of all repeated readings that were returned and agree with the model’s own usual reading.</p>
+        <div id="effPlot" style="margin-top:12px"></div>
+        <div class="legend"><span class="efl"></span></div>
+        <p class="note">Usual means the model’s own median: within 5 K and a factor of 1.10. This does not say that the reading is right.</p>
+        <details class="tbl"><summary>Show as a table</summary><div class="scroll" id="effTbl"></div></details>
+      </div>
+      <details class="deep" id="d-rob"><summary><b>Is it the temperature or the value that moves?</b><span>Six properties, by model and effort level</span></summary>
+<div class="card" id="mvCard">
+        <h3>It depends on the property</h3>
+        <p class="sub">The same measurements come back in many figures. Here a reading counts as moved when it is more than 5 K, or more than 10% in value, away from the model’s own usual reading of that point.</p>
+        <div class="ctl"><span>Compare <span class="seg" role="group" aria-label="Compare" id="mvV"></span></span><label id="mvML">Model <select id="mvM"></select></label><label id="mvPL">Property <select id="mvP"></select></label><span>Effort <span class="seg" role="group" aria-label="Effort" id="mvE"></span></span></div>
+        <div class="legend" id="mvKey"></div>
+        <div id="mvPlot" style="margin-top:12px"></div>
+        <p class="say" id="mvSay" aria-live="polite"></p>
+        <p class="note">Shares are out of the readings that could be matched to a measurement. The usual reading is the median over the 56 figures without a fault, and it can itself be wrong. A setting is left out when fewer than half of its points came back at least three times.</p>
+        <details class="tbl"><summary>Show as a table</summary><div class="scroll" id="mvTbl"></div></details>
+      </div>
+</details>
+    </section>
+<nav class="blog-more" aria-label="More in this series"><a class="blog-next" href="../../figures-to-data/wrong-units-in-figures/"><span>Previous</span><b>Wrong units in figures</b></a><a class="blog-next" href="../../figures-to-data/reasoning-traces/"><span>Next</span><b>Reasoning traces from three models</b></a><a class="blog-all" href="../../figures-to-data/">Overview of the benchmark</a></nav>
+</div>
+    </main>
+    <footer class="blog-footer"><div class="blog-shell"><span>Heyang Chen</span><span><a href="../../blog/">Blog</a><a href="../../#about">About</a><a href="../../#contact">Contact</a></span></div></footer>
+    <div class="tip" id="tip" role="status"></div>
+    <script src="../../assets/bench.js?v=20261230e"></script>
+    <script src="../../assets/cation.js?v=20261230e"></script>
+  </body>
+</html>

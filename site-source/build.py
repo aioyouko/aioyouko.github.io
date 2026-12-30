@@ -16,7 +16,7 @@ SRC = pathlib.Path(__file__).resolve().parent
 REPO = SRC.parent
 PREVIEW = "--out" in sys.argv
 OUT = pathlib.Path(sys.argv[sys.argv.index("--out") + 1]) if PREVIEW else REPO
-V = "20261230d"  # change after editing css or js, so browsers fetch the new file
+V = "20261230e"  # change after editing css or js, so browsers fetch the new file
 
 site = json.loads((SRC / "site.json").read_text())
 SERIES = site["series"]
@@ -29,8 +29,8 @@ for s in SERIES:
     s["list"] = [dict(a, group=g["name"], series=s) for g in s["groups"] for a in g["articles"]]
     ARTICLES += s["list"]
 VIEWS = {"home": "", "about": "#about", "contact": "#contact", "plastic-te": "plastic-te/", "agent-workspace": "agent-workspace/",
-         "plastic-te-applications": "plastic-te/chip-cooling/", "plastic-te-mechanics": "plastic-te/stress-strain-curves/",
-         "plastic-te-ag2se": "plastic-te/tough-silver-selenide/", "plastic-te-ag2ssete": "plastic-te/ductile-silver-chalcogenides/"}
+         "plastic-te-applications": "plastic-te/thermoelectric-cooling-for-chips/", "plastic-te-mechanics": "plastic-te/stress-strain-curves/",
+         "plastic-te-ag2se": "plastic-te/ag2se-fracture-toughness/", "plastic-te-ag2ssete": "plastic-te/ductile-ag2ssete-thermoelectrics/"}
 
 
 def link(root, path):
@@ -220,10 +220,10 @@ DIALOG = '''<dialog class="te-figure-dialog" id="te-figure-dialog" aria-labelled
 
 
 # ---------- overview pages ----------
-KEY = {"plastic-te": [("97%", "tensile elongation of a cubic Ag<sub>2</sub>(S,Se,Te) alloy", "ductile-silver-chalcogenides"), ("4.5 MPa m<sup>1/2</sup>", "fracture toughness of Ag<sub>2</sub>Se<sub>0.9</sub>Te<sub>0.1</sub>", "tough-silver-selenide"),
-                      ("1.1", "peak <i>zT</i> of Ag<sub>2</sub>Se<sub>0.9</sub>Te<sub>0.1</sub>, at 380 K", "tough-silver-selenide"), ("30 μm", "roller-pressed foils, stable over 150 bends", "ductile-silver-chalcogenides")],
-       "te-plotbench": [("90", "figures with known measurements", "how-the-test-works"), ("19,803", "points to recover", "how-the-test-works"), ("18", "model versions from six providers", "one-plot-or-several"), ("69", "settings, each a model at one effort level", "one-plot-or-several")],
-       "agent-workspace": [("14", "command-line tools", "live-console"), ("5", "agent skills", "five-agent-skills"), ("8", "worked cases", "eight-worked-cases"), ("102", "tests", "keeping-it-reliable")]}
+KEY = {"plastic-te": [("97%", "tensile elongation of a cubic Ag<sub>2</sub>(S,Se,Te) alloy", "ductile-ag2ssete-thermoelectrics"), ("4.5 MPa m<sup>1/2</sup>", "fracture toughness of Ag<sub>2</sub>Se<sub>0.9</sub>Te<sub>0.1</sub>", "ag2se-fracture-toughness"),
+                      ("1.1", "peak <i>zT</i> of Ag<sub>2</sub>Se<sub>0.9</sub>Te<sub>0.1</sub>, at 380 K", "ag2se-fracture-toughness"), ("30 μm", "roller-pressed foils, stable over 150 bends", "ductile-ag2ssete-thermoelectrics")],
+       "figures-to-data": [("90", "figures with known measurements", "how-the-benchmark-is-built"), ("19,803", "points to recover", "how-the-benchmark-is-built"), ("18", "model versions from six providers", "single-plots-and-multi-panel-figures"), ("69", "settings, each a model at one effort level", "single-plots-and-multi-panel-figures")],
+       "agent-workspace": [("14", "command-line tools", "live-console"), ("5", "agent skills", "five-agent-skills"), ("8", "worked cases", "eight-worked-cases"), ("102", "tests", "tests-and-reliability")]}
 
 
 def card(a):
@@ -303,12 +303,12 @@ def blog():
 
 def home():
     """The homepage shows each section once, with a few of its articles."""
-    PICK = {"plastic-te": ["ductile-silver-chalcogenides", "tough-silver-selenide", "which-semiconductors-stretch"],
-            "te-plotbench": ["how-figure-reading-fails", "one-plot-or-several", "what-good-data-costs"],
+    PICK = {"plastic-te": ["ductile-ag2ssete-thermoelectrics", "ag2se-fracture-toughness", "ductility-map-of-semiconductors"],
+            "figures-to-data": ["common-errors-in-figure-reading", "single-plots-and-multi-panel-figures", "cost-and-accuracy"],
             "agent-workspace": ["live-console", "eight-worked-cases", "figure-gallery"]}
     cols = []
     for s in SERIES:
-        img = "assets/articles/how-figure-reading-fails.webp" if s["img"] == "chart" else s["img"]
+        img = "assets/articles/common-errors-in-figure-reading.webp" if s["img"] == "chart" else s["img"]
         items = "".join(f'<li><a href="{{{{page:{a["path"]}}}}}">{a["title"]}</a></li>' for a in s["list"] if a["slug"] in PICK[s["id"]])
         cols.append(f'''<div class="blog-col"><a class="blog-card" href="{{{{page:{s["id"]}/}}}}"><img src="{{{{root}}}}{img}" width="640" height="360" alt="" /><b>{s["name"]}</b><span>{s["line"]}</span></a>
 <ul>{items}</ul><a class="blog-all" href="{{{{page:blog/#{s["id"]}}}}}">All {len(s["list"])} articles</a></div>''')

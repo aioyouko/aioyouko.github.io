@@ -7,20 +7,22 @@
     <meta name="description" content="How Peltier coolers remove heat from hotspots, and how they compare with cooling the whole package." />
     <title>Thermoelectric cooling for chips | Heyang Chen</title>
     <link rel="canonical" href="https://aioyouko.github.io/plastic-te/thermoelectric-cooling-for-chips/" />
+    <link rel="alternate" hreflang="en" href="https://aioyouko.github.io/plastic-te/thermoelectric-cooling-for-chips/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://aioyouko.github.io/zh/plastic-te/thermoelectric-cooling-for-chips/" />
     <link rel="icon" href="../../favicon.ico?v=2" sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href="../../assets/profile/favicon-32.png?v=2" />
     <link rel="apple-touch-icon" href="../../assets/profile/apple-touch-icon.png" />
-    <link rel="stylesheet" href="../../assets/styles.css?v=20261230e" />
-    <link rel="stylesheet" href="../../assets/mechanics.css?v=20261230e" />
-    <link rel="stylesheet" href="../../assets/te-materials.css?v=20261230e" />
-    <link rel="stylesheet" href="../../assets/plastic-te.css?v=20261230e" />
-    <link rel="stylesheet" href="../../assets/ductility-map.css?v=20261230e" />
-    <link rel="stylesheet" href="../../assets/thermoelectric-lab.css?v=20261230e" />
-    <link rel="stylesheet" href="../../assets/te-system.css?v=20261230e" />
-    <link rel="stylesheet" href="../../assets/te-dark.css?v=20261230e" />
-    <link rel="stylesheet" href="../../assets/site-theme.css?v=20261230e" />
-    <link rel="stylesheet" href="../../assets/cation.css?v=20261230e" />
-    <link rel="stylesheet" href="../../assets/blog.css?v=20261230e" />
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261231bench2" />
+    <link rel="stylesheet" href="../../assets/mechanics.css?v=20261231bench2" />
+    <link rel="stylesheet" href="../../assets/te-materials.css?v=20261231bench2" />
+    <link rel="stylesheet" href="../../assets/plastic-te.css?v=20261231bench2" />
+    <link rel="stylesheet" href="../../assets/ductility-map.css?v=20261231bench2" />
+    <link rel="stylesheet" href="../../assets/thermoelectric-lab.css?v=20261231bench2" />
+    <link rel="stylesheet" href="../../assets/te-system.css?v=20261231bench2" />
+    <link rel="stylesheet" href="../../assets/te-dark.css?v=20261231bench2" />
+    <link rel="stylesheet" href="../../assets/site-theme.css?v=20261231bench2" />
+    <link rel="stylesheet" href="../../assets/cation.css?v=20261231bench2" />
+    <link rel="stylesheet" href="../../assets/blog.css?v=20261231bench2" />
   </head>
   <body class="plastic-te-active">
     <script>try{var t=localStorage.getItem("te-theme")||localStorage.getItem("tepb-theme");if(t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches)document.body.classList.add("te-dark")}catch(e){}</script>
@@ -34,6 +36,7 @@
         <a href="../../#contact">Contact</a>
       </nav>
       <div class="header-tools">
+        <a class="language-switch" href="../../zh/plastic-te/thermoelectric-cooling-for-chips/" lang="zh-CN" hreflang="zh-CN">中文</a>
         <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode" data-theme-toggle><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.75a7.25 7.25 0 0 0 0 14.5z" fill="currentColor"/></svg></button>
         <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" data-nav-toggle><span></span><span></span></button>
       </div>
@@ -45,35 +48,20 @@
   <h1>Thermoelectric cooling for chips</h1>
   <p class="blog-dek">How Peltier coolers remove heat from hotspots, and how they compare with cooling the whole package.</p>
   <p class="blog-meta">Explainer · 3 min read · Updated November 2026</p>
-</header>
+<img class="blog-cover" src="../../assets/flat/covers/thermoelectric-cooling-for-chips.svg" width="640" height="360" alt="A top view of a processor. Concentric orange rings locate one active core among cooler blue blocks." /></header>
 <p class="blog-intro">A modern system-on-chip packs CPU, GPU and AI cores into a few square centimetres, and its power is not spread evenly. A core at full load forms a hotspot whose local heat flux is far above the die average, and the whole chip throttles once that spot reaches its temperature limit. Fans, heat pipes and liquid loops cool the package as a whole; a thermoelectric cooler can pump heat away from one spot, on demand.<a class="pt-cite" href="#ref-1" data-te-jump="ref-1" aria-label="Reference 1">[1]</a><a class="pt-cite" href="#ref-2" data-te-jump="ref-2" aria-label="Reference 2">[2]</a></p>
 <section class="tc-chip" id="tc-chip" aria-labelledby="tc-chip-title">
       <figure class="tc-chip-figure">
-        <div class="tc-chip-panels"><div class="tc-chip-panel"><p class="tc-chip-label"><b>a</b> Top view · power is uneven</p><svg class="tc-chip-svg" viewBox="0 0 360 248" role="img" aria-labelledby="tc-floor-title"><title id="tc-floor-title">Top view of a system-on-chip under load: one CPU core forms a hotspot, while cache and I/O stay cool.</title>
-<defs><linearGradient id="tc-heat" x1="0" x2="1"><stop offset="0" stop-color="#e3ebe4"/><stop offset=".55" stop-color="#efcfae"/><stop offset="1" stop-color="#cf6b36"/></linearGradient><radialGradient id="tc-hot" r=".75"><stop offset="0" stop-color="#c4552a"/><stop offset=".6" stop-color="#da8550"/><stop offset="1" stop-color="#e7ad80"/></radialGradient></defs>
-<rect x="70" y="14" width="220" height="200" rx="5" fill="#f4f6f2" stroke="#8aa597" stroke-width="1.4"/>
-<rect x="84" y="28" width="50" height="46" rx="3" fill="url(#tc-hot)"/><rect x="140" y="28" width="50" height="46" rx="3" fill="#eabf96"/>
-<rect x="84" y="82" width="50" height="46" rx="3" fill="#efcfae"/><rect x="140" y="82" width="50" height="46" rx="3" fill="#efd6ba"/>
-<rect x="198" y="28" width="78" height="100" rx="3" fill="#f0d6b8"/><rect x="84" y="138" width="106" height="62" rx="3" fill="#f1e4cc"/><rect x="198" y="138" width="78" height="62" rx="3" fill="#e3ebe4"/>
-<circle cx="109" cy="51" r="31" fill="none" stroke="#9c5b36" stroke-width="1.4" stroke-dasharray="4 3"/>
-<text x="109" y="55" text-anchor="middle" class="tc-chip-strong tc-chip-white">CPU 0</text><text x="165" y="55" text-anchor="middle">CPU 1</text><text x="109" y="109" text-anchor="middle">CPU 2</text><text x="165" y="109" text-anchor="middle">CPU 3</text>
-<text x="237" y="82" text-anchor="middle">GPU</text><text x="137" y="173" text-anchor="middle">NPU</text><text x="237" y="173" text-anchor="middle">Cache · I/O</text>
-<path d="M66 51H76" stroke="#9c5b36" stroke-width="1.2"/><text x="62" y="47" text-anchor="end" class="tc-chip-strong tc-chip-hot">Hotspot</text><text x="62" y="60" text-anchor="end" class="tc-chip-small">full load</text>
-<rect x="110" y="228" width="140" height="7" rx="3.5" fill="url(#tc-heat)"/><text x="104" y="235" text-anchor="end" class="tc-chip-small">cooler</text><text x="256" y="235" class="tc-chip-small">hotter</text>
-</svg></div><div class="tc-chip-panel"><p class="tc-chip-label"><b>b</b> Cross-section · cooling the hotspot</p><svg class="tc-chip-svg" viewBox="0 0 360 248" role="img" aria-labelledby="tc-stack-title"><title id="tc-stack-title">Cross-section of a flip-chip package: a thin-film thermoelectric cooler sits between the hotspot on the die and the heat spreader; heat flows up into the heat sink.</title>
-<defs><marker id="tc-arrow-hot" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b06132"/></marker><marker id="tc-arrow-cool" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8a9a90"/></marker></defs>
-<rect x="30" y="36" width="8" height="64" fill="#c9d6cd"/><rect x="46" y="36" width="8" height="64" fill="#c9d6cd"/><rect x="62" y="36" width="8" height="64" fill="#c9d6cd"/><rect x="78" y="36" width="8" height="64" fill="#c9d6cd"/><rect x="94" y="36" width="8" height="64" fill="#c9d6cd"/><rect x="110" y="36" width="8" height="64" fill="#c9d6cd"/><rect x="126" y="36" width="8" height="64" fill="#c9d6cd"/><rect x="142" y="36" width="8" height="64" fill="#c9d6cd"/><rect x="158" y="36" width="8" height="64" fill="#c9d6cd"/><rect x="174" y="36" width="8" height="64" fill="#c9d6cd"/><rect x="190" y="36" width="8" height="64" fill="#c9d6cd"/><rect x="206" y="36" width="8" height="64" fill="#c9d6cd"/><rect x="222" y="36" width="8" height="64" fill="#c9d6cd"/><rect x="238" y="36" width="8" height="64" fill="#c9d6cd"/><rect x="24" y="100" width="222" height="20" rx="2" fill="#b9cabf"/>
-<rect x="34" y="120" width="202" height="20" fill="#d8c3a5"/>
-<rect x="64" y="140" width="142" height="26" fill="#e9efe9"/>
-<rect x="92" y="140" width="40" height="3" fill="#7f9a8b"/><rect x="92" y="163" width="40" height="3" fill="#7f9a8b"/><rect x="95" y="143" width="5" height="20" fill="#467d70"/><rect x="102" y="143" width="5" height="20" fill="#d39a6a"/><rect x="109" y="143" width="5" height="20" fill="#467d70"/><rect x="116" y="143" width="5" height="20" fill="#d39a6a"/><rect x="123" y="143" width="5" height="20" fill="#467d70"/>
-<rect x="64" y="166" width="142" height="18" fill="#b9cdbf"/><ellipse cx="112" cy="168" rx="17" ry="4" fill="#c4552a" opacity=".9"/>
-<circle cx="70" cy="188" r="3" fill="#a9b7ad"/><circle cx="82" cy="188" r="3" fill="#a9b7ad"/><circle cx="94" cy="188" r="3" fill="#a9b7ad"/><circle cx="106" cy="188" r="3" fill="#a9b7ad"/><circle cx="118" cy="188" r="3" fill="#a9b7ad"/><circle cx="130" cy="188" r="3" fill="#a9b7ad"/><circle cx="142" cy="188" r="3" fill="#a9b7ad"/><circle cx="154" cy="188" r="3" fill="#a9b7ad"/><circle cx="166" cy="188" r="3" fill="#a9b7ad"/><circle cx="178" cy="188" r="3" fill="#a9b7ad"/><circle cx="190" cy="188" r="3" fill="#a9b7ad"/><circle cx="202" cy="188" r="3" fill="#a9b7ad"/><rect x="40" y="192" width="190" height="14" rx="2" fill="#dfe7df"/>
-<path d="M112 116V24" stroke="#b06132" stroke-width="2.6" marker-end="url(#tc-arrow-hot)"/>
-<path d="M178 116V40" stroke="#8a9a90" stroke-width="1.6" marker-end="url(#tc-arrow-cool)"/>
-<text x="112" y="16" text-anchor="middle" class="tc-chip-strong tc-chip-hot"><tspan font-style="italic">Q</tspan><tspan class="tc-chip-sub" dy="3">c</tspan><tspan dy="-3"> + </tspan><tspan font-style="italic">P</tspan><tspan class="tc-chip-sub" dy="3">in</tspan><tspan dy="-3"> to the heat sink</tspan></text>
-<g class="tc-chip-leader"><path d="M248 70H256"/><path d="M238 130H256"/><path d="M133 148H256"/><path d="M207 161H256"/><path d="M207 176H256"/><path d="M232 200H256"/></g>
-<text x="260" y="74">Heat sink</text><text x="260" y="134">Heat spreader</text><text x="260" y="152" class="tc-chip-strong tc-chip-tec">Thin-film TEC</text><text x="260" y="165">TIM</text><text x="260" y="180">Die + hotspot</text><text x="260" y="204">Substrate</text>
-</svg></div></div>
+        <div class="tc-chip-panels">
+          <div class="tc-chip-panel">
+            <p class="tc-chip-label"><b>a</b> Top view · power is uneven</p>
+            <img class="te-drawing" src="../../assets/flat/diagrams/chip-top-view.svg" width="360" height="248" alt="At full load, CPU 0 is the hottest of the four CPU cores. The GPU is warmer than the NPU. Cache and I/O are coolest. The color scale is qualitative." loading="lazy" decoding="async" />
+          </div>
+          <div class="tc-chip-panel">
+            <p class="tc-chip-label"><b>b</b> Cross-section · cooling the hotspot</p>
+            <img class="te-drawing" src="../../assets/flat/diagrams/chip-cross-section.svg" width="360" height="248" alt="The thermoelectric cooler sits directly over the hotspot on the die. Thermal interface material fills the space around it. The spreader and heat sink dissipate the extracted heat Qc plus electrical input power Pin." loading="lazy" decoding="async" />
+          </div>
+        </div>
         <figcaption>Original schematic, not to scale. (a) Under load, one busy core runs much hotter than cache and I/O. (b) A thin-film TEC between the hotspot and the heat spreader pumps heat upward; the heat sink must reject both the pumped heat and the cooler’s electrical input.</figcaption>
       </figure>
       <div class="tc-chip-needs">
@@ -88,13 +76,13 @@
       <div class="tc-effects">
         <article class="tc-effect tc-effect-cooling">
           <div><p class="tc-eyebrow">Peltier effect</p><h4>Solid-state cooling</h4><p>An electrical current pumps heat from the cold side to the hot side.</p></div>
-          <picture><source media="(max-width: 520px)" srcset="../../assets/research/te-peltier-mobile.svg" width="320" height="260" /><img src="../../assets/research/te-peltier.svg" width="460" height="225" alt="Electrical input drives a p–n thermoelectric couple: heat is absorbed at T c and rejected at T h." /></picture>
+          <picture><source media="(max-width: 520px)" srcset="../../assets/flat/diagrams/te-peltier-mobile.svg" width="320" height="270" /><img src="../../assets/flat/diagrams/te-peltier.svg" width="460" height="255" alt="The DC source drives current up the n-type leg and down the p-type leg. Heat is absorbed at the cold top plate and rejected at the hot bottom plate. Holes descend through the red p-type leg and electrons descend through the blue n-type leg." /></picture>
           <div class="tc-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="Peltier heat equals alpha T c I"><msub><mi>Q</mi><mi mathvariant="normal">Peltier</mi></msub><mo>=</mo><mi>α</mi><msub><mi>T</mi><mi mathvariant="normal">c</mi></msub><mi>I</mi></math></div>
           <p class="tc-effect-foot">Peltier heat is only one contribution to the net cooling power.</p>
         </article>
         <article class="tc-effect tc-effect-generation">
           <div><p class="tc-eyebrow">Seebeck effect</p><h4>Power generation</h4><p>A temperature difference generates a voltage; a connected load receives electrical power.</p></div>
-          <picture><source media="(max-width: 520px)" srcset="../../assets/research/te-seebeck-mobile.svg" width="320" height="260" /><img src="../../assets/research/te-seebeck.svg" width="460" height="225" alt="Heat flows from a hot source through a p–n thermoelectric couple to a cold sink, producing electricity for a load." /></picture>
+          <picture><source media="(max-width: 520px)" srcset="../../assets/flat/diagrams/te-seebeck-mobile.svg" width="320" height="270" /><img src="../../assets/flat/diagrams/te-seebeck.svg" width="460" height="255" alt="Heat enters the hot bottom plate and leaves through the cold top plate. The temperature difference drives current through the load from the n-type leg to the p-type leg. Holes rise through the red p-type leg and electrons rise through the blue n-type leg." /></picture>
           <div class="tc-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="Open circuit voltage equals alpha times temperature difference"><msub><mi>V</mi><mi mathvariant="normal">oc</mi></msub><mo>=</mo><mi>α</mi><mrow><mi>Δ</mi><mi>T</mi></mrow></math></div>
           <p class="tc-effect-foot">Open-circuit voltage for a constant effective Seebeck coefficient <i>α</i>.</p>
         </article>
@@ -117,9 +105,11 @@
 </div></article>
     </main>
     <footer class="blog-footer"><div class="blog-shell"><span>Heyang Chen</span><span><a href="../../blog/">Blog</a><a href="../../#about">About</a><a href="../../#contact">Contact</a></span></div></footer>
-    <script src="../../assets/blog.js?v=20261230e"></script>
-    <script src="../../assets/te-materials.js?v=20261230e"></script>
-    <script src="../../assets/te-theme.js?v=20261230e"></script>
-    <script src="../../assets/cation.js?v=20261230e"></script>
+    <script src="../../assets/language.js?v=20261231bench2"></script>
+    <script src="../../assets/blog.js?v=20261231bench2"></script>
+    <script src="../../assets/te-materials.js?v=20261231bench2"></script>
+    <script src="../../assets/te-theme.js?v=20261231bench2"></script>
+    <script src="../../assets/cation.js?v=20261231bench2"></script>
+    <script src="../../assets/te-illustrations.js?v=20261231bench2"></script>
   </body>
 </html>

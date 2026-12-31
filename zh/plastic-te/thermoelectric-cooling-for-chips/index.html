@@ -1,0 +1,115 @@
+<!doctype html>
+<!-- Built by site-source/build.py. Edit the files in site-source/ instead of this page. -->
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="珀尔帖制冷器如何为芯片热点降温？" />
+    <title>芯片的热电制冷 | Heyang Chen</title>
+    <link rel="canonical" href="https://aioyouko.github.io/zh/plastic-te/thermoelectric-cooling-for-chips/" />
+    <link rel="alternate" hreflang="en" href="https://aioyouko.github.io/plastic-te/thermoelectric-cooling-for-chips/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://aioyouko.github.io/zh/plastic-te/thermoelectric-cooling-for-chips/" />
+    <link rel="icon" href="../../../favicon.ico?v=2" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../../../assets/profile/favicon-32.png?v=2" />
+    <link rel="apple-touch-icon" href="../../../assets/profile/apple-touch-icon.png" />
+    <link rel="stylesheet" href="../../../assets/styles.css?v=20261231bench2" />
+    <link rel="stylesheet" href="../../../assets/mechanics.css?v=20261231bench2" />
+    <link rel="stylesheet" href="../../../assets/te-materials.css?v=20261231bench2" />
+    <link rel="stylesheet" href="../../../assets/plastic-te.css?v=20261231bench2" />
+    <link rel="stylesheet" href="../../../assets/ductility-map.css?v=20261231bench2" />
+    <link rel="stylesheet" href="../../../assets/thermoelectric-lab.css?v=20261231bench2" />
+    <link rel="stylesheet" href="../../../assets/te-system.css?v=20261231bench2" />
+    <link rel="stylesheet" href="../../../assets/te-dark.css?v=20261231bench2" />
+    <link rel="stylesheet" href="../../../assets/site-theme.css?v=20261231bench2" />
+    <link rel="stylesheet" href="../../../assets/cation.css?v=20261231bench2" />
+    <link rel="stylesheet" href="../../../assets/blog.css?v=20261231bench2" />
+  </head>
+  <body class="plastic-te-active">
+    <script>try{var t=localStorage.getItem("te-theme")||localStorage.getItem("tepb-theme");if(t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches)document.body.classList.add("te-dark")}catch(e){}</script>
+    <a class="blog-skip" href="#main">跳到正文</a>
+    <header class="site-header" data-header>
+      <a class="brand" href="../../../zh/" aria-label="Heyang Chen 的主页"><span class="brand-mark" aria-hidden="true"><img src="../../../assets/profile/cat-avatar-popout.png" alt="" width="36" height="48" decoding="async" /></span><span>Heyang Chen</span></a>
+      <nav class="site-nav" aria-label="主导航" data-nav>
+        <a href="../../../zh/">首页</a>
+        <a href="../../../zh/blog/" aria-current=page class=is-active>博客</a>
+        <a href="../../../zh/#about">关于我</a>
+        <a href="../../../zh/#contact">联系</a>
+      </nav>
+      <div class="header-tools">
+        <a class="language-switch" href="../../../plastic-te/thermoelectric-cooling-for-chips/" lang="en" hreflang="en">English</a>
+        <button class="theme-toggle" type="button" aria-label="深色模式" aria-pressed="false" title="切换至深色模式" data-theme-toggle><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.75a7.25 7.25 0 0 0 0 14.5z" fill="currentColor"/></svg></button>
+        <button class="nav-toggle" type="button" aria-label="展开或收起导航" aria-expanded="false" data-nav-toggle><span></span><span></span></button>
+      </div>
+    </header>
+    <main id="main">
+<article class="page-view pt-page te-research is-active te-lab" id="plastic-te-applications"><div class="page-shell blog-article">
+<header class="blog-head">
+  <p class="blog-crumb"><a href="../../../zh/blog/">博客</a><span aria-hidden="true">/</span><a href="../../../zh/plastic-te/">塑性热电材料</a><span aria-hidden="true">/</span>热电转换</p>
+  <h1>芯片的热电制冷</h1>
+  <p class="blog-dek">珀尔帖制冷器如何为芯片热点降温？</p>
+  <p class="blog-meta">研究笔记 · 3 分钟 · 2026 年 11 月</p>
+<img class="blog-cover" src="../../../assets/flat/covers/thermoelectric-cooling-for-chips.svg" width="640" height="360" alt="处理器俯视图。橙色同心圆标出了一个高负载核心，周围的蓝色区块温度较低。" /></header>
+<p class="blog-intro">片上系统的 CPU、GPU 和 AI 核心功耗不均。满载核心形成热点，局部热流密度远超平均值，一处过热就可能让整块芯片降频。风扇、热管和液冷回路为整个封装散热，热电制冷器则能按需移走热点的热量。<a class="pt-cite" href="#ref-1" data-te-jump="ref-1" aria-label="参考文献 1">[1]</a><a class="pt-cite" href="#ref-2" data-te-jump="ref-2" aria-label="参考文献 2">[2]</a></p>
+<section class="tc-chip" id="tc-chip" aria-label="芯片热点制冷">
+      <figure class="tc-chip-figure">
+        <div class="tc-chip-panels">
+          <div class="tc-chip-panel">
+            <p class="tc-chip-label"><b>a</b> 俯视图 · 功耗分布不均</p>
+            <img class="te-drawing" src="../../../assets/flat/diagrams/chip-top-view.svg" width="360" height="248" alt="满载时，四个 CPU 核心中 CPU 0 温度最高。GPU 温度高于 NPU，缓存与 I/O 区域的温度最低。颜色仅表示相对温度。" loading="lazy" decoding="async" />
+          </div>
+          <div class="tc-chip-panel">
+            <p class="tc-chip-label"><b>b</b> 剖面图 · 为热点降温</p>
+            <img class="te-drawing" src="../../../assets/flat/diagrams/chip-cross-section.svg" width="360" height="248" alt="热电制冷器位于裸片热点正上方，周围填充热界面材料。均热板和散热器共同散去从热点移出的热量 Qc 和输入电功率 Pin 所产生的热量。" loading="lazy" decoding="async" />
+          </div>
+        </div>
+        <figcaption>原创示意图，未按比例绘制。（a）高负载核心明显比缓存和 I/O 区域热。（b）热点与均热板之间的薄膜热电制冷器（TEC）向上泵热。散热器还需排出输入电能产生的热量。</figcaption>
+      </figure>
+      <div class="tc-chip-needs">
+        <article><p class="tc-eyebrow">快速响应</p><h4>跟随计算负载变化</h4><p>制冷功率随电流变化，能快速响应突发计算负载。薄膜中热量只需传递几微米，响应更快。</p></article>
+        <article><p class="tc-eyebrow">稳定控温</p><h4>维持设定温度</h4><p>器件无运动部件、制冷剂或机械振动。反转电流即可加热，配合闭环控制可稳定温度，常用于激光二极管和传感器。</p></article>
+        <article><p class="tc-eyebrow">精准制冷</p><h4>单独冷却热点</h4><p>在热点放置与核心大小相当的制冷器，分别调节电流，就能避免整个封装过度冷却。</p></article>
+      </div>
+      <p class="tc-takeaway">块体模块的最大制冷热流密度约为 10 W cm⁻²，超晶格薄膜模块已达到 258 W cm⁻²，接近热点散热需求。<a class="pt-cite" href="#ref-3" data-te-jump="ref-3" aria-label="参考文献 3">[3]</a> 主动制冷是否划算，取决于制冷系数（<i>COP</i>）和模块设计。</p>
+    </section>
+<section id="tc-basics" class="tc-basics" aria-labelledby="tc-basics-title">
+      <h3 id="tc-basics-title" class="tc-sr-only" tabindex="-1">热电效应与热电优值</h3>
+      <div class="tc-effects">
+        <article class="tc-effect tc-effect-cooling">
+          <div><p class="tc-eyebrow">珀尔帖效应</p><h4>固态制冷</h4><p>电流驱动热量从冷端传向热端。</p></div>
+          <picture><source media="(max-width: 520px)" srcset="../../../assets/flat/diagrams/te-peltier-mobile.svg" width="320" height="270" /><img src="../../../assets/flat/diagrams/te-peltier.svg" width="460" height="255" alt="直流电源驱动电流沿 n 型热电臂向上、沿 p 型热电臂向下流动。上方冷端吸热，下方热端放热。空穴沿红色 p 型热电臂向下运动，电子沿蓝色 n 型热电臂向下运动。" /></picture>
+          <div class="tc-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="珀尔帖吸热功率等于 α 乘以冷端温度 Tc 和电流 I"><msub><mi>Q</mi><mi mathvariant="normal">Peltier</mi></msub><mo>=</mo><mi>α</mi><msub><mi>T</mi><mi mathvariant="normal">c</mi></msub><mi>I</mi></math></div>
+          <p class="tc-effect-foot">珀尔帖吸热只是影响净制冷功率的因素之一。</p>
+        </article>
+        <article class="tc-effect tc-effect-generation">
+          <div><p class="tc-eyebrow">塞贝克效应</p><h4>温差发电</h4><p>温差产生电压，接入负载后就能向负载输出电能。</p></div>
+          <picture><source media="(max-width: 520px)" srcset="../../../assets/flat/diagrams/te-seebeck-mobile.svg" width="320" height="270" /><img src="../../../assets/flat/diagrams/te-seebeck.svg" width="460" height="255" alt="热量从下方热端流入，从上方冷端流出。温差驱动电流从 n 型热电臂经负载流向 p 型热电臂。空穴沿红色 p 型热电臂向上运动，电子沿蓝色 n 型热电臂向上运动。" /></picture>
+          <div class="tc-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="开路电压等于 α 乘以温差"><msub><mi>V</mi><mi mathvariant="normal">oc</mi></msub><mo>=</mo><mi>α</mi><mrow><mi>Δ</mi><mi>T</mi></mrow></math></div>
+          <p class="tc-effect-foot">上式给出有效塞贝克系数 <i>α</i> 为常数时的开路电压。</p>
+        </article>
+      </div>
+      <div class="tc-zt-band">
+        <div><p class="tc-eyebrow">材料热电优值</p><div class="tc-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="zT 等于 S²σT 除以 κ，也等于 S²T 除以 ρκ"><mrow><mi>z</mi><mi>T</mi></mrow><mo>=</mo><mfrac><mrow><msup><mi>S</mi><mn>2</mn></msup><mi>σ</mi><mi>T</mi></mrow><mrow><mi>κ</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><msup><mi>S</mi><mn>2</mn></msup><mi>T</mi></mrow><mrow><mi>ρ</mi><mi>κ</mi></mrow></mfrac></math></div><p><i>S</i> 为塞贝克系数（在器件公式中记作 <i>α</i>），<i>σ</i> 为电导率，电阻率 <i>ρ</i> = 1/<i>σ</i>，<i>κ</i> 为总热导率。</p></div>
+        <div><p class="tc-eyebrow">计算图表所用的器件参数</p><div class="tc-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="器件热电优值 ZT̄ 等于 α² 乘以平均温度 T̄，再除以 RK"><mi>Z</mi><mover><mi>T</mi><mo>¯</mo></mover><mo>=</mo><mfrac><mrow><msup><mi>α</mi><mn>2</mn></msup><mover><mi>T</mi><mo>¯</mo></mover></mrow><mrow><mi>R</mi><mi>K</mi></mrow></mfrac></math></div><p>平均温度 <i>T̄</i> = (<i>T</i><sub>h</sub> + <i>T</i><sub>c</sub>)/2。<i>α</i> 为有效塞贝克系数，<i>R</i> 为电阻，<i>K</i> 为热导。</p></div>
+      </div>
+      <p class="tc-model-note">图表采用理想单级常物性模型。器件 <i>ZT̄</i> 反映整个工作温区的性能，与材料峰值 <i>zT</i> 含义不同。<a class="pt-cite" href="#ref-4" data-te-jump="ref-4" aria-label="参考文献 4">[4]</a><a class="pt-cite" href="#ref-5" data-te-jump="ref-5" aria-label="参考文献 5">[5]</a><a class="pt-cite" href="#ref-6" data-te-jump="ref-6" aria-label="参考文献 6">[6]</a></p>
+    </section>
+<section class="pt-references" id="references" aria-labelledby="refs-title"><div class="pt-reference-heading"><h3 id="refs-title" tabindex="-1">参考文献</h3></div><ol class="pt-ref-list">
+<li id="ref-1" tabindex="-1"><span class="pt-ref-number">[1]</span><p>J. Mao, G. Chen &amp; Z. Ren. <a href="https://doi.org/10.1038/s41563-020-00852-w" target="_blank" rel="noopener">Thermoelectric cooling materials.</a> <cite>Nature Materials 20, 454–461 (2021).</cite></p></li>
+<li id="ref-2" tabindex="-1"><span class="pt-ref-number">[2]</span><p>I. Chowdhury et al. <a href="https://doi.org/10.1038/nnano.2008.417" target="_blank" rel="noopener">On-chip cooling by superlattice-based thin-film thermoelectrics.</a> <cite>Nature Nanotechnology 4, 235–238 (2009).</cite></p></li>
+<li id="ref-3" tabindex="-1"><span class="pt-ref-number">[3]</span><p>G. Bulman et al. <a href="https://doi.org/10.1038/ncomms10302" target="_blank" rel="noopener">Superlattice-based thin-film thermoelectric modules with high cooling fluxes.</a> <cite>Nature Communications 7, 10302 (2016).</cite></p></li>
+<li id="ref-4" tabindex="-1"><span class="pt-ref-number">[4]</span><p>H. J. Goldsmid. <a href="https://doi.org/10.1007/978-3-662-49256-7" target="_blank" rel="noopener">Introduction to Thermoelectricity, 2nd ed.</a> <cite>Springer Series in Materials Science 121 (2016).</cite> 制冷热平衡、最大 COP 与最优电流。</p></li>
+<li id="ref-5" tabindex="-1"><span class="pt-ref-number">[5]</span><p>D. M. Rowe (ed.). <a href="https://doi.org/10.1201/9781420049718" target="_blank" rel="noopener">CRC Handbook of Thermoelectrics.</a> <cite>CRC Press (1995).</cite> 单级热电模块的热量与电功率平衡。</p></li>
+<li id="ref-6" tabindex="-1"><span class="pt-ref-number">[6]</span><p>G. J. Snyder &amp; E. S. Toberer. <a href="https://doi.org/10.1038/nmat2090" target="_blank" rel="noopener">Complex thermoelectric materials.</a> <cite>Nature Materials 7, 105–114 (2008).</cite> 材料 <i>zT</i>、器件 <i>ZT</i> 与最大发电效率。</p></li>
+</ol></section>
+<nav class="blog-more" aria-label="本系列其他文章"><a class="blog-next" href="../../../zh/plastic-te/ag2se-fracture-toughness/"><span>上一篇</span><b>Ag₂Se 基热电材料的断裂韧度</b></a><a class="blog-next" href="../../../zh/plastic-te/thermoelectric-device-calculators/"><span>下一篇</span><b>热电器件计算器</b></a><a class="blog-all" href="../../../zh/plastic-te/">塑性热电材料概览</a></nav>
+</div></article>
+    </main>
+    <footer class="blog-footer"><div class="blog-shell"><span>Heyang Chen</span><span><a href="../../../zh/blog/">博客</a><a href="../../../zh/#about">关于我</a><a href="../../../zh/#contact">联系</a></span></div></footer>
+    <script src="../../../assets/language.js?v=20261231bench2"></script>
+    <script src="../../../assets/blog.js?v=20261231bench2"></script>
+    <script src="../../../assets/te-materials.js?v=20261231bench2"></script>
+    <script src="../../../assets/te-theme.js?v=20261231bench2"></script>
+    <script src="../../../assets/cation.js?v=20261231bench2"></script>
+    <script src="../../../assets/te-illustrations.js?v=20261231bench2"></script>
+  </body>
+</html>

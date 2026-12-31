@@ -1,0 +1,96 @@
+<!doctype html>
+<!-- Built by site-source/build.py. Edit the files in site-source/ instead of this page. -->
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="以金属为参照，比较半导体和陶瓷的带隙与延伸率。" />
+    <title>半导体延展性图谱 | Heyang Chen</title>
+    <link rel="canonical" href="https://aioyouko.github.io/zh/plastic-te/ductility-map-of-semiconductors/" />
+    <link rel="alternate" hreflang="en" href="https://aioyouko.github.io/plastic-te/ductility-map-of-semiconductors/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://aioyouko.github.io/zh/plastic-te/ductility-map-of-semiconductors/" />
+    <link rel="icon" href="../../../favicon.ico?v=2" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../../../assets/profile/favicon-32.png?v=2" />
+    <link rel="apple-touch-icon" href="../../../assets/profile/apple-touch-icon.png" />
+    <link rel="stylesheet" href="../../../assets/styles.css?v=20261231bench2" />
+    <link rel="stylesheet" href="../../../assets/mechanics.css?v=20261231bench2" />
+    <link rel="stylesheet" href="../../../assets/te-materials.css?v=20261231bench2" />
+    <link rel="stylesheet" href="../../../assets/plastic-te.css?v=20261231bench2" />
+    <link rel="stylesheet" href="../../../assets/ductility-map.css?v=20261231bench2" />
+    <link rel="stylesheet" href="../../../assets/thermoelectric-lab.css?v=20261231bench2" />
+    <link rel="stylesheet" href="../../../assets/te-system.css?v=20261231bench2" />
+    <link rel="stylesheet" href="../../../assets/te-dark.css?v=20261231bench2" />
+    <link rel="stylesheet" href="../../../assets/site-theme.css?v=20261231bench2" />
+    <link rel="stylesheet" href="../../../assets/cation.css?v=20261231bench2" />
+    <link rel="stylesheet" href="../../../assets/blog.css?v=20261231bench2" />
+  </head>
+  <body class="plastic-te-active">
+    <script>try{var t=localStorage.getItem("te-theme")||localStorage.getItem("tepb-theme");if(t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches)document.body.classList.add("te-dark")}catch(e){}</script>
+    <a class="blog-skip" href="#main">跳到正文</a>
+    <header class="site-header" data-header>
+      <a class="brand" href="../../../zh/" aria-label="Heyang Chen 的主页"><span class="brand-mark" aria-hidden="true"><img src="../../../assets/profile/cat-avatar-popout.png" alt="" width="36" height="48" decoding="async" /></span><span>Heyang Chen</span></a>
+      <nav class="site-nav" aria-label="主导航" data-nav>
+        <a href="../../../zh/">首页</a>
+        <a href="../../../zh/blog/" aria-current=page class=is-active>博客</a>
+        <a href="../../../zh/#about">关于我</a>
+        <a href="../../../zh/#contact">联系</a>
+      </nav>
+      <div class="header-tools">
+        <a class="language-switch" href="../../../plastic-te/ductility-map-of-semiconductors/" lang="en" hreflang="en">English</a>
+        <button class="theme-toggle" type="button" aria-label="深色模式" aria-pressed="false" title="切换至深色模式" data-theme-toggle><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.75a7.25 7.25 0 0 0 0 14.5z" fill="currentColor"/></svg></button>
+        <button class="nav-toggle" type="button" aria-label="展开或收起导航" aria-expanded="false" data-nav-toggle><span></span><span></span></button>
+      </div>
+    </header>
+    <main id="main">
+<article class="page-view pt-page te-research is-active" id="plastic-te"><div class="page-shell blog-article">
+<header class="blog-head">
+  <p class="blog-crumb"><a href="../../../zh/blog/">博客</a><span aria-hidden="true">/</span><a href="../../../zh/plastic-te/">塑性热电材料</a><span aria-hidden="true">/</span>力学性能</p>
+  <h1>半导体延展性图谱</h1>
+  <p class="blog-dek">以金属为参照，比较半导体和陶瓷的带隙与延伸率。</p>
+  <p class="blog-meta">互动演示 · 2 分钟 · 2026 年 11 月</p>
+<img class="blog-cover" src="../../../assets/flat/covers/ductility-map-of-semiconductors.svg" width="640" height="360" alt="双对数图谱中的代表性数据点，横轴为带隙，纵轴为拉伸延伸率。等摩尔 Ag₂(S,Se,Te) 合金的延伸率约为 97%，硅约为 0.1%。图中省略了带隙接近零的参照材料。" /></header>
+<p class="blog-intro">强度、韧性和塑性影响加工良率和器件可靠性。薄片易弯曲，塑性材料还能永久成形。<a class="pt-cite" href="#ref-1" data-te-jump="ref-1" aria-label="参考文献 1">[1]</a><a class="pt-cite" href="#ref-2" data-te-jump="ref-2" aria-label="参考文献 2">[2]</a><a class="pt-cite" href="#ref-3" data-te-jump="ref-3" aria-label="参考文献 3">[3]</a></p>
+<section class="pt-overview-section dm-overview" id="pt-mechanics" aria-label="半导体的延展性">
+  <section class="ductility-map" data-ductility-map aria-labelledby="dm-title">
+    <div class="dm-heading"><h4 id="dm-title">带隙与拉伸延伸率</h4><span class="dm-estimate">数值为近似值，仅供参考</span></div>
+    <p class="dm-intro">以金属为参照，比较半导体与陶瓷的力学表现。悬停预览，点击选中，或按材料类别筛选。</p>
+    <div class="dm-filters" data-dm-filters role="group" aria-label="材料类别"></div>
+    <div class="dm-toolbar"><label><input type="checkbox" data-dm-labels checked /> 显示材料名称</label><button type="button" data-dm-reset>重置视图</button><span data-dm-count></span></div>
+    <p class="dm-mobile-hint">左右滑动查看，轻触数据点或用下方菜单选择材料。</p>
+    <div class="dm-layout">
+      <figure class="dm-chart">
+        <div class="dm-scroll" data-dm-scroll tabindex="0" role="region" aria-label="可横向滚动的材料分布图"><svg data-dm-plot viewBox="0 0 900 610" role="group" aria-labelledby="dm-plot-title dm-plot-desc"></svg></div>
+        <figcaption>两轴均为对数刻度，近零带隙材料单列。阴影仅示意分布，边界未经拟合。</figcaption>
+        <p class="dm-empty" data-dm-empty hidden>当前没有显示任何材料。请选择一个类别或重置视图。</p>
+      </figure>
+      <aside class="dm-panel" data-dm-panel aria-label="材料详情">
+        <p class="dm-panel-state" data-dm-state>已选材料</p><h5 data-dm-name>Ag₂S₁/₃Se₁/₃Te₁/₃</h5><p class="dm-group" data-dm-group></p>
+        <dl><div><dt>带隙</dt><dd data-dm-gap>≈ 0.11 eV</dd></div><div><dt>延伸率</dt><dd data-dm-elongation>≈ 97%</dd></div></dl>
+        <p class="dm-point-note" data-dm-point-note></p>
+        <label class="dm-selector">选择材料<select data-dm-select aria-label="选择材料"></select></label>
+      </aside>
+    </div>
+    <details class="dm-data"><summary>查看数据及说明</summary><p>近似值仅用于展示材料分布。延伸率受测试方式、温度、晶粒尺寸和试样形态影响，不宜直接比较。拉伸延伸率反映材料的延展性，不能用它来估算可恢复的弯曲应变。两组 Ag<sub>2</sub>(S,Se,Te) 数据来自我的拉伸实验。<a class="pt-cite" href="#ref-3" data-te-jump="ref-3" aria-label="参考文献 3">[3]</a></p><div class="pt-table-wrap"><table class="pt-table"><caption class="visually-hidden">当前显示的各类材料的带隙和延伸率近似值</caption><thead><tr><th scope="col">材料或示例</th><th scope="col">类别</th><th scope="col">带隙</th><th scope="col">延伸率</th></tr></thead><tbody data-dm-table></tbody></table></div></details>
+    <p class="visually-hidden" data-dm-live aria-live="polite" aria-atomic="true"></p>
+    <noscript><p class="pt-note">请启用 JavaScript 查看交互式材料分布图。数据为近似值，仅供参考。</p></noscript>
+  </section>
+</section>
+<section class="pt-references" id="references" aria-labelledby="refs-title"><div class="pt-reference-heading"><h3 id="refs-title" tabindex="-1">参考文献</h3></div><ol class="pt-ref-list">
+<li id="ref-1" tabindex="-1"><span class="pt-ref-number">[1]</span><p>J. Peng &amp; G. J. Snyder. <a href="https://doi.org/10.1126/science.aaz5704" target="_blank" rel="noopener">A figure of merit for flexibility.</a> <cite>Science 366, 690–691 (2019).</cite></p></li>
+<li id="ref-2" tabindex="-1"><span class="pt-ref-number">[2]</span><p>X. Shi et al. <a href="https://doi.org/10.1038/s41563-018-0047-z" target="_blank" rel="noopener">Room-temperature ductile inorganic semiconductor.</a> <cite>Nature Materials 17, 421–426 (2018).</cite></p></li>
+<li id="ref-3" tabindex="-1" class="pt-ref-own"><span class="pt-ref-number">[3]</span><p><strong>Heyang Chen et al.</strong> <a href="https://doi.org/10.1002/aenm.202303473" target="_blank" rel="noopener">High-Entropy Cubic Pseudo-Ternary Ag₂(S, Se, Te) Materials With Excellent Ductility and Thermoelectric Performance.</a> <cite>Advanced Energy Materials 14, 2303473 (2024).</cite></p></li>
+</ol></section>
+<nav class="blog-more" aria-label="本系列其他文章"><a class="blog-next" href="../../../zh/plastic-te/thermoelectric-device-calculators/"><span>上一篇</span><b>热电器件计算器</b></a><a class="blog-next" href="../../../zh/plastic-te/stress-strain-curves/"><span>下一篇</span><b>半导体的应力–应变曲线</b></a><a class="blog-all" href="../../../zh/plastic-te/">塑性热电材料概览</a></nav>
+</div></article>
+    </main>
+    <footer class="blog-footer"><div class="blog-shell"><span>Heyang Chen</span><span><a href="../../../zh/blog/">博客</a><a href="../../../zh/#about">关于我</a><a href="../../../zh/#contact">联系</a></span></div></footer>
+    <script src="../../../assets/language.js?v=20261231bench2"></script>
+    <script src="../../../assets/blog.js?v=20261231bench2"></script>
+    <script src="../../../assets/research/ductility-map-data.js?v=20261231bench2"></script>
+    <script src="../../../assets/ductility-map.js?v=20261231bench2"></script>
+    <script src="../../../assets/te-materials.js?v=20261231bench2"></script>
+    <script src="../../../assets/te-theme.js?v=20261231bench2"></script>
+    <script src="../../../assets/cation.js?v=20261231bench2"></script>
+    <script src="../../../assets/te-illustrations.js?v=20261231bench2"></script>
+  </body>
+</html>

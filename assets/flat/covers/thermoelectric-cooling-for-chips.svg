@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="title desc">
+  <title id="title">Cooling a chip hotspot</title>
+  <desc id="desc">A top view of a processor. Concentric orange rings locate one active core among cooler blue blocks.</desc>
+  <style>
+    :root{--paper:#F1F5F8;--ink:#203951;--muted:#536C82;--blue:#477DBD;--red:#DC655D;--teal:#18847E;--gold:#EDAE4B;--pale:#CEE0F3;--soft:#BDE5D9;--pink:#F7D5D0;--white:#FFFFFF;--navy:#1B3551;--hot:#AD433D;--cold:#2B5E9F;--deep:#086862}
+    @media (prefers-color-scheme:dark){:root{--paper:#1E273D;--ink:#DFE9FB;--muted:#A9BBD7;--blue:#8AB8F3;--red:#F58C88;--teal:#74CFBF;--gold:#F5C67B;--pale:#31496D;--soft:#244D50;--pink:#623A4C;--white:#FFFFFF;--navy:#192C46;--hot:#FFAAA4;--cold:#A9D2FF;--deep:#8BE3CF}}
+  </style>
+
+  <defs>
+    <g id="traces" fill="none" stroke="var(--blue)" stroke-width="4">
+      <path d="M188 71H139L104 36H25M188 98H124L84 58H0M188 125H99L65 91H22M188 152H50M188 180H0M188 208H50M188 235H99L65 269H22M188 262H124L84 302H0M188 289H139L104 324H25"/>
+      <g fill="var(--teal)" stroke="none">
+        <circle cx="25" cy="36" r="7"/><circle cx="22" cy="91" r="7"/><circle cx="50" cy="152" r="7"/>
+        <circle cx="50" cy="208" r="7"/><circle cx="22" cy="269" r="7"/><circle cx="25" cy="324" r="7"/>
+      </g>
+    </g>
+    <pattern id="pins" width="27" height="27" x="9" patternUnits="userSpaceOnUse">
+      <rect x="8" width="11" height="27" fill="var(--pale)"/>
+    </pattern>
+    <pattern id="grid" width="15" height="15" patternUnits="userSpaceOnUse">
+      <circle cx="5" cy="5" r="2" fill="var(--navy)"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="360" fill="var(--paper)"/>
+  <use href="#traces"/><use href="#traces" transform="translate(640 0) scale(-1 1)"/>
+  <path d="M198 0H442V59H198ZM198 300H442V360H198Z" fill="url(#pins)"/>
+  <rect x="170" y="30" width="300" height="300" rx="18" fill="var(--blue)"/>
+  <rect x="187" y="47" width="266" height="266" rx="8" fill="var(--navy)"/>
+  <g fill="var(--pale)">
+    <rect x="201" y="61" width="95" height="96" rx="3"/>
+    <rect x="201" y="167" width="95" height="56" rx="3" fill="var(--teal)"/>
+    <rect x="201" y="233" width="95" height="66" rx="3" fill="var(--blue)"/>
+    <rect x="306" y="204" width="133" height="95" rx="3"/>
+    <rect x="306" y="61" width="133" height="133" rx="3" fill="var(--red)"/>
+  </g>
+  <path d="M211 71H286V147H211ZM316 214H429V289H316Z" fill="url(#grid)"/>
+  <path d="M221 266H276M221 251H276M221 281H276" stroke="var(--pale)" stroke-width="4"/>
+  <g transform="translate(372.5 127.5)" fill="none">
+    <circle r="84" stroke="#FFF9EB" stroke-width="3" stroke-dasharray="6 7"/>
+    <circle r="57" stroke="var(--gold)" stroke-width="4"/>
+    <circle r="44" fill="var(--gold)"/>
+    <circle r="24" fill="#FFF9EB"/>
+  </g>
+</svg>

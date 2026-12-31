@@ -1,16 +1,161 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360"><title>Two routes to deformable electronics</title><desc>Flexible architecture with rigid semiconductor islands on a compliant substrate, compared with permanent deformation inside a continuous plastic semiconductor. The slip lines are symbolic, not a crystal structure.</desc><defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10" fill="#52756c"/></marker><linearGradient id="ribbon" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b9d1c7"/><stop offset=".45" stop-color="#4e8a78"/><stop offset="1" stop-color="#174f44"/></linearGradient></defs><style>text{font-family:Arial,sans-serif;fill:#23493f} .label{font-size:12px;letter-spacing:1.3px;font-weight:700}.small{font-size:13px;fill:#5d736b}.title{font-size:20px;font-weight:600}.arrow{fill:none;stroke:#52756c;stroke-width:2;marker-end:url(#arrow)}</style>
-<path d="M320 40V313" stroke="#cad8d1"/>
-<text x="32" y="43" class="label">EXTRINSIC FLEXIBILITY</text><text x="350" y="43" class="label">INTRINSIC PLASTICITY</text>
-<path d="M42 207Q148 109 280 207" fill="none" stroke="#b8cabe" stroke-width="17"/>
-<g fill="#658698" stroke="#45697b" stroke-width="1"><rect x="56" y="163" width="32" height="27" rx="2" transform="rotate(-28 72 177)"/><rect x="104" y="142" width="32" height="27" rx="2" transform="rotate(-12 120 156)"/><rect x="154" y="137" width="32" height="27" rx="2"/><rect x="204" y="151" width="32" height="27" rx="2" transform="rotate(19 220 165)"/><rect x="248" y="175" width="24" height="27" rx="2" transform="rotate(32 260 189)"/></g>
-<path d="M84 157Q98 148 106 150M138 141Q149 137 157 142M186 144Q202 143 211 155M236 165Q245 164 254 178" stroke="#ba8156" stroke-width="3" fill="none"/>
-<text x="160" y="90" text-anchor="middle" class="small">Let the architecture bend</text>
-<text x="160" y="257" text-anchor="middle" class="small">Thin sheets · compliant connections</text><text x="160" y="279" text-anchor="middle" class="small">Plastic flow is not required</text>
-<path d="M360 179Q402 104 452 151T583 177L583 207Q513 218 457 181T360 209Z" fill="url(#ribbon)"/>
-<path d="M360 180Q402 105 452 151T583 177" fill="none" stroke="#dae8e0" stroke-width="3"/>
-<text x="475" y="90" text-anchor="middle" class="small">Let the semiconductor deform</text>
-<path d="M380 223H413M452 223H485M524 223H557" stroke="#51816c" stroke-width="3"/>
-<path d="M391 232H424M463 232H496M535 232H568" stroke="#51816c" stroke-width="3"/>
-<path d="M407 214H430" class="arrow"/><path d="M478 214H501" class="arrow"/>
-<text x="475" y="275" text-anchor="middle" class="small">Slip &amp; permanent shape change</text>
-<text x="320" y="332" text-anchor="middle" class="small">Device-level flexibility and material-level plasticity are distinct.</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="title desc">
+  <title id="title">Two ways to make deformable electronics</title>
+  <desc id="desc">Flexible links join rigid islands on a bending support. A continuous ductile foil can keep its new shape through plastic slip, illustrated by the relative motion of two sets of atomic planes.</desc>
+  <style>
+    text { font-family: Arial, Helvetica, sans-serif; text-anchor: middle; fill: #17484a; font-size: 14px; }
+    .title { font-size: 20px; font-weight: 600; }
+    .label { font-weight: 600; }
+    .lead { stroke: #477b76; stroke-width: 1.1; fill: none; }
+    .metal { stroke: #27595b; stroke-width: .85; stroke-linejoin: round; }
+  </style>
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#f3f8f4"/><stop offset=".62" stop-color="#e6f0eb"/><stop offset="1" stop-color="#f0f6f1"/>
+    </linearGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#205250" stop-opacity=".23"/><stop offset="1" stop-color="#205250" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="support">
+      <stop stop-color="#408580"/><stop offset=".24" stop-color="#96c1b7"/>
+      <stop offset=".39" stop-color="#d2e6db"/><stop offset=".61" stop-color="#6aa49d"/>
+      <stop offset=".83" stop-color="#2c6868"/><stop offset="1" stop-color="#84b5aa"/>
+    </linearGradient>
+    <linearGradient id="top">
+      <stop stop-color="#75979a"/><stop offset=".43" stop-color="#f5faf7"/>
+      <stop offset=".6" stop-color="#c5d5d3"/><stop offset="1" stop-color="#5a777c"/>
+    </linearGradient>
+    <linearGradient id="face" x1="0" y1="0" x2=".25" y2="1">
+      <stop stop-color="#66888c"/><stop offset=".26" stop-color="#41666a"/>
+      <stop offset=".9" stop-color="#0f353e"/><stop offset="1" stop-color="#35575b"/>
+    </linearGradient>
+    <linearGradient id="copper" x1="0" y1="0" x2=".94" y2=".16">
+      <stop stop-color="#aa5029"/><stop offset=".23" stop-color="#df8b4e"/>
+      <stop offset=".44" stop-color="#ffdab5"/><stop offset=".69" stop-color="#bd5d2f"/><stop offset="1" stop-color="#ea975e"/>
+    </linearGradient>
+    <linearGradient id="silver" gradientUnits="userSpaceOnUse" x1="30" y1="170" x2="240" y2="64">
+      <stop stop-color="#234950"/><stop offset=".08" stop-color="#80a1a4"/>
+      <stop offset=".17" stop-color="#ecf5f5"/><stop offset=".2" stop-color="#fff"/>
+      <stop offset=".26" stop-color="#b7cacd"/><stop offset=".39" stop-color="#46636c"/>
+      <stop offset=".51" stop-color="#163d44"/><stop offset=".63" stop-color="#4d777e"/>
+      <stop offset=".73" stop-color="#b3c6c8"/><stop offset=".795" stop-color="#fff"/>
+      <stop offset=".85" stop-color="#c0d3d3"/><stop offset=".94" stop-color="#71979c"/><stop offset="1" stop-color="#264a53"/>
+    </linearGradient>
+    <radialGradient id="atom" cx=".29" cy=".21" r=".86">
+      <stop stop-color="#eaf8f6"/><stop offset=".35" stop-color="#74a8ab"/><stop offset="1" stop-color="#12484e"/>
+    </radialGradient>
+    <g id="row" fill="url(#atom)" stroke="#185759" stroke-width=".55">
+      <circle cx="-22" r="4.3"/><circle cx="-11" r="4.3"/><circle r="4.3"/><circle cx="11" r="4.3"/><circle cx="22" r="4.3"/>
+    </g>
+    <circle id="pin" r="2.7" fill="#17484a" stroke="white" stroke-width="1"/>
+    <path id="profile" d="M25 157 C45 123 65 96 98 101 S162 162 211 162 Q250 162 277 106" fill="none"/>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#paper)"/>
+  <path d="M320 35V325" stroke="#b3cbc4" stroke-width="1"/>
+  <g id="extrinsic" transform="translate(0 21)">
+    <text class="title" x="160" y="38">Extrinsic flexibility</text>
+    <ellipse cx="64" cy="226" rx="58" ry="7" fill="url(#shadow)"/>
+    <ellipse cx="255" cy="226" rx="58" ry="7" fill="url(#shadow)"/>
+    <!-- Curved carrier and its front edge -->
+    <path class="metal" fill="url(#support)" d="M29.37 216.58l10 -18A164 164 0 0 1 290.63 198.58l-10 18A164 164 0 0 0 29.37 216.58Z"/>
+    <path class="metal" fill="#225854" d="M29.37 216.58l10 -18 9.19 7.71 -10 18Z"/>
+    <path class="metal" fill="url(#support)" d="M29.37 216.58A164 164 0 0 1 280.63 216.58l-9.19 7.71A152 152 0 0 0 38.56 224.29Z"/>
+    <path d="M30.5 217.2A163 163 0 0 1 279.5 217.2" fill="none" stroke="#ecfffd" stroke-width="1.3"/>
+    <!-- The five rigid islands remain flat along the arc. -->
+    <g transform="translate(54.03 192.77) rotate(-38)">
+      <path class="metal" fill="url(#top)" d="M-17 -19h34l18.96 -8.03h-34Z"/>
+      <path class="metal" fill="#1d4044" d="M17 0v-19l18.96 -8.03v19Z"/>
+      <rect class="metal" x="-17" y="-19" width="34" height="19" rx=".9" fill="url(#face)"/>
+      <path d="M-16 -18h32" stroke="#eef8f7" stroke-width=".9"/>
+    </g>
+    <g transform="translate(101.61 166.93) rotate(-19)">
+      <path class="metal" fill="url(#top)" d="M-17 -19h34l15.32 -13.76h-34Z"/>
+      <path class="metal" fill="#1d4044" d="M17 0v-19l15.32 -13.76v19Z"/>
+      <rect class="metal" x="-17" y="-19" width="34" height="19" rx=".9" fill="url(#face)"/>
+      <path d="M-16 -18h32" stroke="#eef8f7" stroke-width=".9"/>
+    </g>
+    <g transform="translate(155 158) rotate(0)">
+      <path class="metal" fill="url(#top)" d="M-17 -19h34l10 -18h-34Z"/>
+      <path class="metal" fill="#1d4044" d="M17 0v-19l10 -18v19Z"/>
+      <rect class="metal" x="-17" y="-19" width="34" height="19" rx=".9" fill="url(#face)"/>
+      <path d="M-16 -18h32" stroke="#eef8f7" stroke-width=".9"/>
+    </g>
+    <g transform="translate(208.39 166.93) rotate(19)">
+      <path class="metal" fill="url(#top)" d="M-17 -19h34l3.59 -20.28h-34Z"/>
+      <path class="metal" fill="#1d4044" d="M17 0v-19l3.59 -20.28v19Z"/>
+      <rect class="metal" x="-17" y="-19" width="34" height="19" rx=".9" fill="url(#face)"/>
+      <path d="M-16 -18h32" stroke="#eef8f7" stroke-width=".9"/>
+    </g>
+    <g transform="translate(255.97 192.77) rotate(38)">
+      <path class="metal" fill="url(#top)" d="M-17 -19h34l-3.2 -20.34h-34Z"/>
+      <path class="metal" fill="#1d4044" d="M-17 0v-19l-3.2 -20.34v19Z"/>
+      <rect class="metal" x="-17" y="-19" width="34" height="19" rx=".9" fill="url(#face)"/>
+      <path d="M-16 -18h32" stroke="#eef8f7" stroke-width=".9"/>
+    </g>
+    <g fill="none" stroke-linecap="round">
+      <path d="M56 162.02 C67 162.02 48.18 132.84 62.18 132.84 S79.02 143.55 90.02 143.55" stroke="#904620" stroke-width="5.6"/>
+      <path d="M56 162.02 C67 162.02 48.18 132.84 62.18 132.84 S79.02 143.55 90.02 143.55" stroke="url(#copper)" stroke-width="4.2"/>
+      <path d="M56 162.02 C67 162.02 48.18 132.84 62.18 132.84 S79.02 143.55 90.02 143.55" stroke="#ffdeb0" opacity=".7" stroke-width=".8" transform="translate(0 -.9)"/>
+      <path d="M110.82 136.39 C121.82 136.39 112.17 110.81 126.17 110.81 S138 130 149 130" stroke="#904620" stroke-width="5.6"/>
+      <path d="M110.82 136.39 C121.82 136.39 112.17 110.81 126.17 110.81 S138 130 149 130" stroke="url(#copper)" stroke-width="4.2"/>
+      <path d="M110.82 136.39 C121.82 136.39 112.17 110.81 126.17 110.81 S138 130 149 130" stroke="#ffdeb0" opacity=".7" stroke-width=".8" transform="translate(0 -.9)"/>
+      <path d="M171 130 C182 130 179.83 110.81 193.83 110.81 S198.18 136.39 209.18 136.39" stroke="#904620" stroke-width="5.6"/>
+      <path d="M171 130 C182 130 179.83 110.81 193.83 110.81 S198.18 136.39 209.18 136.39" stroke="url(#copper)" stroke-width="4.2"/>
+      <path d="M171 130 C182 130 179.83 110.81 193.83 110.81 S198.18 136.39 209.18 136.39" stroke="#ffdeb0" opacity=".7" stroke-width=".8" transform="translate(0 -.9)"/>
+      <path d="M229.98 143.55 C240.98 143.55 243.82 132.84 257.82 132.84 S253 162.02 264 162.02" stroke="#904620" stroke-width="5.6"/>
+      <path d="M229.98 143.55 C240.98 143.55 243.82 132.84 257.82 132.84 S253 162.02 264 162.02" stroke="url(#copper)" stroke-width="4.2"/>
+      <path d="M229.98 143.55 C240.98 143.55 243.82 132.84 257.82 132.84 S253 162.02 264 162.02" stroke="#ffdeb0" opacity=".7" stroke-width=".8" transform="translate(0 -.9)"/>
+    </g>
+    <text class="label" x="78" y="80">Rigid islands</text>
+    <text class="label" x="239" y="80">Flexible links</text>
+    <g class="lead">
+      <path d="M78 88V96L43 125V188"/>
+      <path d="M239 88V97L193.8 111"/>
+      <path d="M155 164V226"/>
+    </g>
+    <use href="#pin" x="43" y="188"/>
+    <use href="#pin" x="193.8" y="111"/>
+    <use href="#pin" x="155" y="164"/>
+    <text class="label" x="155" y="243">Flexible support</text>
+    <text x="160" y="289">The support bends between rigid islands.</text>
+  </g>
+  <g id="intrinsic" transform="translate(320 21)">
+    <text class="title" x="160" y="38">Intrinsic plasticity</text>
+    <ellipse cx="229" cy="205" rx="79" ry="10" fill="url(#shadow)"/>
+    <!-- A continuous foil, with fine highlights along the rolling direction. -->
+    <path class="metal" fill="url(#silver)" d="M25 157 C45 123 65 96 98 101 S162 162 211 162 Q250 162 277 106 L294 140 Q267 196 228 196 C179 196 148 140 115 135 S62 157 42 191Z"/>
+    <g stroke="#f0faf9">
+      <use href="#profile" x=".6" y="1.2" stroke-width="1.3"/>
+      <g opacity=".23" stroke-width=".8">
+        <use href="#profile" x="2" y="4"/><use href="#profile" x="3" y="6"/>
+        <use href="#profile" x="4.8" y="9.6"/><use href="#profile" x="6" y="12"/>
+        <use href="#profile" x="8" y="16"/><use href="#profile" x="10.5" y="21"/>
+        <use href="#profile" x="12.5" y="25"/><use href="#profile" x="14" y="28"/>
+      </g>
+      <use href="#profile" x="16" y="32" stroke-width="1.5"/>
+    </g>
+    <path d="M42 191 C62 157 82 130 115 135 S179 196 228 196 Q267 196 294 140 L294 144 Q267 200 228 200 C179 200 148 144 115 139 S62 161 42 195Z" fill="url(#face)" stroke="#164049" stroke-width=".7"/>
+    <path d="M25 157L42 191V195L25 161Z" fill="url(#top)" stroke="#164049" stroke-width=".7"/>
+    <text class="label" x="211" y="80">Continuous foil</text>
+    <path class="lead" d="M211 88V101L157 147"/>
+    <use href="#pin" x="157" y="147"/>
+    <!-- Symbolic view of relative displacement across a slip plane. -->
+    <g class="lead">
+      <circle cx="95" cy="116" r="7" stroke="white" stroke-width="2"/>
+      <circle cx="95" cy="116" r="7"/>
+      <path d="M88 117L54 210M102 117L128 210" stroke-dasharray="3 3"/>
+    </g>
+    <g transform="translate(91 225)">
+      <circle r="41" fill="#fbfdfb" stroke="#588581" stroke-width="1.15"/>
+      <use href="#row" x="4" y="-17"/><use href="#row" x="4" y="-6"/>
+      <use href="#row" x="-4" y="6"/><use href="#row" x="-4" y="17"/>
+      <path d="M-40 0H40" fill="none" stroke="#aa5229" stroke-dasharray="3 2" stroke-width="1.35"/>
+      <g fill="#b95828">
+        <path d="M-16 -30H9V-34L18 -29L9 -24V-28H-16Z"/>
+        <path d="M16 30H-9V34L-18 29L-9 24V28H16Z"/>
+      </g>
+    </g>
+    <path class="lead" d="M132 225H168"/>
+    <text class="label" x="211" y="230">Local slip</text>
+    <text x="160" y="289">The foil keeps its shape after release.</text>
+  </g>
+</svg>

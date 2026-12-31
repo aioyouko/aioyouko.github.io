@@ -1,0 +1,51 @@
+<svg id="still" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="title desc">
+  <title id="title">Flexibility and thickness</title>
+  <desc id="desc">Three conducting tracks on a thin sheet bend together. The sheet flexes between two rows of contact pads, following the same profile as the tracks.</desc>
+  <style>
+    :root{--paper:#F1F5F8;--ink:#203951;--muted:#536C82;--blue:#477DBD;--red:#DC655D;--teal:#18847E;--gold:#EDAE4B;--pale:#CEE0F3;--soft:#BDE5D9;--pink:#F7D5D0;--white:#FFFFFF;--navy:#1B3551;--hot:#AD433D;--cold:#2B5E9F;--deep:#086862}
+    @media (prefers-color-scheme:dark){:root{--paper:#1E273D;--ink:#DFE9FB;--muted:#A9BBD7;--blue:#8AB8F3;--red:#F58C88;--teal:#74CFBF;--gold:#F5C67B;--pale:#31496D;--soft:#244D50;--pink:#623A4C;--white:#FFFFFF;--navy:#192C46;--hot:#FFAAA4;--cold:#A9D2FF;--deep:#8BE3CF}}
+  </style>
+  <style>
+    @keyframes flex {
+      0%,100% { d:path("M54 180H90C162 180 150 92 222 92S346 268 418 268S478 180 550 180H586") }
+      50% { d:path("M54 180H90C162 180 150 150 222 150S346 210 418 210S478 180 550 180H586") }
+    }
+    @keyframes bend {
+      0%,100% { d:path("M54 120H90C162 120 150 32 222 32S346 208 418 208S478 120 550 120H586V240H550C478 240 490 328 418 328S294 152 222 152S162 240 90 240H54Z") }
+      50% { d:path("M54 120H90C162 120 150 90 222 90S346 150 418 150S478 120 550 120H586V240H550C478 240 490 270 418 270S294 210 222 210S162 240 90 240H54Z") }
+    }
+    @media (prefers-reduced-motion:no-preference) {
+      #film { animation:bend 6s ease-in-out infinite }
+      #track { animation:flex 6s ease-in-out infinite }
+    }
+    :root:target * { animation:none !important }
+  </style>
+  <defs>
+    <path id="film" d="M54 120H90C162 120 150 32 222 32S346 208 418 208S478 120 550 120H586V240H550C478 240 490 328 418 328S294 152 222 152S162 240 90 240H54Z"/>
+    <path id="track" d="M54 180H90C162 180 150 92 222 92S346 268 418 268S478 180 550 180H586"/>
+    <g id="pads">
+      <rect x="-20" y="-60" width="57" height="120" rx="9" fill="#204960"/>
+      <g fill="var(--gold)">
+        <rect x="-8" y="-45" width="38" height="22" rx="11"/>
+        <rect x="-8" y="-11" width="38" height="22" rx="11"/>
+        <rect x="-8" y="23" width="38" height="22" rx="11"/>
+      </g>
+      <g fill="#204960">
+        <circle cx="4" cy="-34" r="5"/><circle cx="4" r="5"/><circle cx="4" cy="34" r="5"/>
+      </g>
+    </g>
+  </defs>
+  <rect width="640" height="360" fill="var(--paper)"/>
+  <use href="#film" fill="#204960" y="8"/>
+  <use href="#film" fill="var(--teal)"/>
+  <g fill="none">
+    <g stroke="#204960" stroke-width="13">
+      <use href="#track" y="-34"/><use href="#track"/><use href="#track" y="34"/>
+    </g>
+    <g stroke="var(--gold)" stroke-width="6">
+      <use href="#track" y="-34"/><use href="#track"/><use href="#track" y="34"/>
+    </g>
+  </g>
+  <use href="#pads" x="54" y="180"/>
+  <use href="#pads" transform="translate(586 180) scale(-1 1)"/>
+</svg>

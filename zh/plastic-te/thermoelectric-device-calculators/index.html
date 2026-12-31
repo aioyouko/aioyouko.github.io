@@ -1,0 +1,165 @@
+<!doctype html>
+<!-- Built by site-source/build.py. Edit the files in site-source/ instead of this page. -->
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="调整材料和器件参数，计算制冷系数、制冷量和发电效率。" />
+    <title>热电器件计算器 | Heyang Chen</title>
+    <link rel="canonical" href="https://aioyouko.github.io/zh/plastic-te/thermoelectric-device-calculators/" />
+    <link rel="alternate" hreflang="en" href="https://aioyouko.github.io/plastic-te/thermoelectric-device-calculators/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://aioyouko.github.io/zh/plastic-te/thermoelectric-device-calculators/" />
+    <link rel="icon" href="../../../favicon.ico?v=2" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../../../assets/profile/favicon-32.png?v=2" />
+    <link rel="apple-touch-icon" href="../../../assets/profile/apple-touch-icon.png" />
+    <link rel="stylesheet" href="../../../assets/styles.css?v=20261231bench2" />
+    <link rel="stylesheet" href="../../../assets/mechanics.css?v=20261231bench2" />
+    <link rel="stylesheet" href="../../../assets/te-materials.css?v=20261231bench2" />
+    <link rel="stylesheet" href="../../../assets/plastic-te.css?v=20261231bench2" />
+    <link rel="stylesheet" href="../../../assets/ductility-map.css?v=20261231bench2" />
+    <link rel="stylesheet" href="../../../assets/thermoelectric-lab.css?v=20261231bench2" />
+    <link rel="stylesheet" href="../../../assets/te-system.css?v=20261231bench2" />
+    <link rel="stylesheet" href="../../../assets/te-dark.css?v=20261231bench2" />
+    <link rel="stylesheet" href="../../../assets/site-theme.css?v=20261231bench2" />
+    <link rel="stylesheet" href="../../../assets/cation.css?v=20261231bench2" />
+    <link rel="stylesheet" href="../../../assets/blog.css?v=20261231bench2" />
+  </head>
+  <body class="plastic-te-active">
+    <script>try{var t=localStorage.getItem("te-theme")||localStorage.getItem("tepb-theme");if(t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches)document.body.classList.add("te-dark")}catch(e){}</script>
+    <a class="blog-skip" href="#main">跳到正文</a>
+    <header class="site-header" data-header>
+      <a class="brand" href="../../../zh/" aria-label="Heyang Chen 的主页"><span class="brand-mark" aria-hidden="true"><img src="../../../assets/profile/cat-avatar-popout.png" alt="" width="36" height="48" decoding="async" /></span><span>Heyang Chen</span></a>
+      <nav class="site-nav" aria-label="主导航" data-nav>
+        <a href="../../../zh/">首页</a>
+        <a href="../../../zh/blog/" aria-current=page class=is-active>博客</a>
+        <a href="../../../zh/#about">关于我</a>
+        <a href="../../../zh/#contact">联系</a>
+      </nav>
+      <div class="header-tools">
+        <a class="language-switch" href="../../../plastic-te/thermoelectric-device-calculators/" lang="en" hreflang="en">English</a>
+        <button class="theme-toggle" type="button" aria-label="深色模式" aria-pressed="false" title="切换至深色模式" data-theme-toggle><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.75a7.25 7.25 0 0 0 0 14.5z" fill="currentColor"/></svg></button>
+        <button class="nav-toggle" type="button" aria-label="展开或收起导航" aria-expanded="false" data-nav-toggle><span></span><span></span></button>
+      </div>
+    </header>
+    <main id="main">
+<article class="page-view pt-page te-research is-active te-lab" id="plastic-te-applications"><div class="page-shell blog-article">
+<header class="blog-head">
+  <p class="blog-crumb"><a href="../../../zh/blog/">博客</a><span aria-hidden="true">/</span><a href="../../../zh/plastic-te/">塑性热电材料</a><span aria-hidden="true">/</span>热电转换</p>
+  <h1>热电器件计算器</h1>
+  <p class="blog-dek">调整材料和器件参数，计算制冷系数、制冷量和发电效率。</p>
+  <p class="blog-meta">互动演示 · 6 分钟 · 2026 年 11 月</p>
+<img class="blog-cover" src="../../../assets/flat/covers/thermoelectric-device-calculators.svg" width="640" height="360" alt="空穴 h⁺ 在红色 p 型热电臂中运动，电子 e⁻ 在蓝色 n 型臂中运动。制冷时，直流电源驱动两种载流子从吸热的冷端向下移动。发电时，两者从热端向上移动，外电路中的电流点亮灯泡。" /></header>
+<p class="blog-intro">三个计算器共用一个简化模型，假设见文末。</p>
+<section class="tc-experiment" id="tc-cop-section" aria-labelledby="tc-cop-title">
+      <header class="tc-section-heading"><div><p class="tc-eyebrow">珀尔帖制冷</p><h3 id="tc-cop-title" tabindex="-1">最大 <i>COP</i> 与 <i>ZT̄</i></h3></div><p>制冷系数（<i>COP</i>）表示单位电能移走的热量。芯片制冷时，热端紧贴散热器，负载下温度可接近 100 °C。冷热端温差 Δ<i>T</i> 通常较小（10–30 K），此时 <i>COP</i> 较高。试着调节器件的 <i>ZT̄</i>。</p></header>
+      <div class="tc-panel">
+        <div class="tc-plot-layout">
+          <figure class="tc-plot">
+            <div class="tc-legend"><span><i class="tc-line"></i>最大 <i>COP</i></span><span><i class="tc-swatch"></i>现有 Bi₂Te₃ 模块</span><span><i class="tc-dot"></i>选中的 <i>ZT̄</i></span></div>
+            <svg id="tc-cop-chart" class="tc-chart" role="img" aria-label="最大制冷系数随器件热电优值的变化，图中标出了卡诺极限和所选工作点" viewBox="0 0 680 350"></svg>
+            <figcaption id="tc-cop-caption">调节参数，观察常物性模型的计算结果。</figcaption>
+          </figure>
+          <div class="tc-controls" role="group" aria-label="制冷效率参数">
+            <div class="tc-control"><label for="tc-cop-zt"><span>器件 <i>ZT̄</i></span><output for="tc-cop-zt" id="tc-cop-zt-value">0.8</output></label><input id="tc-cop-zt" type="range" min="0.1" max="2" step="0.1" value="0.8" data-unit="" /><div class="tc-range-ends" aria-hidden="true"><span>0.1</span><span>2</span></div></div>
+            <div class="tc-control"><label for="tc-cop-th"><span>热端温度 <i>T</i><sub>h</sub></span><output for="tc-cop-th" id="tc-cop-th-value">300 K</output></label><input id="tc-cop-th" aria-describedby="tc-cop-th-hint" type="range" min="280" max="400" step="1" value="300" data-unit="K" /><div class="tc-range-ends" aria-hidden="true"><span>280 K</span><span>400 K</span></div><p class="tc-control-hint" id="tc-cop-th-hint">最高可调至 400 K，覆盖芯片封装高温工况（约 100 °C，即 373 K）。</p></div>
+            <div class="tc-control"><label for="tc-cop-delta"><span>冷热端温差 Δ<i>T</i></span><output for="tc-cop-delta" id="tc-cop-delta-value">20 K</output></label><input id="tc-cop-delta" aria-describedby="tc-cop-delta-hint" type="range" min="2" max="80" step="1" value="20" data-unit="K" /><div class="tc-range-ends" aria-hidden="true"><span>2 K</span><span>80 K</span></div><p class="tc-control-hint" id="tc-cop-delta-hint">冷端温度 <i>T</i><sub>c</sub> = <i>T</i><sub>h</sub> − Δ<i>T</i>。</p></div>
+            <dl class="tc-metrics"><div><dt>最大 <i>COP</i></dt><dd id="tc-cop-result">—</dd></div><div><dt>卡诺 <i>COP</i></dt><dd id="tc-cop-carnot">—</dd></div><div><dt>占卡诺极限的比例</dt><dd id="tc-cop-relative">—</dd></div></dl>
+            <button class="tc-reset" type="button" data-tc-reset="cop">重置</button>
+          </div>
+        </div>
+        <div class="tc-formula-row"><div class="tc-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="最大 COP 等于冷端温度除以温差，再乘一个分式。分子为根号下 1 加 ZT̄，再减去热端与冷端的温度之比。分母为根号下 1 加 ZT̄，再加 1。"><msub><mi class="tc-math-italic">COP</mi><mi mathvariant="normal">max</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>T</mi><mi mathvariant="normal">c</mi></msub></mrow><mrow><mrow><mi>Δ</mi><mi>T</mi></mrow></mrow></mfrac><mfrac><mrow><msqrt><mn>1</mn><mo>+</mo><mi>Z</mi><mover><mi>T</mi><mo>¯</mo></mover></msqrt><mo>−</mo><mfrac><mrow><msub><mi>T</mi><mi mathvariant="normal">h</mi></msub></mrow><mrow><msub><mi>T</mi><mi mathvariant="normal">c</mi></msub></mrow></mfrac></mrow><mrow><msqrt><mn>1</mn><mo>+</mo><mi>Z</mi><mover><mi>T</mi><mo>¯</mo></mover></msqrt><mo>+</mo><mn>1</mn></mrow></mfrac></math></div><div class="tc-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="卡诺 COP 等于冷端温度除以温差"><msub><mi class="tc-math-italic">COP</mi><mi mathvariant="normal">C</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>T</mi><mi mathvariant="normal">c</mi></msub></mrow><mrow><mrow><mi>Δ</mi><mi>T</mi></mrow></mrow></mfrac></math></div></div>
+      </div>
+      <p class="tc-takeaway"><i>COP</i> 随温差 Δ<i>T</i> 增大而急剧下降，因此热电制冷适合芯片上小温差的局部冷却。当 <i>ZT̄</i> 低于阴影标出的阈值，任何电流都无法实现净制冷。</p>
+    </section>
+<section class="tc-experiment" id="tc-power-section" aria-labelledby="tc-power-title">
+      <header class="tc-section-heading"><div><p class="tc-eyebrow">多对热电偶制冷器</p><h3 id="tc-power-title" tabindex="-1">实际模块能提供多大的制冷功率？</h3></div><p><i>N</i> 对 p–n 热电偶电串联、热并联，因此 <i>α</i>、<i>R</i> 和 <i>K</i> 均与 <i>N</i> 成正比。热电臂尺寸决定驱动电流和制冷热流密度。缩短热电臂能提高单位面积的制冷功率，直到接触电阻占主导。</p></header>
+      <div class="tc-panel">
+        <div class="tc-plot-layout">
+          <figure class="tc-plot">
+            <div class="tc-legend"><span><i class="tc-line"></i>净制冷功率 <i>Q</i><sub>c</sub></span><span><i class="tc-line tc-line-opt"></i>最大 <i>COP</i> 对应电流</span><span><i class="tc-line tc-line-q"></i>最大 <i>Q</i><sub>c</sub> 对应电流</span></div>
+            <svg id="tc-power-chart" class="tc-chart" role="img" aria-label="多对热电偶模块的净制冷功率随电流的变化，分别标出制冷系数和制冷功率达到最大值时的工作点" viewBox="0 0 680 350"></svg>
+            <div class="tc-chart-tools"><label><input type="checkbox" id="tc-power-refs" checked /> 显示参考线（SoC 热负载与现有模块）</label><label><input type="checkbox" id="tc-power-terms" /> 显示三项热流分量</label></div>
+            <div class="tc-legend tc-term-legend" id="tc-term-legend" hidden><span><i class="tc-line tc-line-peltier"></i>+ 珀尔帖吸热</span><span><i class="tc-line tc-line-joule"></i>− 焦耳热 / 2</span><span><i class="tc-line tc-line-conduction"></i>− 导热回流</span></div>
+            <figcaption id="tc-power-caption">含 127 对热电偶的 Bi₂Te₃ 模块，热端温度可调。</figcaption>
+          </figure>
+          <div class="tc-controls" role="group" aria-label="模块制冷参数">
+            <fieldset class="tc-control tc-designs"><legend>热电臂设计</legend><div class="tc-design-options">
+              <label><input type="radio" name="tc-design" value="bulk" checked /><span>块体<small>1.4 × 1.4 × 1.6 mm</small></span></label>
+              <label><input type="radio" name="tc-design" value="mini" /><span>微型<small>0.5 × 0.5 × 0.5 mm</small></span></label>
+              <label><input type="radio" name="tc-design" value="film" /><span>薄膜<small>宽 200 μm，高 20 μm</small></span></label></div>
+            </fieldset>
+            <div class="tc-control"><label for="tc-power-n"><span>热电偶对数 <i>N</i></span><output for="tc-power-n" id="tc-power-n-value">127</output></label><input id="tc-power-n" type="range" min="1" max="254" step="1" value="127" data-unit="" /><div class="tc-range-ends" aria-hidden="true"><span>1</span><span>254</span></div></div>
+            <div class="tc-control"><label for="tc-power-current"><span>电流 <i>I</i></span><output for="tc-power-current" id="tc-power-current-value">3 A</output></label><input id="tc-power-current" type="range" min="0" max="12" step="0.01" value="3" data-unit="A" /><div class="tc-range-ends" aria-hidden="true"><span>0 A</span><span id="tc-power-current-max">12 A</span></div></div>
+            <div class="tc-control"><label for="tc-power-delta"><span>冷热端温差 Δ<i>T</i></span><output for="tc-power-delta" id="tc-power-delta-value">20 K</output></label><input id="tc-power-delta" aria-describedby="tc-power-delta-hint" type="range" min="2" max="80" step="1" value="20" data-unit="K" /><div class="tc-range-ends" aria-hidden="true"><span>2 K</span><span>80 K</span></div><p class="tc-control-hint" id="tc-power-delta-hint">冷端温度 <i>T</i><sub>c</sub> = <i>T</i><sub>h</sub> − Δ<i>T</i>。</p></div>
+            <div class="tc-control"><label for="tc-power-th"><span>热端温度 <i>T</i><sub>h</sub></span><output for="tc-power-th" id="tc-power-th-value">300 K</output></label><input id="tc-power-th" aria-describedby="tc-power-th-hint" type="range" min="300" max="400" step="1" value="300" data-unit="K" /><div class="tc-range-ends" aria-hidden="true"><span>300 K</span><span>400 K</span></div><p class="tc-control-hint" id="tc-power-th-hint">热端连接散热器。高负载时 SoC 接近最高结温，通常约 100 °C（373 K）。</p></div>
+            <div class="tc-control"><label for="tc-power-load"><span>SoC 热负载</span><output for="tc-power-load" id="tc-power-load-value">150 W</output></label><input id="tc-power-load" aria-describedby="tc-power-load-hint" type="range" min="0" max="300" step="5" value="150" data-unit="W" /><div class="tc-range-ends" aria-hidden="true"><span>0 W</span><span>300 W</span></div><p class="tc-control-hint" id="tc-power-load-hint">高性能 SoC 的散热功率通常为 100–300 W。</p></div>
+            <div class="tc-presets"><button type="button" id="tc-set-cop">最大 <i>COP</i></button><button type="button" id="tc-set-q">最大 <i>Q</i><sub>c</sub></button></div>
+            <dl class="tc-metrics"><div><dt>净制冷功率</dt><dd id="tc-power-q">—</dd></div><div><dt>制冷热流密度</dt><dd id="tc-power-flux">—</dd></div><div><dt>当前电流下的 <i>COP</i></dt><dd id="tc-power-cop">—</dd></div></dl>
+            <button class="tc-reset" type="button" data-tc-reset="power">重置</button>
+          </div>
+        </div>
+        <p class="tc-module-summary" id="tc-power-module">模块参数由热电臂设计计算得出。</p>
+        <div class="tc-load">
+          <p class="tc-load-title" id="tc-load-title">应用场景 · 150 W 的 SoC</p>
+          <div class="pt-table-wrap tc-load-wrap"><table class="tc-load-table" aria-labelledby="tc-load-title">
+            <thead><tr><th scope="col">器件</th><th scope="col">单模块最大制冷功率</th><th scope="col">所需模块数</th><th scope="col">单模块电流</th><th scope="col">输入电功率</th><th scope="col"><i>COP</i></th><th scope="col">散热器需排出的热功率</th></tr></thead>
+            <tbody id="tc-load-rows"></tbody>
+          </table></div>
+          <p class="tc-load-note">每行取能承担热负载的最少模块数。相同模块均分负载，选用较小、效率较高的工作电流。商用模块共用同一 Bi₂Te₃ 模型。6 A 级对应常见的 40 × 40 mm、127 对热电偶模块，15 A 级在相同面积内采用更宽的热电臂。薄膜制冷器用于局部热点，不宜承担整个封装的热负载。</p>
+        </div>
+        <div class="tc-balance" aria-label="所选电流下的冷端热平衡">
+          <div class="tc-balance-peltier"><span>+ 珀尔帖吸热</span><strong id="tc-balance-peltier">—</strong><small><i>α</i><i>T</i><sub>c</sub><i>I</i></small></div>
+          <div class="tc-balance-conduction"><span>− 导热回流</span><strong id="tc-balance-conduction">—</strong><small><i>K</i>Δ<i>T</i></small></div>
+          <div class="tc-balance-joule"><span>− 冷端焦耳热</span><strong id="tc-balance-joule">—</strong><small>½<i>I</i>²<i>R</i></small></div>
+          <div class="tc-balance-net"><span>= 净制冷功率</span><strong id="tc-balance-net">—</strong><small><i>Q</i><sub>c</sub> (W)</small></div>
+        </div>
+        <div class="tc-formula-row tc-formula-power"><div class="tc-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="制冷功率 Qc 等于 αTcI 减去 KΔT，再减去 I²R 的一半"><msub><mi>Q</mi><mi mathvariant="normal">c</mi></msub><mo>=</mo><mi>α</mi><msub><mi>T</mi><mi mathvariant="normal">c</mi></msub><mi>I</mi><mo>−</mo><mi>K</mi><mrow><mi>Δ</mi><mi>T</mi></mrow><mo>−</mo><mfrac><mrow><msup><mi>I</mi><mn>2</mn></msup><mi>R</mi></mrow><mrow><mn>2</mn></mrow></mfrac></math></div><div class="tc-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="输入电功率等于 αΔTI 加 I²R"><msub><mi>P</mi><mi mathvariant="normal">in</mi></msub><mo>=</mo><mi>α</mi><mrow><mi>Δ</mi><mi>T</mi></mrow><mi>I</mi><mo>+</mo><msup><mi>I</mi><mn>2</mn></msup><mi>R</mi></math></div><div class="tc-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="COP 等于制冷功率除以输入电功率"><mi class="tc-math-italic">COP</mi><mo>=</mo><mfrac><mrow><msub><mi>Q</mi><mi mathvariant="normal">c</mi></msub></mrow><mrow><msub><mi>P</mi><mi mathvariant="normal">in</mi></msub></mrow></mfrac></math></div></div>
+      </div>
+      <p class="tc-takeaway" id="tc-power-note"><i>COP</i> 和制冷功率分别在不同电流下达到最大值。</p>
+      <p class="tc-takeaway">块体模块的总制冷功率最大。薄膜器件占地最小，制冷热流密度却最高，尤其适合芯片热点。</p>
+      <details class="tc-derivation"><summary>最优电流与空载制冷极限</summary><div class="tc-derivation-grid">
+        <div><h4>最大 <i>COP</i></h4><div class="tc-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="最大 COP 对应的电流为 αΔT 除以 R 与括号项的乘积，括号项为根号下 1 加 ZT̄ 后再减 1"><msub><mi>I</mi><mi class="tc-math-italic">COP</mi></msub><mo>=</mo><mfrac><mrow><mi>α</mi><mrow><mi>Δ</mi><mi>T</mi></mrow></mrow><mrow><mi>R</mi><mo>(</mo><msqrt><mn>1</mn><mo>+</mo><mi>Z</mi><mover><mi>T</mi><mo>¯</mo></mover></msqrt><mo>−</mo><mn>1</mn><mo>)</mo></mrow></mfrac></math></div><p>仅当净制冷功率能够大于零时适用。</p></div>
+        <div><h4>最大制冷功率</h4><div class="tc-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="最大制冷功率对应的电流等于 αTc 除以 R"><msub><mi>I</mi><mi mathvariant="normal">Q</mi></msub><mo>=</mo><mfrac><mrow><mi>α</mi><msub><mi>T</mi><mi mathvariant="normal">c</mi></msub></mrow><mrow><mi>R</mi></mrow></mfrac></math></div><div class="tc-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="最大制冷功率等于 α²Tc² 除以 2R，再减去 KΔT"><msub><mi>Q</mi><mi mathvariant="normal">c,max</mi></msub><mo>=</mo><mfrac><mrow><msup><mi>α</mi><mn>2</mn></msup><msup><msub><mi>T</mi><mi mathvariant="normal">c</mi></msub><mn>2</mn></msup></mrow><mrow><mn>2</mn><mi>R</mi></mrow></mfrac><mo>−</mo><mi>K</mi><mrow><mi>Δ</mi><mi>T</mi></mrow></math></div></div>
+        <div><h4>最大空载温差</h4><div class="tc-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="最大空载温差等于热端温度乘以一个分式。分子为根号下 1 加 2ZTh 后再减 1，分母为根号下 1 加 2ZTh 后再加 1。"><msub><mrow><mi>Δ</mi><mi>T</mi></mrow><mi mathvariant="normal">max</mi></msub><mo>=</mo><msub><mi>T</mi><mi mathvariant="normal">h</mi></msub><mfrac><mrow><msqrt><mn>1</mn><mo>+</mo><mn>2</mn><mi>Z</mi><msub><mi>T</mi><mi mathvariant="normal">h</mi></msub></msqrt><mo>−</mo><mn>1</mn></mrow><mrow><msqrt><mn>1</mn><mo>+</mo><mn>2</mn><mi>Z</mi><msub><mi>T</mi><mi mathvariant="normal">h</mi></msub></msqrt><mo>+</mo><mn>1</mn></mrow></mfrac></math></div><p>取 <i>Q</i><sub>c</sub> = 0，固定热端温度 <i>T</i><sub>h</sub>，且 <i>Z</i> = <i>α</i>²/(<i>RK</i>) 为常数。此极限仅适用于空载。</p></div>
+      </div><p class="tc-details-source">以上结果由标准常物性模型给出。<a class="pt-cite" href="#ref-1" data-te-jump="ref-1" aria-label="参考文献 1">[1]</a></p></details>
+    </section>
+<section class="tc-experiment" id="tc-generation-section" aria-labelledby="tc-generation-title">
+      <header class="tc-section-heading"><div><p class="tc-eyebrow">塞贝克发电</p><h3 id="tc-generation-title" tabindex="-1">发电效率、<i>ZT̄</i> 与温差</h3></div><p>卡诺效率给出了热力学上限。由于 <i>ZT̄</i> 有限，热电发电器件只能达到该上限的一部分。</p></header>
+      <div class="tc-panel tc-generation-panel">
+        <div class="tc-gen-controls" role="group" aria-label="发电参数">
+          <div class="tc-control"><label for="tc-gen-zt"><span>器件 <i>ZT̄</i></span><output for="tc-gen-zt" id="tc-gen-zt-value">1.0</output></label><input id="tc-gen-zt" type="range" min="0.1" max="2" step="0.1" value="1" data-unit="" /><div class="tc-range-ends" aria-hidden="true"><span>0.1</span><span>2</span></div></div>
+          <div class="tc-control"><label for="tc-gen-tc"><span>冷端温度 <i>T</i><sub>c</sub></span><output for="tc-gen-tc" id="tc-gen-tc-value">300 K</output></label><input id="tc-gen-tc" type="range" min="250" max="350" step="5" value="300" data-unit="K" /><div class="tc-range-ends" aria-hidden="true"><span>250 K</span><span>350 K</span></div></div>
+          <div class="tc-control"><label for="tc-gen-delta"><span>温差 Δ<i>T</i></span><output for="tc-gen-delta" id="tc-gen-delta-value">100 K</output></label><input id="tc-gen-delta" type="range" min="0" max="500" step="5" value="100" data-unit="K" /><div class="tc-range-ends" aria-hidden="true"><span>0 K</span><span>500 K</span></div></div>
+          <button class="tc-reset" type="button" data-tc-reset="gen">重置</button>
+        </div>
+        <div class="tc-gen-plots">
+          <figure class="tc-plot"><h4>改变 <i>ZT̄</i></h4><div class="tc-legend"><span><i class="tc-line"></i>最高效率</span><span><i class="tc-line tc-line-carnot"></i>卡诺效率</span></div><svg id="tc-gen-zt-chart" class="tc-chart" role="img" aria-label="最大发电效率随器件热电优值的变化及其与卡诺效率的对比" viewBox="0 0 680 350"></svg><figcaption id="tc-gen-zt-caption">保持冷端温度和温差不变。</figcaption></figure>
+          <figure class="tc-plot"><h4>改变 Δ<i>T</i></h4><div class="tc-legend"><span><i class="tc-line tc-line-generation"></i>最高效率</span><span><i class="tc-line tc-line-carnot"></i>卡诺效率</span></div><svg id="tc-gen-delta-chart" class="tc-chart" role="img" aria-label="最大发电效率随温差的变化及其与卡诺效率的对比" viewBox="0 0 680 350"></svg><figcaption id="tc-gen-delta-caption">保持冷端温度和器件的有效 <i>ZT̄</i> 不变。</figcaption></figure>
+        </div>
+        <dl class="tc-gen-metrics"><div><dt>最大热电转换效率</dt><dd id="tc-gen-eta">—</dd></div><div><dt>卡诺效率</dt><dd id="tc-gen-carnot">—</dd></div><div><dt>占卡诺极限的比例</dt><dd id="tc-gen-relative">—</dd></div><div><dt>热端温度</dt><dd id="tc-gen-th">—</dd></div></dl>
+        <div class="tc-formula-row tc-formula-generation"><div class="tc-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="最大发电效率等于卡诺效率乘以一个分式。分子为根号下 1 加 ZT̄ 后再减 1，分母为根号下 1 加 ZT̄ 后再加上冷端与热端的温度之比。"><msub><mi>η</mi><mi mathvariant="normal">max</mi></msub><mo>=</mo><mfrac><mrow><mrow><mi>Δ</mi><mi>T</mi></mrow></mrow><mrow><msub><mi>T</mi><mi mathvariant="normal">h</mi></msub></mrow></mfrac><mfrac><mrow><msqrt><mn>1</mn><mo>+</mo><mi>Z</mi><mover><mi>T</mi><mo>¯</mo></mover></msqrt><mo>−</mo><mn>1</mn></mrow><mrow><msqrt><mn>1</mn><mo>+</mo><mi>Z</mi><mover><mi>T</mi><mo>¯</mo></mover></msqrt><mo>+</mo><mfrac><mrow><msub><mi>T</mi><mi mathvariant="normal">c</mi></msub></mrow><mrow><msub><mi>T</mi><mi mathvariant="normal">h</mi></msub></mrow></mfrac></mrow></mfrac></math></div><div class="tc-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="卡诺效率等于温差除以热端温度"><msub><mi>η</mi><mi mathvariant="normal">C</mi></msub><mo>=</mo><mfrac><mrow><mrow><mi>Δ</mi><mi>T</mi></mrow></mrow><mrow><msub><mi>T</mi><mi mathvariant="normal">h</mi></msub></mrow></mfrac></math></div><div class="tc-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="发电效率等于输出电功率除以热端输入的热功率"><mi>η</mi><mo>=</mo><mfrac><mrow><msub><mi>P</mi><mi mathvariant="normal">out</mi></msub></mrow><mrow><msub><mi>Q</mi><mi mathvariant="normal">h</mi></msub></mrow></mfrac></math></div></div>
+      </div>
+      <p class="tc-takeaway">温差 Δ<i>T</i> 较小时，即使 <i>ZT̄</i> 很高，效率也会受限。曲线按最高效率选择负载，最大功率点对应的负载有所不同。<a class="pt-cite" href="#ref-2" data-te-jump="ref-2" aria-label="参考文献 2">[2]</a></p>
+    </section>
+<section class="tc-context" aria-labelledby="tc-context-title"><h3 id="tc-context-title">从理论模型到实际应用</h3><div><p><strong>固态制冷。</strong> 热端需排出冷端吸热与输入电能产生的热量，即 <i>Q</i><sub>h</sub> = <i>Q</i><sub>c</sub> + <i>P</i><sub>in</sub>。芯片和贴肤制冷中，热界面与散热器同样重要。<a class="pt-cite" href="#ref-3" data-te-jump="ref-3" aria-label="参考文献 3">[3]</a></p><p><strong>无电池电子设备。</strong> 人体等热源提供的能量足够时，可驱动低功耗传感器。关键因素包括器件两端的温差、电能转换和采集占空比。<a class="pt-cite" href="#ref-4" data-te-jump="ref-4" aria-label="参考文献 4">[4]</a></p></div></section>
+<details class="tc-derivation tc-assumptions"><summary>模型假设与符号说明</summary><div class="tc-assumption-copy"><p>假设输运为稳态、一维、单级，每个温区内的 <i>α</i>、<i>R</i> 和 <i>K</i> 均为常数。接触理想，忽略漏热、汤姆孙热和换热损失，焦耳热由两端均分。温度用绝对温标（K），Δ<i>T</i> = <i>T</i><sub>h</sub> − <i>T</i><sub>c</sub>。</p><p>对单个 p–n 热电偶，<i>α</i> = <i>S</i><sub>p</sub> − <i>S</i><sub>n</sub>，<i>R</i> = <i>R</i><sub>p</sub> + <i>R</i><sub>n</sub>，<i>K</i> = <i>K</i><sub>p</sub> + <i>K</i><sub>n</sub>。计算整个模块时采用相应的等效总值。<i>K</i>（W K⁻¹）表示热导，<i>κ</i>（W m⁻¹ K⁻¹）表示材料的热导率。</p><p>模块的 <i>α</i>、<i>R</i> 和 <i>K</i> 由 <i>N</i> 对热电臂计算。取近似 Bi₂Te₃ 的物性参数（<i>S</i> = ±200 μV K⁻¹，<i>ρ</i> = 1.0 × 10⁻⁵ Ω m，<i>κ</i> = 1.5 W m⁻¹ K⁻¹，300 K 时 <i>zT</i> ≈ 0.8）。每个臂端的比接触电阻为 1 × 10⁻¹⁰ Ω m²，热电臂占模块面积的 30%，忽略接触热阻和陶瓷板。热端在 300–400 K 之间时，模型沿用室温物性。实际 Bi₂Te₃ 的 <i>zT</i> 随温度变化，高 <i>T</i><sub>h</sub> 下结果仅供参考。薄膜沿用块体参数以单独考察几何效应，实际超晶格薄膜物性会有差异。效率曲线中，<i>ZT̄</i> 是独立的有效参数。改变 Δ<i>T</i> 并固定 <i>ZT̄</i> 仅用于比较理想工况，无法反映某一材料的温度依赖性。曲线均为计算示例，未使用 Ag₂(S,Se,Te) 实测数据。</p></div></details>
+<section class="pt-references" id="references" aria-labelledby="refs-title"><div class="pt-reference-heading"><h3 id="refs-title" tabindex="-1">参考文献</h3></div><ol class="pt-ref-list">
+<li id="ref-1" tabindex="-1"><span class="pt-ref-number">[1]</span><p>H. J. Goldsmid. <a href="https://doi.org/10.1007/978-3-662-49256-7" target="_blank" rel="noopener">Introduction to Thermoelectricity, 2nd ed.</a> <cite>Springer Series in Materials Science 121 (2016).</cite> 制冷热平衡、最大 COP 与最优电流。</p></li>
+<li id="ref-2" tabindex="-1"><span class="pt-ref-number">[2]</span><p>G. J. Snyder &amp; E. S. Toberer. <a href="https://doi.org/10.1038/nmat2090" target="_blank" rel="noopener">Complex thermoelectric materials.</a> <cite>Nature Materials 7, 105–114 (2008).</cite> 材料 <i>zT</i>、器件 <i>ZT</i> 与最大发电效率。</p></li>
+<li id="ref-3" tabindex="-1"><span class="pt-ref-number">[3]</span><p>S. Hong et al. <a href="https://doi.org/10.1126/sciadv.aaw0536" target="_blank" rel="noopener">Wearable thermoelectrics for personalized thermoregulation.</a> <cite>Science Advances 5, eaaw0536 (2019).</cite></p></li>
+<li id="ref-4" tabindex="-1"><span class="pt-ref-number">[4]</span><p>S. Yang et al. <a href="https://doi.org/10.1038/s41378-023-00583-3" target="_blank" rel="noopener">Flexible thermoelectric generator and energy management electronics powered by body heat.</a> <cite>Microsystems &amp; Nanoengineering 9, 106 (2023).</cite></p></li>
+</ol></section>
+<nav class="blog-more" aria-label="本系列其他文章"><a class="blog-next" href="../../../zh/plastic-te/thermoelectric-cooling-for-chips/"><span>上一篇</span><b>芯片的热电制冷</b></a><a class="blog-next" href="../../../zh/plastic-te/ductility-map-of-semiconductors/"><span>下一篇</span><b>半导体延展性图谱</b></a><a class="blog-all" href="../../../zh/plastic-te/">塑性热电材料概览</a></nav>
+</div></article>
+    </main>
+    <footer class="blog-footer"><div class="blog-shell"><span>Heyang Chen</span><span><a href="../../../zh/blog/">博客</a><a href="../../../zh/#about">关于我</a><a href="../../../zh/#contact">联系</a></span></div></footer>
+    <script src="../../../assets/language.js?v=20261231bench2"></script>
+    <script src="../../../assets/blog.js?v=20261231bench2"></script>
+    <script src="../../../assets/thermoelectric-model.js?v=20261231bench2"></script>
+    <script src="../../../assets/thermoelectric-lab.js?v=20261231bench2"></script>
+    <script src="../../../assets/te-materials.js?v=20261231bench2"></script>
+    <script src="../../../assets/te-theme.js?v=20261231bench2"></script>
+    <script src="../../../assets/cation.js?v=20261231bench2"></script>
+    <script src="../../../assets/te-illustrations.js?v=20261231bench2"></script>
+  </body>
+</html>

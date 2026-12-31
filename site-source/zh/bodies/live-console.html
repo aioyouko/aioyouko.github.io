@@ -1,0 +1,166 @@
+<div class="ws-console" id="ws-console" data-ws-console data-mode="cli" aria-label="交互演示，回放命令或智能体请求，查看生成的文件">
+            <div class="ws-modebar">
+              <div class="ws-mode" role="group" aria-label="控制台模式" data-ws-mode>
+                <button type="button" class="is-active" data-mode="cli" aria-pressed="true"><span class="ws-mode-glyph" aria-hidden="true">$</span>命令行模式</button>
+                <button type="button" data-mode="agent" aria-pressed="false"><span class="ws-mode-glyph" aria-hidden="true">✦</span>智能体模式</button>
+              </div>
+              <p class="ws-mode-desc" data-ws-mode-desc></p>
+            </div>
+            <div class="ws-board" data-ws-board hidden aria-label="智能体及其加载的技能"></div>
+            <div class="ws-term">
+              <div class="ws-term-bar">
+                <span class="ws-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="ws-term-title" data-ws-term-title>tedex</span>
+                <button class="ws-term-toggle" type="button" data-ws-pause aria-pressed="false">暂停</button>
+              </div>
+              <div class="ws-term-body" data-ws-term aria-live="polite">
+                <div class="ws-term-history" data-ws-history></div>
+                <div class="ws-term-line ws-term-input"><span class="ws-ps" aria-hidden="true">$</span><span data-ws-typed></span><span class="ws-caret" aria-hidden="true"></span></div>
+              </div>
+            </div>
+            <div class="ws-stage" data-ws-stage>
+              <div class="ws-stage-grid" aria-hidden="true"></div>
+              <p class="ws-stage-empty" data-ws-empty>生成的图会显示在这里。</p>
+            </div>
+            <div class="ws-chips" role="group" aria-label="选择要运行的命令" data-ws-chips></div>
+          </div>
+<p class="ws-console-note" data-ws-agent-note hidden>
+            命令、日志和退出码 2 的待确认清单均来自 TEDEX 1.5 在公开数据上的实际运行。为方便阅读，我精简了列表、略去绝对路径，并转述了智能体的回复。
+
+
+          </p>
+<dl class="ws-stats" aria-label="工作区概览">
+              <div><dt>启动方式</dt><dd><code>te</code> · <code>python main.py</code></dd></div>
+              <div><dt>命令行工具</dt><dd>14 个，含 spb、model、sync 命令组</dd></div>
+              <div><dt>智能体技能</dt><dd>5 项，按需加载</dd></div>
+              <div><dt>测试</dt><dd>20 组，共 102 项</dd></div>
+            </dl>
+<section class="ws-section ws-modes" id="ws-modes" aria-labelledby="ws-modes-title">
+            <header class="ws-section-head">
+              <h2 id="ws-modes-title">安装与项目目录</h2>
+              <p>TEDEX 1.5 将 <code>te</code> 命令、<code>te_analysis</code> 包和五项技能与实验数据分开管理。可单独指定数据目录，也可直接打开仓库。</p>
+            </header>
+            <div class="ws-mode-grid">
+              <article class="ws-mode-card is-rec">
+                <header><span class="ws-db-tag is-core">模式 B · 推荐</span><h4>插件与独立数据目录</h4></header>
+                <p>安装引擎并链接插件后，各项目只需保留配置、数据和输出文件，无需复制代码或技能。</p>
+                <pre class="ws-tree" aria-label="模式 B 的项目目录"><b>CuInTe2_Project/</b>
+├── configs/workspace.json   <em>由 te init 写入</em>
+├── data/
+│   ├── raw/&lt;system&gt;/&lt;batch_id&gt;/
+│   ├── processed/
+│   └── metadata/            <em>lab_metadata.md · samples.json</em>
+└── outputs/
+    └── figures/  models/  reports/</pre>
+                <ol class="ws-mode-steps"><li><code>pip install -e .</code></li><li>链接 <code>plugin/tedex</code></li><li><code>te init</code></li></ol>
+              </article>
+              <article class="ws-mode-card">
+                <header><span class="ws-db-tag">模式 A</span><h4>直接使用完整仓库</h4></header>
+                <p>用 Claude Code、Codex、Cursor 或 Antigravity 打开仓库。智能体会读取 <code>AGENTS.md</code>，从 <code>.agents/skills/</code> 加载技能。</p>
+                <pre class="ws-tree" aria-label="TEDEX 代码仓库"><b>tedex/</b>
+├── AGENTS.md · CLAUDE.md    <em>智能体运行规则</em>
+├── .agents/skills/          <em>5 项技能</em>
+├── plugin/tedex/            <em>模式 B 的插件包</em>
+├── te_analysis/             <em>可安装的 Python 包</em>
+├── configs/  data/demo/  showcase/
+└── tests/                   <em>102 项测试</em></pre>
+                <ol class="ws-mode-steps"><li>克隆仓库</li><li><code>pip install -e .</code></li><li>用智能体打开目录</li></ol>
+              </article>
+            </div>
+            <div class="ws-init-layout">
+              <ol class="ws-ag-rules ws-init-steps">
+                <li>
+                  <h4>写入前先检查</h4>
+                  <p><code>te init --check</code> 在已配置的目录返回 <code>0</code>。在新目录返回 <code>2</code>，提示确认路径、分组、批次前缀、仪器和单位。</p>
+                </li>
+                <li>
+                  <h4>确认后写入</h4>
+                  <p><code>te init --yes</code> 写入 <code>configs/workspace.json</code>，创建项目目录和空白台账 <code>batches.json</code>、<code>samples.json</code>、<code>lab_metadata.md</code>。</p>
+                </li>
+                <li>
+                  <h4>共用项目配置</h4>
+                  <p>路径、分组（<code>by_batch</code>、<code>by_system_batch</code>、<code>by_project</code>）和单位由 <code>te_analysis/paths.py</code> 统一解析。用 <code>-w &lt;dir&gt;</code> 切换工作目录。</p>
+                </li>
+              </ol>
+              <div class="ws-ag-panel">
+                <div class="ws-code-window">
+                  <pre class="ws-code ws-code-static" data-lang="sh" data-hl="2,7-8"><code>$ te init --check
+TEDEX Workspace Status: UNINITIALIZED (using fallback defaults)
+  Grouping mode  : by_batch (prefix=none)
+  - raw          : data\raw
+  - metadata     : data\metadata
+  - figures      : outputs\figures
+Workspace is not initialized yet (missing configs/workspace.json).
+Confirm the following items with the user before running `te init --yes ...`:
+  1. Directory locations (press Enter / accept defaults or point to custom paths)
+  2. Subfolder grouping strategy (--grouping)
+  3. Sample/batch prefix (--batch-prefix, e.g. 'TE', 'SNSE', or empty '' for free naming)
+  4. Instrument &amp; unit conventions
+$ echo $?
+2</code></pre>
+                </div>
+                <div class="ws-code-window">
+                  <pre class="ws-code ws-code-static" data-lang="json" data-file="configs/workspace.json" data-hl="4-5,8-9"><code>{
+  "schema_version": "tedex-workspace/v1",
+  "project": {
+    "name": "CuInTe2 Doping Study",
+    "grouping_mode": "by_system_batch",
+    "raw_dir_pattern": "{system}/{batch_id}"
+  },
+  "paths": {
+    "raw": "data/raw",
+    "metadata": "data/metadata",
+    "figures": "outputs/figures",
+    "models": "outputs/models"
+  }
+}</code></pre>
+                </div>
+                <p class="ws-code-note">上方是临时目录的实际输出节选。下方是 <code>configs/workspace.json</code> 的开头，由 <code>te init --yes --grouping by_system_batch</code> 写入。</p>
+              </div>
+            </div>
+          </section>
+<section class="reference-panel" id="workspace-references" aria-labelledby="workspace-references-title">
+            <h3 id="workspace-references-title">参考文献</h3>
+            <ol class="reference-list">
+              <li>
+                Deng, Qian, et al.
+                <cite>“Lattice Defect Engineering Advances n-Type PbSe Thermoelectrics.”</cite>
+                <span>Nature Communications 16.1 (2025): 656.</span>
+              </li>
+              <li>
+                Jiang, Binbin, et al.
+                <cite>“High-Entropy-Stabilized Chalcogenides with High Thermoelectric Performance.”</cite>
+                <span>Science 371.6531 (2021): 830–834.</span>
+              </li>
+              <li>
+                Jin, Min, et al.
+                <cite>“Investigation on Low-Temperature Thermoelectric Properties of Ag<sub>2</sub>Se Polycrystal Fabricated by Using Zone-Melting Method.”</cite>
+                <span>The Journal of Physical Chemistry Letters 12.34 (2021): 8246–8255.</span>
+              </li>
+              <li>
+                Liu, Shibo, et al.
+                <cite>“Ultralow Chromium Doping Enables All-PbSe Thermoelectric Cooling.”</cite>
+                <span>Science 392.6802 (2026): 1056–1060.</span>
+              </li>
+              <li>
+                Mao, Jun, et al.
+                <cite>“High Thermoelectric Cooling Performance of n-Type Mg<sub>3</sub>Bi<sub>2</sub>-Based Materials.”</cite>
+                <span>Science 365.6452 (2019): 495–498.</span>
+              </li>
+              <li>
+                Sun, Chuanyao, et al.
+                <cite>“Flexible Thermoelectric Device with Blade-Like Structure for Ultrahigh Output Performance.”</cite>
+                <span>Watt 1.1 (2026): 3.</span>
+              </li>
+              <li>
+                Zhao, Kunpeng, et al.
+                <cite>“Enhanced Thermoelectric Performance through Tuning Bonding Energy in Cu<sub>2</sub>Se<sub>1−<i>x</i></sub>S<sub><i>x</i></sub> Liquid-Like Materials.”</cite>
+                <span>Chemistry of Materials 29.15 (2017): 6367–6377.</span>
+              </li>
+              <li>
+                Zhao, Kunpeng, et al.
+                <cite>“Are Cu<sub>2</sub>Te-Based Compounds Excellent Thermoelectric Materials?”</cite>
+                <span>Advanced Materials 31.49 (2019): 1903480.</span>
+              </li>
+            </ol>
+          </section>

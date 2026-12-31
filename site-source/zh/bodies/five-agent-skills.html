@@ -1,0 +1,94 @@
+<section class="ws-section ws-skills" id="ws-skills" aria-label="五项智能体技能">
+
+            <div class="ws-skill-grid">
+              <article class="ws-skill" data-role="workspace">
+                <header><span class="ws-role-dot" aria-hidden="true"></span><h4>te-workspace</h4></header>
+                <p>配置工作区目录、批次、材料体系、仪器和单位。</p>
+                <dl><div><dt>命令</dt><dd><code>init</code></dd></div></dl>
+                <p class="ws-ag-rule">会向你确认目录名和样品编号前缀。</p>
+              </article>
+              <article class="ws-skill" data-role="pipeline">
+                <header><span class="ws-role-dot" aria-hidden="true"></span><h4>te-data-pipeline</h4></header>
+                <p>处理 ZEM 和 LFA 数据，维护元数据台账，按批次评估样品并做贝叶斯筛选。</p>
+                <dl><div><dt>命令</dt><dd><code>analyze</code><code>sync</code><code>assess</code><code>bayes</code></dd></div></dl>
+                <p class="ws-ag-rule">比较样品前，先查台账中的密度和比热容 c<sub>p</sub>。</p>
+              </article>
+              <article class="ws-skill" data-role="plotting">
+                <header><span class="ws-role-dot" aria-hidden="true"></span><h4>te-plotting</h4></header>
+                <p>绘制热电曲线和 20 多种 <code>sciplot</code> 图表，支持 JSON 配置、配色和重命名。</p>
+                <dl><div><dt>命令</dt><dd><code>plot-te</code><code>sciplot</code></dd></div></dl>
+                <p class="ws-ag-rule">图例默认放在坐标轴内。</p>
+              </article>
+              <article class="ws-skill" data-role="xrd">
+                <header><span class="ws-role-dot" aria-hidden="true"></span><h4>te-xrd</h4></header>
+                <p>绘制堆叠、局部放大、原位、Rietveld 精修、峰拟合和 Williamson–Hall 图，支持 PDF 标准卡片和晶格参数精修。</p>
+                <dl><div><dt>命令</dt><dd><code>plot-xrd</code><code>xrd-lattice</code></dd></div></dl>
+                <p class="ws-ag-rule">衍射谱上下各放一张你提供的标准卡。</p>
+              </article>
+              <article class="ws-skill" data-role="physics">
+                <header><span class="ws-role-dot" aria-hidden="true"></span><h4>te-physics-models</h4></header>
+                <p>支持 Debye–Callaway 和 Debye–Einstein 模型、德拜参数计算，以及 SPB、SKB 和双能带输运模型。</p>
+                <dl><div><dt>命令</dt><dd><code>callaway</code><code>debye-calc</code><code>debye-einstein</code><code>spb</code><code>skb</code><code>two-band</code></dd></div></dl>
+                <p class="ws-ag-rule">缺少 Θ<sub>D</sub>、v<sub>s</sub> 或态密度有效质量时，返回退出码 2。</p>
+              </article>
+            </div>
+            <ol class="ws-pipe-track" data-ws-pipe>
+              <li><span class="ws-pipe-dot"></span><h4>初始化</h4><p>确认项目目录、分组和单位。</p><code>init</code><span class="ws-pipe-role" data-role="workspace">te-workspace</span></li>
+              <li><span class="ws-pipe-dot"></span><h4>同步</h4><p>将原始文件和 Markdown 台账转为 JSON 记录。</p><code>sync metadata · markdown</code><span class="ws-pipe-role" data-role="pipeline">te-data-pipeline</span></li>
+              <li><span class="ws-pipe-dot"></span><h4>分析</h4><p>对齐 ZEM 和 LFA 数据，得到 S、σ、κ、PF、<i>zT</i>、洛伦兹数、κ<sub>L</sub>、µ<sub>W</sub> 和 B，再对样品排序。</p><code>analyze · assess · bayes</code><span class="ws-pipe-role" data-role="pipeline">te-data-pipeline</span></li>
+              <li><span class="ws-pipe-dot"></span><h4>绘图</h4><p>用命令行参数或已有配置绘图。</p><code>plot-te · sciplot</code><span class="ws-pipe-role" data-role="plotting">te-plotting</span></li>
+              <li><span class="ws-pipe-dot"></span><h4>表征</h4><p>分析物相和原位图谱，拟合衍射峰，精修晶格参数。</p><code>plot-xrd · xrd-lattice</code><span class="ws-pipe-role" data-role="xrd">te-xrd</span></li>
+              <li><span class="ws-pipe-dot"></span><h4>建模</h4><p>拟合物理模型，报告不确定度和参数相关性。</p><code>callaway · spb · skb · two-band</code><span class="ws-pipe-role" data-role="physics">te-physics-models</span></li>
+            </ol>
+            <div class="ws-ag-layout">
+              <ol class="ws-ag-rules">
+                <li>
+                  <h4>统一调用现有命令</h4>
+                  <p>智能体运行 <code>te &lt;command&gt; --no-show</code>，省去临时脚本，确保排版、配色、CSV 和报告格式一致。</p>
+                </li>
+                <li>
+                  <h4>退出码 2 表示需要确认</h4>
+                  <p>缺少常数时，<code>callaway</code>、<code>debye-calc</code> 和 <code>two-band --mode semimetal</code> 会列出所需参数。智能体会向你询问 Θ<sub>D</sub>、v<sub>s</sub> 或有效质量。</p>
+                </li>
+                <li>
+                  <h4>标出高度相关的参数</h4>
+                  <p>拟合报告列出标准误、95% 置信区间和相关矩阵。若 |r| ≥ 0.90，智能体会建议用 SEM、光学、低温热容 C<sub>p</sub> 或 DFT 数据固定其中一个参数。</p>
+                </li>
+                <li>
+                  <h4>比较性能前先看密度</h4>
+                  <p>对同成分样品，先核对密度、比热容 c<sub>p</sub> 和工艺。已知理论密度时才报告相对密度。</p>
+                </li>
+                <li>
+                  <h4>空白表示未知</h4>
+                  <p>成分或工艺留空时，智能体会核对原始文件并向你确认。</p>
+                </li>
+              </ol>
+              <div class="ws-ag-panel">
+                <div class="ws-code-window">
+                  <pre class="ws-code ws-code-static" data-lang="sh" data-hl="2-6"><code>$ te callaway data/demo/physics_fitting/paper_demo_kl_4_300K.csv --mechanisms U B PD RES --no-show
+Missing Debye lattice parameters (`--theta-d` and `--vs`).
+Please provide ONE of the following three parameter sets (or ask the user):
+  [Option 1 - Direct]      `--theta-d &lt;K&gt; --vs &lt;m/s&gt;`
+  [Option 2 - Ultrasonic]  `--vl &lt;m/s&gt; --vt &lt;m/s&gt;` plus `--atomic-volume-a3 &lt;A^3&gt;`
+  [Option 3 - Low-T Cp]    `--cp-csv &lt;path&gt;` (or `--cp-beta &lt;mJ/molK^4&gt;`) plus `--atoms-per-fu &lt;N&gt;`
+$ echo $?
+2</code></pre>
+                </div>
+                <div class="ws-code-window">
+                  <pre class="ws-code ws-code-static" data-lang="json" data-file="*_callaway_summary.json" data-hl="2-3,8-10"><code>"fit_metrics": {
+  "r2": 0.9918,
+  "rmse_W_mK": 0.0153,
+  "diagnostics": {
+    "condition_number": 97.4,
+    "parameter_uncertainties": {
+      "rattler_theta_e_k": { "value": 29.52, "std_error": 1.65 } },
+    "collinear_pairs": [
+      { "param_a": "grain_size_nm", "param_b": "rattler_theta_e_k", "r": -0.929 }
+    ]
+  }
+}</code></pre>
+                </div>
+                <p class="ws-code-note">上方是缺少 Θ<sub>D</sub> 和 v<sub>s</sub> 时的终端输出。下方的 <code>*_callaway_summary.json</code> 节选自补上 <code>--theta-d 146 --vs 1445</code> 后的拟合结果。</p>
+              </div>
+            </div>
+          </section>

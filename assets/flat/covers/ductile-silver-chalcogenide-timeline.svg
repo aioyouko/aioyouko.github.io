@@ -1,0 +1,68 @@
+<svg id="still" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="title desc">
+  <title id="title">Ductile silver chalcogenides, 2018–2026</title>
+  <desc id="desc">Three milestones shown at equal intervals. A bulk silver sulfide pellet in 2018, rolled cubic Ag₂(S,Se,Te) foil in 2024 and a watch powered by body heat in 2026.</desc>
+  <style>
+    :root{--paper:#F1F5F8;--ink:#203951;--muted:#536C82;--blue:#477DBD;--red:#DC655D;--teal:#18847E;--gold:#EDAE4B;--pale:#CEE0F3;--soft:#BDE5D9;--pink:#F7D5D0;--white:#FFFFFF;--navy:#1B3551;--hot:#AD433D;--cold:#2B5E9F;--deep:#086862}
+    @media (prefers-color-scheme:dark){:root{--paper:#1E273D;--ink:#DFE9FB;--muted:#A9BBD7;--blue:#8AB8F3;--red:#F58C88;--teal:#74CFBF;--gold:#F5C67B;--pale:#31496D;--soft:#244D50;--pink:#623A4C;--white:#FFFFFF;--navy:#192C46;--hot:#FFAAA4;--cold:#A9D2FF;--deep:#8BE3CF}}
+  </style>
+  <style>
+    @keyframes seconds { to { transform:rotate(360deg) } }
+    @keyframes advance { to { stroke-dashoffset:-208 } }
+    @media (prefers-reduced-motion:no-preference) {
+      .seconds { transform-origin:528px 142px; animation:seconds 60s steps(60) infinite }
+      .advance { animation:advance 5s ease-in-out infinite }
+    }
+    :root:target * { animation:none !important }
+  </style>
+  <defs>
+    <g id="blade">
+      <rect x="0" y="0" width="8" height="54" rx="2" fill="var(--blue)"/>
+      <rect x="10" y="0" width="8" height="54" rx="2" fill="var(--red)"/>
+      <path d="M0 0H18M10 54H28" fill="none" stroke="var(--ink)" stroke-width="4"/>
+    </g>
+    <path id="arrow" d="M0 0H35M25 -10L35 0L25 10" fill="none" stroke="var(--muted)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <g id="tick"><path d="M528 109V115M528 169V175" stroke="var(--ink)" stroke-width="3"/></g>
+  </defs>
+  <rect width="640" height="360" fill="var(--paper)"/>
+  <g>
+    <path d="M45 106H179V175A67 23 0 0 1 45 175Z" fill="var(--blue)"/>
+    <path d="M45 106C45 123 91 135 121 129V198Q45 198 45 175Z" fill="#315875"/>
+    <ellipse cx="112" cy="106" rx="67" ry="23" fill="var(--pale)" stroke="var(--blue)" stroke-width="3"/>
+    <path d="M140 139V183M150 136V180M160 133V177" fill="none" stroke="var(--pale)" stroke-width="3"/>
+  </g>
+  <use href="#arrow" x="197" y="142"/>
+  <g>
+    <path d="M246 112A48 48 0 0 1 294 64H354A48 48 0 0 1 402 112A48 48 0 0 1 354 160H294A48 48 0 0 1 246 112Z" fill="var(--teal)"/>
+    <circle cx="354" cy="112" r="48" fill="#17525B"/>
+    <circle cx="354" cy="112" r="27" fill="var(--teal)"/>
+    <circle cx="354" cy="112" r="17" fill="#17525B"/>
+    <path d="M246 112C246 146 253 170 286 184Q306 194 304 214H372C374 190 361 178 340 165Q306 145 306 112" fill="var(--teal)"/>
+    <path d="M258 112C258 147 267 161 299 178Q319 188 317 214M292 112C292 148 306 161 327 174Q353 189 352 214" fill="none" stroke="var(--paper)" stroke-width="3"/>
+    <path d="M304 214H372" stroke="#17525B" stroke-width="5"/>
+  </g>
+  <use href="#arrow" x="406" y="142"/>
+  <g transform="translate(448 115)">
+    <use href="#blade"/><use href="#blade" x="20"/><use href="#blade" x="40"/><use href="#blade" x="60"/>
+    <use href="#blade" x="80"/><use href="#blade" x="100"/><use href="#blade" x="120"/><use href="#blade" x="140"/>
+  </g>
+  <rect x="575" y="125" width="11" height="19" rx="4" fill="var(--red)"/>
+  <rect x="477" y="78" width="102" height="128" rx="23" fill="var(--ink)"/>
+  <rect x="486" y="87" width="84" height="110" rx="15" fill="var(--paper)"/>
+  <circle cx="528" cy="142" r="37" fill="var(--soft)"/>
+  <use href="#tick"/><use href="#tick" transform="rotate(90 528 142)"/>
+  <path d="M512 132L528 142L549 126" stroke="var(--ink)" stroke-width="6" stroke-linecap="round" fill="none"/>
+  <path class="seconds" d="M526 134L536 171" stroke="var(--red)" stroke-width="3"/>
+  <circle cx="528" cy="142" r="5" fill="var(--red)"/>
+  <path d="M112 253H528" stroke="var(--pale)" stroke-width="5"/>
+  <path class="advance" d="M112 253H528" stroke="var(--teal)" stroke-width="5" stroke-dasharray="33 175"/>
+  <g stroke="var(--paper)" stroke-width="5">
+    <circle cx="112" cy="253" r="12" fill="var(--blue)"/>
+    <circle cx="320" cy="253" r="12" fill="var(--teal)"/>
+    <circle cx="528" cy="253" r="12" fill="var(--red)"/>
+  </g>
+  <g font-family="Helvetica Neue,Arial,sans-serif" font-size="36" font-weight="700" fill="var(--ink)" text-anchor="middle">
+    <text x="112" y="308">2018</text>
+    <text x="320" y="308">2024</text>
+    <text x="528" y="308">2026</text>
+  </g>
+</svg>

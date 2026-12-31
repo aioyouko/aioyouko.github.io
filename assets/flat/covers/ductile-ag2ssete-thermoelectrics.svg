@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="title desc">
+  <title id="title">Tensile ductility</title>
+  <desc id="desc">Two dog-bone specimens before and after extension. The longer gauge section narrows under tension.</desc>
+  <style>
+    :root{--paper:#F1F5F8;--ink:#203951;--muted:#536C82;--blue:#477DBD;--red:#DC655D;--teal:#18847E;--gold:#EDAE4B;--pale:#CEE0F3;--soft:#BDE5D9;--pink:#F7D5D0;--white:#FFFFFF;--navy:#1B3551;--hot:#AD433D;--cold:#2B5E9F;--deep:#086862}
+    @media (prefers-color-scheme:dark){:root{--paper:#1E273D;--ink:#DFE9FB;--muted:#A9BBD7;--blue:#8AB8F3;--red:#F58C88;--teal:#74CFBF;--gold:#F5C67B;--pale:#31496D;--soft:#244D50;--pink:#623A4C;--white:#FFFFFF;--navy:#192C46;--hot:#FFAAA4;--cold:#A9D2FF;--deep:#8BE3CF}}
+  </style>
+
+  <defs>
+    <pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.9" fill="var(--pale)"/>
+    </pattern>
+    <g id="grip">
+      <rect width="86" height="76" rx="3" fill="var(--ink)"/>
+      <rect x="5" y="7" width="74" height="59" fill="url(#dots)"/>
+    </g>
+    <path id="pull" d="M0 0H70M48 -22L70 0L48 22" fill="none" stroke="var(--red)" stroke-width="9"/>
+  </defs>
+  <rect width="640" height="360" fill="var(--paper)"/>
+  <g transform="rotate(-12 320 180)">
+    <path d="M218 41V306M422 41V306" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="6 7"/>
+    <path d="M154 69H202C228 69 220 87 252 87H388C420 87 412 69 438 69H486V145H438C412 145 420 127 388 127H252C220 127 228 145 202 145H154Z" fill="var(--blue)"/>
+    <use href="#grip" x="106" y="69"/><use href="#grip" x="448" y="69"/>
+    <path d="M78 207H139C167 207 155 225 191 225H244C283 225 293 236 320 236C347 236 357 225 396 225H449C485 225 473 207 501 207H562V283H501C473 283 485 265 449 265H396C357 265 347 254 320 254C293 254 283 265 244 265H191C155 265 167 283 139 283H78Z" fill="var(--blue)"/>
+    <use href="#grip" x="44" y="207"/><use href="#grip" x="510" y="207"/>
+    <path d="M285 230Q302 236 320 236T355 230V260Q338 254 320 254T285 260Z" fill="var(--red)"/>
+    <use href="#pull" transform="translate(369 176)"/><use href="#pull" transform="translate(271 176) scale(-1 1)"/>
+    <path d="M278 94V120M362 94V120M242 231V259M398 231V259" stroke="var(--pale)" stroke-width="4"/>
+  </g>
+</svg>

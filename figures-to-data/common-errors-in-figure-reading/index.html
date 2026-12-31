@@ -4,15 +4,17 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Three examples: crowded curves, a wrong axis label, and values that were calculated instead of read." />
-    <title>Common errors in figure reading | Heyang Chen</title>
+    <meta name="description" content="See how a plotted point becomes part of a sample record and where a model can misread the figure." />
+    <title>Reading figures for a materials database | Heyang Chen</title>
     <link rel="canonical" href="https://aioyouko.github.io/figures-to-data/common-errors-in-figure-reading/" />
+    <link rel="alternate" hreflang="en" href="https://aioyouko.github.io/figures-to-data/common-errors-in-figure-reading/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://aioyouko.github.io/zh/figures-to-data/common-errors-in-figure-reading/" />
     <link rel="icon" href="../../favicon.ico?v=2" sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href="../../assets/profile/favicon-32.png?v=2" />
     <link rel="apple-touch-icon" href="../../assets/profile/apple-touch-icon.png" />
-    <link rel="stylesheet" href="../../assets/bench.css?v=20261230e" />
-    <link rel="stylesheet" href="../../assets/cation.css?v=20261230e" />
-    <link rel="stylesheet" href="../../assets/blog.css?v=20261230e" />
+    <link rel="stylesheet" href="../../assets/bench.css?v=20261231bench2" />
+    <link rel="stylesheet" href="../../assets/cation.css?v=20261231bench2" />
+    <link rel="stylesheet" href="../../assets/blog.css?v=20261231bench2" />
     <script>try{var t=localStorage.getItem("te-theme")||localStorage.getItem("tepb-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
   </head>
   <body class="blog-bench">
@@ -26,6 +28,7 @@
         <a href="../../#contact">Contact</a>
       </nav>
       <div class="header-tools">
+        <a class="language-switch" href="../../zh/figures-to-data/common-errors-in-figure-reading/" lang="zh-CN" hreflang="zh-CN">中文</a>
         <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode" id="themeBtn"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.75a7.25 7.25 0 0 0 0 14.5z" fill="currentColor"/></svg></button>
         <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" id="navToggle" aria-controls="siteNav"><span></span><span></span></button>
       </div>
@@ -33,13 +36,117 @@
     <main id="main">
 <div class="shell blog-article">
 <header class="blog-head">
-  <p class="blog-crumb"><a href="../../blog/">Blog</a><span aria-hidden="true">/</span><a href="../../figures-to-data/">Figures to Data</a><span aria-hidden="true">/</span>Bottleneck</p>
-  <h1>Common errors in figure reading</h1>
-  <p class="blog-dek">Three examples: crowded curves, a wrong axis label, and values that were calculated instead of read.</p>
-  <p class="blog-meta">Interactive · 2 min read · Updated December 2026</p>
-</header>
-<p class="blog-intro">For every point, a model has to find the marker, match it to a sample in the legend, read both axes and convert the units. A mistake in any step can still give a smooth, believable curve. Here are three ways that happens.</p>
-<section class="block" id="bottleneck">
+  <p class="blog-crumb"><a href="../../blog/">Blog</a><span aria-hidden="true">/</span><a href="../../figures-to-data/">Figures to Data</a><span aria-hidden="true">/</span>Background and design</p>
+  <h1>Reading figures for a materials database</h1>
+  <p class="blog-dek">See how a plotted point becomes part of a sample record and where a model can misread the figure.</p>
+  <p class="blog-meta">Interactive · 5 min read · Updated December 2026</p>
+<nav class="blog-links blog-jumps" aria-label="On this page"><a href="#background">Sample record</a><a href="#bottleneck">Three reading errors</a></nav></header>
+<section class="block" id="background">
+    <div class="bg">
+      <div class="part-head">
+        <p>One paper reports what a material is made of, how it was made and how it performs, spread over text, tables and figures. Many properties exist only as plotted curves. A useful database needs all of it in one record.</p>
+        <ul class="needs">
+          <li><b>Identity.</b> The exact formula, doping level and sample form.</li>
+          <li><b>Synthesis.</b> The method, temperatures, times and pressures.</li>
+          <li><b>Structure and physics.</b> Crystal structure, bonding, bands and phonons.</li>
+          <li><b>Properties.</b> Every measured curve, in SI units, tied to the right sample.</li>
+          <li><b>Checks and source.</b> Linked properties agree, and every value traces back to its figure.</li>
+        </ul>
+      </div>
+      <div class="oc"><div class="code-win" aria-label="Illustrative structured materials record in JSON">
+      <div class="code-bar">
+        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="fname">material_record.json</span>
+        <button type="button" class="hl-btn" id="hlBtn" aria-pressed="false">Show what TE-PlotBench tests</button>
+      </div>
+      <pre class="code" id="codeBlock"><code><span class="blk" data-k="id"><span class="p">{</span>
+  <span class="k">"record_id"</span>: <span class="s">"demo-0001"</span>,
+  <span class="k">"material"</span>: {
+    <span class="k">"formula"</span>: <span class="s">"Ag2Se0.9Te0.1"</span>,
+    <span class="k">"doping"</span>: { <span class="k">"element"</span>: <span class="s">"Te"</span>, <span class="k">"x"</span>: <span class="n">0.10</span> },
+    <span class="k">"form"</span>: <span class="s">"polycrystalline bulk"</span>
+  },</span>
+<span class="blk" data-k="syn">  <span class="k">"synthesis"</span>: {
+    <span class="k">"method"</span>: <span class="s">"melting + spark plasma sintering"</span>,
+    <span class="k">"steps"</span>: [
+      { <span class="k">"step"</span>: <span class="s">"melt"</span>, <span class="k">"T_K"</span>: <span class="n">1273</span>, <span class="k">"time_h"</span>: <span class="n">12</span> },
+      { <span class="k">"step"</span>: <span class="s">"SPS"</span>,  <span class="k">"T_K"</span>: <span class="n">723</span>,  <span class="k">"pressure_MPa"</span>: <span class="n">50</span> }
+    ],
+    <span class="k">"relative_density"</span>: <span class="n">0.975</span>
+  },</span>
+<span class="blk" data-k="phys">  <span class="k">"crystal_structure"</span>: {
+    <span class="k">"system"</span>: <span class="s">"orthorhombic"</span>, <span class="k">"space_group"</span>: <span class="s">"P2_12_12_1"</span>,
+    <span class="k">"lattice_A"</span>: { <span class="k">"a"</span>: <span class="n">4.33</span>, <span class="k">"b"</span>: <span class="n">7.06</span>, <span class="k">"c"</span>: <span class="n">7.76</span> },
+    <span class="k">"coordination"</span>: [
+      { <span class="k">"site"</span>: <span class="s">"Ag1"</span>, <span class="k">"polyhedron"</span>: <span class="s">"AgSe4 tetrahedron"</span>, <span class="k">"CN"</span>: <span class="n">4</span> },
+      { <span class="k">"site"</span>: <span class="s">"Ag2"</span>, <span class="k">"polyhedron"</span>: <span class="s">"AgSe3 triangle"</span>,    <span class="k">"CN"</span>: <span class="n">3</span> }
+    ],
+    <span class="k">"bonding"</span>: <span class="s">"mixed ionic-covalent Ag-Se; weak, anharmonic Ag bonds"</span>
+  },
+  <span class="k">"electronic_structure"</span>: {
+    <span class="k">"band_gap_eV"</span>: <span class="n">0.12</span>, <span class="k">"gap_type"</span>: <span class="s">"direct"</span>, <span class="k">"carrier_type"</span>: <span class="s">"n"</span>,
+    <span class="k">"cb_valley_degeneracy"</span>: <span class="n">1</span>, <span class="k">"m_eff_me"</span>: <span class="n">0.21</span>
+  },
+  <span class="k">"phonons"</span>: {
+    <span class="k">"debye_temperature_K"</span>: <span class="n">165</span>, <span class="k">"sound_velocity_m_s"</span>: <span class="n">1510</span>, <span class="k">"gruneisen"</span>: <span class="n">2.1</span>,
+    <span class="k">"low_lying_optical_THz"</span>: <span class="n">1.0</span>,
+    <span class="k">"key_feature"</span>: <span class="s">"soft Ag modes scatter heat-carrying acoustic phonons"</span>
+  },</span>
+<span class="blk test" data-k="prop">  <span class="k">"plot_records"</span>: [
+    { <span class="k">"quantity_id"</span>: <span class="s">"seebeck_coefficient"</span>, <span class="k">"y_unit"</span>: <span class="s">"V/K"</span>,
+      <span class="k">"x_values"</span>: [<span class="n">300</span>, <span class="n">350</span>, <span class="n">400</span>], <span class="k">"y_values"</span>: [<span class="n">-1.20e-4</span>, <span class="n">-1.31e-4</span>, <span class="n">-1.40e-4</span>] },
+    { <span class="k">"quantity_id"</span>: <span class="s">"electrical_conductivity"</span>, <span class="k">"y_unit"</span>: <span class="s">"S/m"</span>,
+      <span class="k">"x_values"</span>: [<span class="n">300</span>, <span class="n">350</span>, <span class="n">400</span>], <span class="k">"y_values"</span>: [<span class="n">1.00e5</span>, <span class="n">0.92e5</span>, <span class="n">0.85e5</span>] },
+    { <span class="k">"quantity_id"</span>: <span class="s">"thermal_conductivity"</span>, <span class="k">"y_unit"</span>: <span class="s">"W/(m K)"</span>,
+      <span class="k">"x_values"</span>: [<span class="n">300</span>, <span class="n">350</span>, <span class="n">400</span>], <span class="k">"y_values"</span>: [<span class="n">0.80</span>, <span class="n">0.78</span>, <span class="n">0.76</span>] },
+    { <span class="k">"quantity_id"</span>: <span class="s">"dimensionless_figure_of_merit"</span>, <span class="k">"y_unit"</span>: <span class="s">"1"</span>,
+      <span class="k">"x_values"</span>: [<span class="n">300</span>, <span class="n">350</span>, <span class="n">400</span>], <span class="k">"y_values"</span>: [<span class="n">0.54</span>, <span class="n">0.71</span>, <span class="n">0.88</span>] }
+  ],</span>
+<span class="blk test" data-k="ver">  <span class="k">"verification"</span>: [
+    { <span class="k">"relation_id"</span>: <span class="s">"zt_from_s_sigma_kappa"</span>, <span class="k">"shared_point_count"</span>: <span class="n">3</span>,
+      <span class="k">"max_relative_deviation"</span>: <span class="n">0.004</span>, <span class="k">"verdict"</span>: <span class="s">"consistent"</span> }
+  ],</span>
+<span class="blk" data-k="src">  <span class="k">"provenance"</span>: {
+    <span class="k">"doi"</span>: <span class="s">"10.0000/demo"</span>, <span class="k">"figure"</span>: <span class="s">"Fig. 3"</span>, <span class="k">"panels"</span>: [<span class="s">"a"</span>, <span class="s">"b"</span>, <span class="s">"c"</span>, <span class="s">"d"</span>]
+  }
+<span class="p">}</span></span></code></pre>
+      <div class="code-legend">
+        <span><i class="sw id"></i>Composition &amp; synthesis</span>
+        <span><i class="sw phys"></i>Structure, bands &amp; phonons</span>
+        <span><i class="sw prop"></i>Transport curves (from figures)</span>
+        <span><i class="sw ver"></i>Physics check</span>
+        <span><i class="sw src"></i>Provenance</span>
+      </div>
+      <p class="code-note">Scroll inside the record to see every block. Illustrative record, not real data. The <code>plot_records</code> and <code>verification</code> blocks follow the TE-PlotBench output schema.</p>
+    </div></div>
+    </div>
+    <div class="oc"><div class="pipe" aria-label="From paper to database">
+    <div class="pipe-step"><span class="pk">Paper</span><b>Text, tables, figures</b></div>
+    <span class="pipe-arrow" aria-hidden="true">→</span>
+    <div class="pipe-step hot"><span class="pk">The bottleneck</span><b>Figures → numbers</b><small>tested by TE-PlotBench</small></div>
+    <span class="pipe-arrow" aria-hidden="true">→</span>
+    <div class="pipe-step"><span class="pk">Record</span><b>Sample, units, values</b></div>
+    <span class="pipe-arrow" aria-hidden="true">→</span>
+    <div class="pipe-step hot"><span class="pk">Checks</span><b><var>PF</var> = <var>S</var>²<var>σ</var>, <var>zT</var> = <var>PF</var>·<var>T</var>/<var>κ</var></b><small>tested by TE-PlotBench</small></div>
+    <span class="pipe-arrow" aria-hidden="true">→</span>
+    <div class="pipe-step"><span class="pk">Database</span><b>Screening, discovery, training</b></div>
+  </div></div>
+    <div class="oc whybox"><div class="panel">
+        <h3>Why thermoelectrics?</h3>
+        <p>The same samples appear in several panels, and their properties are linked by equations. A correct record must satisfy them, so an extraction error can be caught by checking the panels against each other.</p>
+        <div class="eq"><span><var>PF</var> = <var>S</var>²<var>σ</var></span><span><var>zT</var> = <var>PF</var>·<var>T</var> / <var>κ</var><sub>tot</sub></span></div>
+        <div class="unit-demo" aria-label="Example: a Seebeck unit slip">
+          <div class="box"><span>Axis printed in mV/K, read as μV/K</span><b class="num"><var>S</var> is 1,000× too small</b></div>
+          <span class="arrow" aria-hidden="true">→</span>
+          <div class="box bad"><span>Squared in <var>PF</var> and <var>zT</var></span><b class="num">10⁶× too small</b></div>
+        </div>
+      </div></div>
+  </section>
+<section class="block" id="bottleneck" aria-labelledby="bnT">
+    <div class="part-head">
+      <h2 id="bnT">The hard step is turning a figure into numbers.</h2>
+      <p>For every point, a model has to find the marker, match it to a sample in the legend, read both axes and convert the units. A mistake in any step can still give a smooth, believable curve. Here are three ways that happens.</p>
+    </div>
     <h3 class="q"><span>A</span>Low values crowd together. Can the model still read them?</h3>
     <div class="card">
       <h3 id="axT"></h3>
@@ -67,11 +174,12 @@
     <div class="demo">
       <div>
         <h3 id="demoTitle"></h3>
-        <p class="sub">A figure with six panels and five samples. The filled marks are what the model returned.</p>
-        <div class="demo-top"><div class="seg" id="panelSeg" role="group" aria-label="Panel"></div></div>
+        <p class="sub">The hollow markers show all 94 measurements for the five samples in each panel.</p>
+        <div class="demo-top"><div class="seg" id="panelSeg" role="group" aria-label="Panel"></div>
+          <button type="button" class="main-btn" id="reveal" aria-pressed="false">Show model readings</button>
+        </div>
         <div id="demoPlot"></div>
         <div class="legend" id="demoLegend"></div>
-        <div class="ctl"><button type="button" class="main-btn" id="reveal" aria-pressed="false">Show the real measurements</button></div>
         <p class="note" id="demoNote" aria-live="polite"></p>
       </div>
       <div>
@@ -83,12 +191,13 @@
     </div>
   </section>
   </section>
-<nav class="blog-more" aria-label="More in this series"><a class="blog-next" href="../../figures-to-data/materials-databases-and-records/"><span>Previous</span><b>Materials databases and records</b></a><a class="blog-next" href="../../figures-to-data/how-the-benchmark-is-built/"><span>Next</span><b>How the benchmark is built</b></a><a class="blog-all" href="../../figures-to-data/">Overview of the benchmark</a></nav>
+<nav class="blog-more" aria-label="More in this series"><a class="blog-next" href="../../figures-to-data/how-the-benchmark-is-built/"><span>Next</span><b>How the benchmark is built</b></a><a class="blog-all" href="../../figures-to-data/">Overview of the benchmark</a></nav>
 </div>
     </main>
     <footer class="blog-footer"><div class="blog-shell"><span>Heyang Chen</span><span><a href="../../blog/">Blog</a><a href="../../#about">About</a><a href="../../#contact">Contact</a></span></div></footer>
     <div class="tip" id="tip" role="status"></div>
-    <script src="../../assets/bench.js?v=20261230e"></script>
-    <script src="../../assets/cation.js?v=20261230e"></script>
+    <script src="../../assets/language.js?v=20261231bench2"></script>
+    <script src="../../assets/bench.js?v=20261231bench2"></script>
+    <script src="../../assets/cation.js?v=20261231bench2"></script>
   </body>
 </html>

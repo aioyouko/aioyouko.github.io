@@ -1,0 +1,656 @@
+<!doctype html>
+<!-- Built by site-source/build.py from site-source/zh/home.html. -->
+<html lang="zh-CN">
+  <head>
+    <script>
+      // Old addresses such as /#plastic-te now have their own pages.
+      (function () {
+        var moved = {
+          "plastic-te": "{{page:plastic-te/}}", "te-materials": "{{page:plastic-te/}}",
+          "plastic-te-applications": "{{page:plastic-te/thermoelectric-cooling-for-chips/}}",
+          "plastic-te-mechanics": "{{page:plastic-te/stress-strain-curves/}}", "mechanics": "{{page:plastic-te/stress-strain-curves/}}",
+          "plastic-te-flexibility": "{{page:plastic-te/flexibility-and-thickness/}}",
+          "plastic-te-ag2se": "{{page:plastic-te/ag2se-fracture-toughness/}}", "plastic-te-ag2ssete": "{{page:plastic-te/ductile-ag2ssete-thermoelectrics/}}",
+          "agent-workspace": "{{page:agent-workspace/}}", "current-work": "{{page:agent-workspace/}}"
+        };
+        var to = function () { var url = moved[location.hash.slice(1)]; if (url) location.replace(url); };
+        to();
+        addEventListener("hashchange", to);
+      })();
+    </script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Heyang Chen 的个人主页，介绍热电材料研究、材料数据分析和科研软件。"
+    />
+    <meta name="theme-color" content="#f8f3ea" />
+    <title>Heyang Chen</title>
+    {{alternates}}
+    <link rel="icon" href="{{root}}favicon.ico?v=2" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="{{root}}assets/profile/favicon-32.png?v=2" />
+    <link rel="icon" type="image/png" sizes="64x64" href="{{root}}assets/profile/favicon-64.png?v=2" />
+    <link rel="apple-touch-icon" href="{{root}}assets/profile/apple-touch-icon.png" />
+    <link rel="stylesheet" href="{{root}}assets/styles.css?v={{v}}" />
+    <link rel="stylesheet" href="{{root}}assets/plastic-te.css?v={{v}}" />
+    <link rel="stylesheet" href="{{root}}assets/te-system.css?v={{v}}" />
+    <link rel="stylesheet" href="{{root}}assets/te-dark.css?v={{v}}" />
+    <link rel="stylesheet" href="{{root}}assets/site-theme.css?v={{v}}" />
+    <link rel="stylesheet" href="{{root}}assets/cation.css?v={{v}}" />
+    <link rel="stylesheet" href="{{root}}assets/blog.css?v={{v}}" />
+  </head>
+  <body>
+    <script>try{var t=localStorage.getItem("te-theme")||localStorage.getItem("tepb-theme");if(t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches)document.body.classList.add("te-dark")}catch(e){}</script>
+    <header class="site-header" data-header>
+      <a class="brand" href="#home" aria-label="Heyang Chen 的主页" data-view-link="home">
+        <span class="brand-mark" aria-hidden="true"><img src="{{root}}assets/profile/cat-avatar-popout.png" alt="" width="36" height="48" decoding="async" /></span>
+        <span>Heyang Chen</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航" data-nav>
+        <a href="#home" data-view-link="home">首页</a>
+        <a href="{{page:blog/}}">博客</a>
+        <a href="#about" data-view-link="about">关于我</a>
+        <a href="#contact" data-view-link="contact">联系</a>
+      </nav>
+      <div class="header-tools">
+        {{language}}
+        <button class="theme-toggle" type="button" aria-label="深色模式" aria-pressed="false" title="切换至深色模式" data-theme-toggle>
+          <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.75a7.25 7.25 0 0 0 0 14.5z" fill="currentColor"/></svg>
+        </button>
+        <button class="nav-toggle" type="button" aria-label="展开或收起导航" aria-expanded="false" data-nav-toggle>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="page-view pt-page home-view is-active" id="home" data-view="home" aria-labelledby="hero-title">
+        <div class="blog-shell">
+          <header class="blog-mast">
+            <img src="{{root}}assets/profile/heyang-chen-portrait.jpg" alt="站在校园建筑前的 Heyang Chen" width="1000" height="1250" decoding="async" />
+            <div>
+              <h1 id="hero-title">Heyang Chen</h1>
+              <p class="blog-dek">可弯折的热电半导体，<em>可信的材料数据。</em></p>
+            </div>
+            <div class="blog-bio">
+              <p>我研究半导体的结构、输运与力学性能，也用 AI 智能体核查、比较和复用材料数据。</p>
+              <p>南洋理工大学研究员，美国西北大学 Kanatzidis 课题组访问博士后。</p>
+              <p class="blog-links"><a href="#about" data-view-link="about">关于我</a><a href="{{root}}assets/cv/Heyang_Chen_CV.pdf" target="_blank" rel="noopener">简历（PDF）</a><a href="#contact" data-view-link="contact">联系</a></p>
+            </div>
+          </header>
+
+          <section class="blog-block blog-home" aria-labelledby="blog-h">
+            <header><h2 id="blog-h">博客</h2><p>三个专题，{{count}} 篇文章。</p><a class="blog-all" href="{{page:blog/}}">全部文章</a></header>
+            <div class="blog-cols">{{sections}}</div>
+          </section>
+
+          <section class="blog-block blog-else" aria-labelledby="else-h">
+            <header><h2 id="else-h">更多</h2></header>
+            <div class="blog-cards">
+              <a class="blog-card is-photo" href="#about" data-view-link="about"><img src="{{root}}assets/astro/andromeda-m31.jpg" width="640" height="360" alt="我拍摄的仙女座星系（M31）" loading="lazy" /><b>星空摄影</b><span>九张深空照片和拍摄笔记。</span></a>
+              <div class="blog-card is-text"><b>Kanatzidis 课题组网站预览</b><span>介绍课题组的研究、成员、论文与动态，欢迎提出建议。</span><p class="blog-links"><a href="{{page:kanatzidis-demo/}}">预览网站</a><a href="mailto:heyang.chen@northwestern.edu?subject=Kanatzidis%20website%20demo%20feedback">反馈建议</a></p></div>
+              <div class="blog-card is-text"><b>联系我</b><span>欢迎来信。代码、笔记和项目进展见 GitHub。</span><p class="blog-links"><a href="mailto:heyang.chen@northwestern.edu">heyang.chen@northwestern.edu</a><a href="https://github.com/aioyouko">github.com/aioyouko</a></p></div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section class="page-view" id="about" data-view="about" hidden aria-labelledby="about-title">
+        <div class="page-shell">
+          <a class="back-link" href="#home" data-view-link="home">&larr; 首页</a>
+          <div class="profile-layout about-intro">
+            <div class="profile-copy">
+              <p class="section-kicker hero-kicker">Heyang Chen</p>
+              <h2 id="about-title" class="hero-title">关于我</h2>
+              <p class="hero-lede">我的研究涉及<em>材料合成、输运物理和力学性能。</em></p>
+              <p class="hero-intro">我在南洋理工大学任研究员，同时在美国西北大学做访问博士后。</p>
+              <p class="hero-intro">
+                我研究高熵热电材料、塑性无机半导体和柔性器件。我还开发了 <a class="profile-inline-link" href="{{page:agent-workspace/}}">TEDEX</a>，用命令行工具和 AI 智能体管理实验数据、拟合输运模型、绘制科研图表和筛选材料。
+              </p>
+              <div class="profile-links" aria-label="简历与学术主页">
+                <a href="{{root}}assets/cv/Heyang_Chen_CV.pdf" target="_blank" rel="noopener">简历（PDF） <span aria-hidden="true">&nearr;</span></a>
+                <a href="https://scholar.google.com/citations?user=YEV-WyIAAAAJ&amp;hl=en" target="_blank" rel="noopener">谷歌学术 <span aria-hidden="true">&nearr;</span></a>
+                <a href="https://orcid.org/0009-0004-5136-6317" target="_blank" rel="noopener">ORCID <span aria-hidden="true">&nearr;</span></a>
+              </div>
+            </div>
+          </div>
+
+          <nav class="page-contents" data-cols="3" aria-label="关于我页面目录"><a href="#about" data-te-jump="about-experience"><span>01</span> 工作经历</a><a href="#about" data-te-jump="about-education"><span>02</span> 教育经历</a><a href="#about" data-te-jump="about-personal"><span>03</span> 实验室之外</a></nav>
+
+          <div class="about-background">
+            <section class="career-section" id="about-experience" aria-labelledby="experience-title">
+              <div class="career-heading">
+                <p class="section-kicker">科研岗位</p>
+                <h3 id="experience-title">工作经历</h3>
+              </div>
+              <ol class="career-list">
+                <li class="career-entry">
+                  <p class="career-date"><time datetime="2025-11">2025 年 11 月</time> &ndash; 至今</p>
+                  <div class="career-details">
+                    <h4>美国西北大学</h4>
+                    <p class="career-role">化学系 &middot; 访问博士后</p>
+                    <p class="career-location">美国伊利诺伊州埃文斯顿</p>
+                    <p class="career-advisors">合作导师 Mercouri G. Kanatzidis 教授</p>
+                    <p class="career-summary">
+                      探索低热导率的新型硫属化合物和高熵热电材料，用 TEDEX 分析数据、用 AI 辅助筛选材料。
+                    </p>
+                    <div class="career-links" aria-label="美国西北大学的研究">
+                      <a href="{{page:agent-workspace/}}">智能体工作区 <span aria-hidden="true">&rarr;</span></a>
+                    </div>
+                  </div>
+                </li>
+                <li class="career-entry">
+                  <p class="career-date"><time datetime="2025-05">2025 年 5 月</time> &ndash; 至今</p>
+                  <div class="career-details">
+                    <h4>南洋理工大学</h4>
+                    <p class="career-role">材料科学与工程学院 &middot; 研究员</p>
+                    <p class="career-location">新加坡</p>
+                    <p class="career-advisors">合作导师 Qingyu Yan 教授</p>
+                    <p class="career-summary">研究热电材料及其电、热输运性能。</p>
+                  </div>
+                </li>
+              </ol>
+            </section>
+
+            <section class="career-section" id="about-education" aria-labelledby="education-title">
+              <div class="career-heading">
+                <p class="section-kicker">学术背景</p>
+                <h3 id="education-title">教育经历</h3>
+              </div>
+              <ol class="career-list">
+                <li class="career-entry">
+                  <p class="career-date"><time datetime="2019-09">2019 年 9 月</time> &ndash; <time datetime="2025-03">2025 年 3 月</time></p>
+                  <div class="career-details">
+                    <h4>上海交通大学</h4>
+                    <p class="career-role">材料科学与工程博士</p>
+                    <p class="career-location">中国上海</p>
+                    <p class="career-advisors">导师 Xun Shi 教授、Tian-Ran Wei 教授</p>
+                    <p class="career-summary">
+                      研究银硫属化合物、范德华材料等无机半导体的热电输运与塑性，探索其在柔性热电器件、可穿戴电子设备和传感器中的应用。
+                    </p>
+                    <div class="career-links" aria-label="博士研究方向">
+                      <a href="{{page:plastic-te/}}">塑性热电材料 <span aria-hidden="true">&rarr;</span></a>
+                    </div>
+                  </div>
+                </li>
+                <li class="career-entry">
+                  <p class="career-date"><time datetime="2015-09">2015 年 9 月</time> &ndash; <time datetime="2019-06">2019 年 6 月</time></p>
+                  <div class="career-details">
+                    <h4>上海交通大学</h4>
+                    <p class="career-role">材料科学与工程学士</p>
+                    <p class="career-location">中国上海</p>
+                  </div>
+                </li>
+              </ol>
+            </section>
+          </div>
+
+          <section class="personal-pages" id="about-personal" aria-labelledby="personal-pages-title">
+            <div class="personal-pages-heading">
+              <div>
+                <p class="section-kicker">科研之外</p>
+                <h3 id="personal-pages-title">生活随记</h3>
+              </div>
+              <p>
+                我喜欢拍星空，也喜欢用照片记下日常。
+              </p>
+            </div>
+
+            <div class="personal-topic-row" role="tablist" aria-label="生活随记分类">
+              <button
+                class="personal-topic is-active"
+                type="button"
+                role="tab"
+                aria-selected="true"
+                aria-controls="astro-gallery-panel"
+                data-personal-tab="astro-gallery-panel"
+              >
+                <span>天文</span>
+                <small>深空摄影</small>
+              </button>
+              <button
+                class="personal-topic"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                aria-controls="pet-notes"
+                data-personal-tab="pet-notes"
+              >
+                <span>宠物</span>
+                <small>安静时刻</small>
+              </button>
+              <button
+                class="personal-topic"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                aria-controls="bird-notes"
+                data-personal-tab="bird-notes"
+              >
+                <span>观鸟</span>
+                <small>野外见闻</small>
+              </button>
+              <button
+                class="personal-topic"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                aria-controls="running-notes"
+                data-personal-tab="running-notes"
+              >
+                <span>跑步</span>
+                <small>路线与比赛</small>
+              </button>
+            </div>
+
+            <section
+              class="personal-page is-active"
+              id="astro-gallery-panel"
+              role="tabpanel"
+              aria-labelledby="gallery-title"
+              data-personal-panel
+            >
+              <div class="personal-page-header">
+                <div>
+                  <p class="section-kicker">天文摄影</p>
+                  <h3 id="gallery-title">深空相册</h3>
+                </div>
+                <p>
+                  这些是我拍摄的星云和银河。距离为估算值，同一张广角照片里的天体可能相距很远。
+                </p>
+              </div>
+
+              <div class="astro-gallery" aria-label="深空摄影相册">
+              <figure>
+                <a class="astro-image-link" href="{{root}}assets/astro/andromeda-m31.jpg" target="_blank" rel="noopener">
+                  <img
+                    class="astro-crop-center"
+                    src="{{root}}assets/astro/andromeda-m31.jpg"
+                    alt="M31 仙女座星系"
+                    decoding="async"
+                  />
+                </a>
+                <figcaption>
+                  <h4>M31 | 仙女座星系</h4>
+                  <p>
+                    离银河系最近的大型旋涡星系，在足够暗的地方肉眼可见。
+                  </p>
+                  <dl class="astro-facts">
+                    <div>
+                      <dt>类型</dt>
+                      <dd>旋涡星系</dd>
+                    </div>
+                    <div>
+                      <dt>星座</dt>
+                      <dd>仙女座</dd>
+                    </div>
+                    <div>
+                      <dt>距离</dt>
+                      <dd>约 250 万光年</dd>
+                    </div>
+                  </dl>
+                </figcaption>
+              </figure>
+
+              <figure>
+                <a class="astro-image-link" href="{{root}}assets/astro/veil-nebula-east-west.jpg" target="_blank" rel="noopener">
+                  <img
+                    class="astro-crop-center"
+                    src="{{root}}assets/astro/veil-nebula-east-west.jpg"
+                    alt="面纱星云东、西两侧"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </a>
+                <figcaption>
+                  <h4>面纱星云 | 天鹅座环</h4>
+                  <p>
+                    古老的恒星爆炸留下丝网状的激波前沿，横跨天鹅座大片天区。
+                  </p>
+                  <dl class="astro-facts">
+                    <div>
+                      <dt>类型</dt>
+                      <dd>超新星遗迹</dd>
+                    </div>
+                    <div>
+                      <dt>星座</dt>
+                      <dd>天鹅座</dd>
+                    </div>
+                    <div>
+                      <dt>距离</dt>
+                      <dd>约 2,100 光年</dd>
+                    </div>
+                  </dl>
+                </figcaption>
+              </figure>
+
+              <figure>
+                <a class="astro-image-link" href="{{root}}assets/astro/eagle-nebula-m16.jpg" target="_blank" rel="noopener">
+                  <img
+                    class="astro-crop-center"
+                    src="{{root}}assets/astro/eagle-nebula-m16.jpg"
+                    alt="M16 鹰状星云"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </a>
+                <figcaption>
+                  <h4>M16 | 鹰状星云</h4>
+                  <p>
+                    这片恒星形成区里有著名的“创生之柱”。
+                  </p>
+                  <dl class="astro-facts">
+                    <div>
+                      <dt>类型</dt>
+                      <dd>发射星云</dd>
+                    </div>
+                    <div>
+                      <dt>星座</dt>
+                      <dd>巨蛇座</dd>
+                    </div>
+                    <div>
+                      <dt>距离</dt>
+                      <dd>约 7,000 光年</dd>
+                    </div>
+                  </dl>
+                </figcaption>
+              </figure>
+
+              <figure>
+                <a class="astro-image-link" href="{{root}}assets/astro/jellyfish-nebula-ic443.jpg" target="_blank" rel="noopener">
+                  <img
+                    class="astro-crop-center"
+                    src="{{root}}assets/astro/jellyfish-nebula-ic443.jpg"
+                    alt="IC 443 水母星云"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </a>
+                <figcaption>
+                  <h4>IC 443 | 水母星云</h4>
+                  <p>
+                    超新星爆炸的冲击波正在撞击周围的气体云。
+                  </p>
+                  <dl class="astro-facts">
+                    <div>
+                      <dt>类型</dt>
+                      <dd>超新星遗迹</dd>
+                    </div>
+                    <div>
+                      <dt>星座</dt>
+                      <dd>双子座</dd>
+                    </div>
+                    <div>
+                      <dt>距离</dt>
+                      <dd>约 5,000 光年</dd>
+                    </div>
+                  </dl>
+                </figcaption>
+              </figure>
+
+              <figure>
+                <a class="astro-image-link" href="{{root}}assets/astro/north-america-nebula-ngc7000.jpg" target="_blank" rel="noopener">
+                  <img
+                    class="astro-crop-center"
+                    src="{{root}}assets/astro/north-america-nebula-ngc7000.jpg"
+                    alt="NGC 7000 北美洲星云"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </a>
+                <figcaption>
+                  <h4>NGC 7000 | 北美洲星云</h4>
+                  <p>
+                    天津四附近，发光的氢气与暗尘带勾勒出这片广阔的电离氢区。
+                  </p>
+                  <dl class="astro-facts">
+                    <div>
+                      <dt>类型</dt>
+                      <dd>发射星云</dd>
+                    </div>
+                    <div>
+                      <dt>星座</dt>
+                      <dd>天鹅座</dd>
+                    </div>
+                    <div>
+                      <dt>距离</dt>
+                      <dd>约 2,000 光年</dd>
+                    </div>
+                  </dl>
+                </figcaption>
+              </figure>
+
+              <figure>
+                <a class="astro-image-link" href="{{root}}assets/astro/rosette-nebula-ngc2237.jpg" target="_blank" rel="noopener">
+                  <img
+                    class="astro-crop-center"
+                    src="{{root}}assets/astro/rosette-nebula-ngc2237.jpg"
+                    alt="玫瑰星云"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </a>
+                <figcaption>
+                  <h4>NGC 2237 | 玫瑰星云</h4>
+                  <p>
+                    中央的年轻星团在气体中吹出空腔，形成环状的恒星摇篮。
+                  </p>
+                  <dl class="astro-facts">
+                    <div>
+                      <dt>类型</dt>
+                      <dd>电离氢区</dd>
+                    </div>
+                    <div>
+                      <dt>星座</dt>
+                      <dd>麒麟座</dd>
+                    </div>
+                    <div>
+                      <dt>距离</dt>
+                      <dd>约 5,000 光年</dd>
+                    </div>
+                  </dl>
+                </figcaption>
+              </figure>
+
+              <figure>
+                <a class="astro-image-link" href="{{root}}assets/astro/california-nebula-ngc1499.jpg" target="_blank" rel="noopener">
+                  <img
+                    class="astro-crop-center"
+                    src="{{root}}assets/astro/california-nebula-ngc1499.jpg"
+                    alt="NGC 1499 加利福尼亚星云"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </a>
+                <figcaption>
+                  <h4>NGC 1499 | 加利福尼亚星云</h4>
+                  <p>
+                    附近的高温恒星电离了这片狭长而暗淡的气体云。
+                  </p>
+                  <dl class="astro-facts">
+                    <div>
+                      <dt>类型</dt>
+                      <dd>发射星云</dd>
+                    </div>
+                    <div>
+                      <dt>星座</dt>
+                      <dd>英仙座</dd>
+                    </div>
+                    <div>
+                      <dt>距离</dt>
+                      <dd>约 1,800 光年</dd>
+                    </div>
+                  </dl>
+                </figcaption>
+              </figure>
+
+              <figure>
+                <a class="astro-image-link" href="{{root}}assets/astro/cygnus-milky-way-widefield.jpg" target="_blank" rel="noopener">
+                  <img
+                    class="astro-crop-center"
+                    src="{{root}}assets/astro/cygnus-milky-way-widefield.jpg"
+                    alt="天鹅座方向的银河广域照片"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </a>
+                <figcaption>
+                  <h4>天鹅座银河广域图</h4>
+                  <p>
+                    夏季银河中，明亮的恒星、暗尘带和层叠的氢发射区交织在一起。
+                  </p>
+                  <dl class="astro-facts">
+                    <div>
+                      <dt>类型</dt>
+                      <dd>银河星野</dd>
+                    </div>
+                    <div>
+                      <dt>星座</dt>
+                      <dd>天鹅座</dd>
+                    </div>
+                    <div>
+                      <dt>距离</dt>
+                      <dd>远近不一</dd>
+                    </div>
+                  </dl>
+                </figcaption>
+              </figure>
+
+              <figure>
+                <a class="astro-image-link" href="{{root}}assets/astro/lagoon-trifid-nebulae.jpg" target="_blank" rel="noopener">
+                  <img
+                    class="astro-crop-lower"
+                    src="{{root}}assets/astro/lagoon-trifid-nebulae.jpg"
+                    alt="礁湖星云与三叶星云"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </a>
+                <figcaption>
+                  <h4>M8 + M20 | 礁湖星云与三叶星云</h4>
+                  <p>
+                    人马座的两片星云同框，可见发光的恒星形成区、蓝色反射光和暗尘带。
+                  </p>
+                  <dl class="astro-facts">
+                    <div>
+                      <dt>类型</dt>
+                      <dd>发射星云与反射星云</dd>
+                    </div>
+                    <div>
+                      <dt>星座</dt>
+                      <dd>人马座</dd>
+                    </div>
+                    <div>
+                      <dt>距离</dt>
+                      <dd>约 5,000 光年</dd>
+                    </div>
+                  </dl>
+                </figcaption>
+              </figure>
+              </div>
+            </section>
+
+            <section class="personal-page personal-note-page" id="pet-notes" role="tabpanel" hidden data-personal-panel>
+              <div class="personal-page-header">
+                <div>
+                  <p class="section-kicker">宠物</p>
+                  <h3>宠物随记</h3>
+                </div>
+                <p>照片和随记待更新。</p>
+              </div>
+            </section>
+
+            <section class="personal-page personal-note-page" id="bird-notes" role="tabpanel" hidden data-personal-panel>
+              <div class="personal-page-header">
+                <div>
+                  <p class="section-kicker">观鸟</p>
+                  <h3>观鸟笔记</h3>
+                </div>
+                <p>野外照片和记录待更新。</p>
+              </div>
+            </section>
+
+            <section class="personal-page personal-note-page" id="running-notes" role="tabpanel" hidden data-personal-panel>
+              <div class="personal-page-header">
+                <div>
+                  <p class="section-kicker">跑步</p>
+                  <h3>跑步日记</h3>
+                </div>
+                <p>训练和比赛记录待更新。</p>
+              </div>
+            </section>
+          </section>
+        </div>
+      </section>
+
+      <section class="page-view" id="contact" data-view="contact" hidden aria-labelledby="contact-title">
+        <div class="page-shell contact-shell">
+          <a class="back-link" href="#home" data-view-link="home">&larr; 首页</a>
+          <div class="contact-panel">
+            <div>
+              <p class="section-kicker hero-kicker">联系</p>
+              <h2 id="contact-title" class="hero-title">联系我</h2>
+              <p class="hero-lede"><em>欢迎给我发邮件。</em></p>
+              <p class="hero-intro">代码、笔记和项目进展见 GitHub。</p>
+            </div>
+            <div class="contact-links" aria-label="联系方式">
+              <a href="mailto:heyang.chen@northwestern.edu">heyang.chen@northwestern.edu</a>
+              <a href="mailto:heyang.chen@ntu.edu.sg">heyang.chen@ntu.edu.sg</a>
+              <a href="mailto:aioyouko@gmail.com">aioyouko@gmail.com</a>
+              <a href="https://github.com/aioyouko">github.com/aioyouko</a>
+            </div>
+          </div>
+
+          <section class="affiliation-section" aria-labelledby="research-homes-title">
+            <div class="affiliation-heading">
+              <p class="section-kicker">科研团队</p>
+              <h3 id="research-homes-title">我所在的课题组</h3>
+            </div>
+            <div class="affiliation-grid">
+              <a
+                class="affiliation-card"
+                href="https://chemgroups.northwestern.edu/kanatzidis/index.html"
+                target="_blank"
+                rel="noopener"
+              >
+                <span class="affiliation-logo-wrap">
+                  <img src="{{root}}assets/contact/kanatzidis-logo.png" alt="Kanatzidis 课题组标志" />
+                </span>
+                <span class="affiliation-copy">
+                  <span class="meta">美国西北大学</span>
+                  <strong>Kanatzidis 课题组</strong>
+                  <span>固态化学、硫属化合物和热电材料。</span>
+                </span>
+              </a>
+              <a
+                class="affiliation-card"
+                href="https://personal.ntu.edu.sg/alexyan/"
+                target="_blank"
+                rel="noopener"
+              >
+                <span class="affiliation-logo-wrap">
+                  <img src="{{root}}assets/contact/ntu-logo.svg" alt="南洋理工大学标志" />
+                </span>
+                <span class="affiliation-copy">
+                  <span class="meta">南洋理工大学</span>
+                  <strong>Alex Yan 课题组</strong>
+                  <span>热电等能源功能材料。</span>
+                </span>
+              </a>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <footer class="blog-footer"><div class="blog-shell"><span>Heyang Chen</span><span><a href="{{page:blog/}}">博客</a><a href="#about" data-view-link="about">关于我</a><a href="#contact" data-view-link="contact">联系</a></span></div></footer>
+
+    <script src="{{root}}assets/language.js?v={{v}}"></script>
+    <script src="{{root}}assets/main.js?v={{v}}"></script>
+    <script src="{{root}}assets/te-materials.js?v={{v}}"></script>
+    <script src="{{root}}assets/te-theme.js?v={{v}}"></script>
+    <script src="{{root}}assets/te-illustrations.js?v={{v}}"></script>
+    <script src="{{root}}assets/cation.js?v={{v}}"></script>
+  </body>
+</html>

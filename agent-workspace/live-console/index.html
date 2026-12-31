@@ -4,18 +4,21 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Real TEDEX runs replayed in the page, as typed commands or as requests to an agent." />
-    <title>The live console | Heyang Chen</title>
+    <meta name="description" content="Replay a command or an agent request in the live console, then set up your own project folder." />
+    <title>Getting started with TEDEX | Heyang Chen</title>
     <link rel="canonical" href="https://aioyouko.github.io/agent-workspace/live-console/" />
+    <link rel="alternate" hreflang="en" href="https://aioyouko.github.io/agent-workspace/live-console/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://aioyouko.github.io/zh/agent-workspace/live-console/" />
     <link rel="icon" href="../../favicon.ico?v=2" sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href="../../assets/profile/favicon-32.png?v=2" />
     <link rel="apple-touch-icon" href="../../assets/profile/apple-touch-icon.png" />
-    <link rel="stylesheet" href="../../assets/styles.css?v=20261230e" />
-    <link rel="stylesheet" href="../../assets/te-dark.css?v=20261230e" />
-    <link rel="stylesheet" href="../../assets/site-theme.css?v=20261230e" />
-    <link rel="stylesheet" href="../../assets/workspace.css?v=20261230e" />
-    <link rel="stylesheet" href="../../assets/cation.css?v=20261230e" />
-    <link rel="stylesheet" href="../../assets/blog.css?v=20261230e" />
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261231bench2" />
+    <link rel="stylesheet" href="../../assets/te-dark.css?v=20261231bench2" />
+    <link rel="stylesheet" href="../../assets/site-theme.css?v=20261231bench2" />
+    <link rel="stylesheet" href="../../assets/workspace-colors.css?v=20261231bench2" />
+    <link rel="stylesheet" href="../../assets/workspace.css?v=20261231bench2" />
+    <link rel="stylesheet" href="../../assets/cation.css?v=20261231bench2" />
+    <link rel="stylesheet" href="../../assets/blog.css?v=20261231bench2" />
   </head>
   <body class="">
     <script>try{var t=localStorage.getItem("te-theme")||localStorage.getItem("tepb-theme");if(t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches)document.body.classList.add("te-dark")}catch(e){}</script>
@@ -29,19 +32,20 @@
         <a href="../../#contact">Contact</a>
       </nav>
       <div class="header-tools">
+        <a class="language-switch" href="../../zh/agent-workspace/live-console/" lang="zh-CN" hreflang="zh-CN">中文</a>
         <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode" data-theme-toggle><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.75a7.25 7.25 0 0 0 0 14.5z" fill="currentColor"/></svg></button>
         <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" data-nav-toggle><span></span><span></span></button>
       </div>
     </header>
     <main id="main">
-<article class="page-view ws-page is-active" id="agent-workspace" data-gallery-url="../../agent-workspace/figure-gallery/" data-skills-url="../../agent-workspace/five-agent-skills/" data-console-url="../../agent-workspace/live-console/"><div class="page-shell ws-shell blog-article">
+<article class="page-view ws-page is-active" id="agent-workspace" data-gallery-url="../../agent-workspace/eight-worked-cases/#ws-gallery" data-skills-url="../../agent-workspace/five-agent-skills/" data-console-url="../../agent-workspace/live-console/"><div class="page-shell ws-shell blog-article">
 <header class="blog-head">
   <p class="blog-crumb"><a href="../../blog/">Blog</a><span aria-hidden="true">/</span><a href="../../agent-workspace/">Agent Workspace</a><span aria-hidden="true">/</span>Getting started</p>
-  <h1>The live console</h1>
-  <p class="blog-dek">Real TEDEX runs replayed in the page, as typed commands or as requests to an agent.</p>
-  <p class="blog-meta">Interactive · 2 min read · Updated November 2026</p>
-</header>
-<p class="blog-intro">Instrument exports and literature tables go in. Publication figures, XRD refinements and phonon and band-transport fits come out, each with the CSV and JSON behind it. An AI coding agent drives the same commands through five skills, and when a physical constant is missing it stops and asks instead of guessing.</p>
+  <h1>Getting started with TEDEX</h1>
+  <p class="blog-dek">Replay a command or an agent request in the live console, then set up your own project folder.</p>
+  <p class="blog-meta">Interactive · 3 min read · Updated November 2026</p>
+<nav class="blog-links blog-jumps" aria-label="On this page"><a href="#ws-console">Live console</a><a href="#ws-modes">Installation and folders</a></nav></header>
+<p class="blog-intro">The console replays real TEDEX runs on public data. Try the same task in both modes to see how an agent chooses a command and when it asks for a missing value.</p>
 <div class="ws-console" id="ws-console" data-ws-console data-mode="cli" aria-label="Interactive demo: commands or agent requests, and the files they produce">
             <div class="ws-modebar">
               <div class="ws-mode" role="group" aria-label="Console mode" data-ws-mode>
@@ -79,6 +83,90 @@
               <div><dt>Agent skills</dt><dd>5, loaded on demand</dd></div>
               <div><dt>Tests</dt><dd>102 across 20 suites</dd></div>
             </dl>
+<section class="ws-section ws-modes" id="ws-modes" aria-labelledby="ws-modes-title">
+            <header class="ws-section-head">
+              <h2 id="ws-modes-title">Installation and project folders</h2>
+              <p>TEDEX 1.5 separates the software layer (the <code>te</code> command, the <code>te_analysis</code> package and five agent skills) from the folders where measurements live. Open the repository itself, or point the installed engine at any research folder.</p>
+            </header>
+            <div class="ws-mode-grid">
+              <article class="ws-mode-card is-rec">
+                <header><span class="ws-db-tag is-core">Mode B · recommended</span><h4>Plugin + clean data folder</h4></header>
+                <p>Install the engine and link the plugin once. Each project folder then holds only its configuration, data and outputs: no Python files and no copies of the skills.</p>
+                <pre class="ws-tree" aria-label="A Mode B project folder"><b>CuInTe2_Project/</b>
+├── configs/workspace.json   <em>written by te init</em>
+├── data/
+│   ├── raw/&lt;system&gt;/&lt;batch_id&gt;/
+│   ├── processed/
+│   └── metadata/            <em>lab_metadata.md · samples.json</em>
+└── outputs/
+    └── figures/  models/  reports/</pre>
+                <ol class="ws-mode-steps"><li><code>pip install -e .</code></li><li>link <code>plugin/tedex</code></li><li><code>te init</code></li></ol>
+              </article>
+              <article class="ws-mode-card">
+                <header><span class="ws-db-tag">Mode A</span><h4>All-in-one repository</h4></header>
+                <p>Open the TEDEX repository in Claude Code, Codex, Cursor or Antigravity. The agent reads <code>AGENTS.md</code> and finds the same five skills under <code>.agents/skills/</code>.</p>
+                <pre class="ws-tree" aria-label="The TEDEX repository"><b>tedex/</b>
+├── AGENTS.md · CLAUDE.md    <em>harness rules</em>
+├── .agents/skills/          <em>5 skills</em>
+├── plugin/tedex/            <em>the Mode B bundle</em>
+├── te_analysis/             <em>the installable package</em>
+├── configs/  data/demo/  showcase/
+└── tests/                   <em>102 tests</em></pre>
+                <ol class="ws-mode-steps"><li>clone</li><li><code>pip install -e .</code></li><li>open the folder in an agent</li></ol>
+              </article>
+            </div>
+            <div class="ws-init-layout">
+              <ol class="ws-ag-rules ws-init-steps">
+                <li>
+                  <h4>Check before touching anything</h4>
+                  <p><code>te init --check</code> exits <code>0</code> in a configured folder. In a new one it exits <code>2</code> and prints what to confirm: folder locations, subfolder grouping, a batch prefix, instruments and units.</p>
+                </li>
+                <li>
+                  <h4>Confirm, then write once</h4>
+                  <p><code>te init --yes</code> writes <code>configs/workspace.json</code>, creates the folders and starts empty <code>batches.json</code>, <code>samples.json</code> and <code>lab_metadata.md</code> ledgers.</p>
+                </li>
+                <li>
+                  <h4>Every command reads it</h4>
+                  <p>Paths, grouping (<code>by_batch</code>, <code>by_system_batch</code>, <code>by_project</code>) and units resolve through <code>te_analysis/paths.py</code>. Pass <code>-w &lt;dir&gt;</code> to run any command against another folder.</p>
+                </li>
+              </ol>
+              <div class="ws-ag-panel">
+                <div class="ws-code-window">
+                  <pre class="ws-code ws-code-static" data-lang="sh" data-hl="2,7-8"><code>$ te init --check
+TEDEX Workspace Status: UNINITIALIZED (using fallback defaults)
+  Grouping mode  : by_batch (prefix=none)
+  - raw          : data\raw
+  - metadata     : data\metadata
+  - figures      : outputs\figures
+Workspace is not initialized yet (missing configs/workspace.json).
+Confirm the following items with the user before running `te init --yes ...`:
+  1. Directory locations (press Enter / accept defaults or point to custom paths)
+  2. Subfolder grouping strategy (--grouping)
+  3. Sample/batch prefix (--batch-prefix, e.g. 'TE', 'SNSE', or empty '' for free naming)
+  4. Instrument &amp; unit conventions
+$ echo $?
+2</code></pre>
+                </div>
+                <div class="ws-code-window">
+                  <pre class="ws-code ws-code-static" data-lang="json" data-file="configs/workspace.json" data-hl="4-5,8-9"><code>{
+  "schema_version": "tedex-workspace/v1",
+  "project": {
+    "name": "CuInTe2 Doping Study",
+    "grouping_mode": "by_system_batch",
+    "raw_dir_pattern": "{system}/{batch_id}"
+  },
+  "paths": {
+    "raw": "data/raw",
+    "metadata": "data/metadata",
+    "figures": "outputs/figures",
+    "models": "outputs/models"
+  }
+}</code></pre>
+                </div>
+                <p class="ws-code-note">Real output from a scratch folder, trimmed and with absolute paths shortened. Below it, the start of the <code>configs/workspace.json</code> that <code>te init --yes --grouping by_system_batch</code> wrote.</p>
+              </div>
+            </div>
+          </section>
 <section class="reference-panel" id="workspace-references" aria-labelledby="workspace-references-title">
             <h3 id="workspace-references-title">References</h3>
             <ol class="reference-list">
@@ -124,15 +212,16 @@
               </li>
             </ol>
           </section>
-<nav class="blog-more" aria-label="More in this series"><a class="blog-next" href="../../agent-workspace/installation-and-project-folders/"><span>Next</span><b>Installation and project folders</b></a><a class="blog-all" href="../../agent-workspace/">Overview of the Agent Workspace</a></nav>
+<nav class="blog-more" aria-label="More in this series"><a class="blog-next" href="../../agent-workspace/five-agent-skills/"><span>Next</span><b>The five agent skills</b></a><a class="blog-all" href="../../agent-workspace/">Overview of the Agent Workspace</a></nav>
 </div></article>
     </main>
     <footer class="blog-footer"><div class="blog-shell"><span>Heyang Chen</span><span><a href="../../blog/">Blog</a><a href="../../#about">About</a><a href="../../#contact">Contact</a></span></div></footer>
-    <script src="../../assets/blog.js?v=20261230e"></script>
-    <script src="../../assets/lab-cat.js?v=20261230e"></script>
-    <script src="../../assets/workspace.js?v=20261230e"></script>
-    <script src="../../assets/te-materials.js?v=20261230e"></script>
-    <script src="../../assets/te-theme.js?v=20261230e"></script>
-    <script src="../../assets/cation.js?v=20261230e"></script>
+    <script src="../../assets/language.js?v=20261231bench2"></script>
+    <script src="../../assets/blog.js?v=20261231bench2"></script>
+    <script src="../../assets/lab-cat.js?v=20261231bench2"></script>
+    <script src="../../assets/workspace.js?v=20261231bench2"></script>
+    <script src="../../assets/te-materials.js?v=20261231bench2"></script>
+    <script src="../../assets/te-theme.js?v=20261231bench2"></script>
+    <script src="../../assets/cation.js?v=20261231bench2"></script>
   </body>
 </html>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="115" viewBox="0 0 280 115" role="img" aria-labelledby="curved-solar-title curved-solar-desc">
+  <title id="curved-solar-title">Solar cells on a curved support</title>
+  <desc id="curved-solar-desc">A thin photovoltaic sheet bends to match a curved support. The grid of cells and the conducting lines follow its arch.</desc>
+  <style>
+    :root{--paper:#F1F5F8;--ink:#203951;--muted:#536C82;--blue:#477DBD;--red:#DC655D;--teal:#18847E;--gold:#EDAE4B;--pale:#CEE0F3;--soft:#BDE5D9;--pink:#F7D5D0;--white:#FFFFFF;--navy:#1B3551;--hot:#AD433D;--cold:#2B5E9F;--deep:#086862}
+    @media (prefers-color-scheme:dark){:root{--paper:#1E273D;--ink:#DFE9FB;--muted:#A9BBD7;--blue:#8AB8F3;--red:#F58C88;--teal:#74CFBF;--gold:#F5C67B;--pale:#31496D;--soft:#244D50;--pink:#623A4C;--white:#FFFFFF;--navy:#192C46;--hot:#FFAAA4;--cold:#A9D2FF;--deep:#8BE3CF}}
+  </style>
+  <rect width="280" height="115" fill="var(--paper)"/>
+  <g transform="translate(244 27)">
+    <circle r="12" fill="var(--gold)"/>
+    <path d="M0-22V-17M0 17V22M-22 0H-17M17 0H22M-16-16L-12-12M16 16L12 12M16-16L12-12M-16 16L-12 12" stroke="var(--gold)" stroke-linecap="round" stroke-width="3"/>
+  </g>
+  <g stroke-linejoin="round">
+    <path d="M18 93Q122 -1 226 93L246 63V74L226 104Q122 10 18 104Z" fill="var(--soft)" stroke="var(--teal)" stroke-width="2"/>
+    <path d="M226 93L246 63V74L226 104Z" fill="var(--teal)"/>
+    <path d="M38 63Q142 -31 246 63L226 93Q122 -1 18 93Z" fill="var(--blue)" stroke="var(--blue)" stroke-width="2"/>
+    <!-- The front and back curves are translations of the same parabola. -->
+    <g fill="none" stroke="var(--paper)">
+      <path d="M34.7 68Q138.7 -26 242.7 68M31.3 73Q135.3 -21 239.3 73M24.7 83Q128.7 -11 232.7 83M21.3 88Q125.3 -6 229.3 88" stroke-width="1.2" opacity=".55"/>
+      <path d="M28 78Q132 -16 236 78M64 42.44L44 72.44M90 27.75L70 57.75M116 18.94L96 48.94M142 16L122 46M168 18.94L148 48.94M194 27.75L174 57.75M220 42.44L200 72.44" stroke-width="2.1"/>
+    </g>
+  </g>
+</svg>

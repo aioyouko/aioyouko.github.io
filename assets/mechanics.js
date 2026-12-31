@@ -1,6 +1,8 @@
 (() => {
   const demo = document.querySelector("[data-flex-demo]");
   if (!demo) return;
+  const zh = document.documentElement.lang === "zh-CN";
+  const t = (en, cn) => zh ? cn : en;
 
   const find = (name) => demo.querySelector(`[data-flex-${name}]`);
   const slider = demo.querySelector("#flex-thickness");
@@ -57,9 +59,9 @@
       const front = samples(start, end, 0, false, side);
       const back = samples(start, end, 1, false, side);
       const lowerFront = samples(start, end, 0, true, side);
-      sheet.append(svgElement("path", { d: path([...front, ...lowerFront.slice().reverse()], true), fill: "url(#flex-edge)", stroke: "#657c92", "stroke-width": 0.75 }));
+      sheet.append(svgElement("path", { d: path([...front, ...lowerFront.slice().reverse()], true), fill: "#1b3551", stroke: "#657c92", "stroke-width": 0.75 }));
       sheet.append(svgElement("path", { d: path([point(end, 0, false, side), point(end, 1, false, side), point(end, 1, true, side), point(end, 0, true, side)], true), fill: "#455975", stroke: "#657c92", "stroke-width": 0.75 }));
-      sheet.append(svgElement("path", { d: path([...front, ...back.slice().reverse()], true), fill: "url(#flex-silicon)", stroke: "#344e6b", "stroke-width": 1 }));
+      sheet.append(svgElement("path", { d: path([...front, ...back.slice().reverse()], true), fill: "var(--wafer, #477dbd)", stroke: "#344e6b", "stroke-width": 1 }));
       for (let w = 0.2; w < 1; w += 0.2) {
         sheet.append(svgElement("path", { d: path(samples(start, end, w, false, side)), fill: "none", stroke: "#c3d7df", "stroke-opacity": 0.28, "stroke-width": 0.75 }));
       }
@@ -96,16 +98,16 @@
     };
     if (separation > 0.05) {
       const atLimit = demo.dataset.state === "limit";
-      annotation(atLimit ? "Failure at target R" : "Fracture before target R", 50, 49, point(-0.16, 0.5, false, -1), "start", "#a34630");
-      annotations.append(svgElement("text", { x: 350, y: 385, "text-anchor": "middle", class: "flex-svg-label" }, loaded ? atLimit ? "Failure shown schematically · assumed strain limit reached" : "Failure shown schematically · required curvature exceeds the limit" : "Unloaded fragments · fracture is irreversible"));
+      annotation(atLimit ? t("Failure at target R", "达到目标半径 R 时失效") : t("Fracture before target R", "达到目标半径 R 前已断裂"), 50, 49, point(-0.16, 0.5, false, -1), "start", "#a34630");
+      annotations.append(svgElement("text", { x: 350, y: 385, "text-anchor": "middle", class: "flex-svg-label" }, loaded ? atLimit ? t("Failure shown schematically · assumed strain limit reached", "失效示意 · 达到假设的应变极限") : t("Failure shown schematically · required curvature exceeds the limit", "失效示意 · 所需曲率超出极限") : t("Unloaded fragments · fracture is irreversible", "已卸载 · 断裂不可逆")));
     } else if (k > 0.005) {
-      annotation("Elastic bending", 52, 48, point(-4, 0.7));
+      annotation(t("Elastic bending", "弹性弯曲"), 52, 48, point(-4, 0.7));
       annotation(`h = ${thickness} μm`, 640, 104, point(halfLength, 0, true), "end");
-      annotations.append(svgElement("text", { x: 350, y: 385, "text-anchor": "middle", class: "flex-svg-label" }, "Outer surface in tension · inner surface in compression"));
+      annotations.append(svgElement("text", { x: 350, y: 385, "text-anchor": "middle", class: "flex-svg-label" }, t("Outer surface in tension · inner surface in compression", "外表面受拉 · 内表面受压")));
     } else {
-      annotation("Original shape recovered", 52, 75, point(-5, 0.7));
+      annotation(t("Original shape recovered", "恢复原状"), 52, 75, point(-5, 0.7));
       annotation(`h = ${thickness} μm`, 640, 130, point(halfLength, 0, true), "end");
-      annotations.append(svgElement("text", { x: 350, y: 385, "text-anchor": "middle", class: "flex-svg-label" }, "Unloaded · zero bending strain · no permanent deformation"));
+      annotations.append(svgElement("text", { x: 350, y: 385, "text-anchor": "middle", class: "flex-svg-label" }, t("Unloaded · zero bending strain · no permanent deformation", "已卸载 · 弯曲应变为零 · 无永久变形")));
     }
   }
 
@@ -137,10 +139,10 @@
     if (loaded && strain >= failureStrain - 1e-9) fractured = true;
     const state = fractured ? (atLimit && loaded ? "limit" : "fracture") : loaded ? "elastic" : "released";
     demo.dataset.state = state;
-    const status = fractured ? (atLimit && loaded ? "At failure limit" : "Fractured") : loaded ? "Elastic bending" : "Shape recovered";
+    const status = fractured ? (atLimit && loaded ? t("At failure limit", "达到失效极限") : t("Fractured", "已断裂")) : loaded ? t("Elastic bending", "弹性弯曲") : t("Shape recovered", "已恢复原状");
     find("state").textContent = status;
     find("thickness-output").replaceChildren(document.createTextNode(`${thickness} `), Object.assign(document.createElement("span"), { textContent: "μm" }));
-    slider.setAttribute("aria-valuetext", `${thickness} micrometres`);
+    slider.setAttribute("aria-valuetext", zh ? `${thickness} 微米` : `${thickness} micrometres`);
     // Resolve adjacent 1-μm slider values around the failure boundary.
     const strainText = (strain * 100).toFixed(3);
     find("strain").textContent = `${strainText}%`;
@@ -155,18 +157,24 @@
     find("rigidity").textContent = rigidity < 0.001 ? rigidity.toFixed(5) : rigidity < 0.01 ? rigidity.toFixed(4) : rigidity.toFixed(3);
     presets.forEach((button) => button.setAttribute("aria-pressed", String(Number(button.dataset.flexPreset) === thickness)));
     find("load").setAttribute("aria-pressed", String(loaded));
-    find("load").replaceChildren(Object.assign(document.createElement("span"), { textContent: loaded ? "↗" : "↘" }), document.createTextNode(loaded ? " Release sample" : " Apply bending"));
+    find("load").replaceChildren(Object.assign(document.createElement("span"), { textContent: loaded ? "↗" : "↘" }), document.createTextNode(loaded ? t(" Release sample", " 卸载试样") : t(" Apply bending", " 弯曲试样")));
     find("load").firstChild.setAttribute("aria-hidden", "true");
     const caption = fractured
       ? loaded
-        ? atLimit ? "The assumed failure limit is reached at the target radius." : "Too thick for this radius: fracture occurs before the target bend."
-        : "Unloading does not heal a fracture. Adjust thickness or radius for a new specimen."
-      : loaded ? "Thin enough to reach the target radius and recover on release." : "The sheet returns to its original shape. Its deformation was elastic.";
+        ? atLimit ? t("The assumed failure limit is reached at the target radius.", "弯到目标半径时，硅片刚好达到失效极限。") : t("Too thick for this radius: fracture occurs before the target bend.", "硅片过厚，尚未弯到目标半径就会断裂。")
+        : t("Unloading does not heal a fracture. Adjust thickness or radius for a new specimen.", "断裂后无法复原。调节厚度或半径可换用新试样。")
+      : loaded ? t("Thin enough to reach the target radius and recover on release.", "硅片可弯到目标半径，卸载后恢复原状。") : t("The sheet returns to its original shape. Its deformation was elastic.", "硅片恢复原状，说明刚才发生的是弹性变形。");
     find("caption").textContent = caption;
-    document.querySelector("#flex-svg-desc").textContent = `${thickness} micrometre silicon sheet. ${caption} Required strain at a ${radius} millimetre radius: ${strainText} percent; illustrative failure strain: 0.50 percent.`;
+    document.querySelector("#flex-svg-desc").textContent = zh
+      ? `硅片厚 ${thickness} 微米。${caption}半径 ${radius} 毫米时，所需应变为 ${strainText}%，假设失效应变为 0.50%。`
+      : `${thickness} micrometre silicon sheet. ${caption} Required strain at a ${radius} millimetre radius: ${strainText} percent; illustrative failure strain: 0.50 percent.`;
     if (announce) {
       clearTimeout(announcementTimer);
-      announcementTimer = setTimeout(() => { find("live").textContent = `${thickness} micrometres. ${status}. Target strain ${strainText} percent. Critical thickness ${critical.toFixed(0)} micrometres.`; }, 200);
+      announcementTimer = setTimeout(() => {
+        find("live").textContent = zh
+          ? `厚度 ${thickness} 微米。${status}。目标应变 ${strainText}%。临界厚度 ${critical.toFixed(0)} 微米。`
+          : `${thickness} micrometres. ${status}. Target strain ${strainText} percent. Critical thickness ${critical.toFixed(0)} micrometres.`;
+      }, 200);
     }
     const target = {
       curvature: loaded ? 1 / Math.max(radius, minRadius) : 0,

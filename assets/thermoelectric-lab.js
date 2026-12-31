@@ -3,6 +3,8 @@
   const root = document.querySelector(".te-lab");
   const model = window.ThermoelectricModel;
   if (!root || !model) return;
+  const zh = document.documentElement.lang === "zh-CN";
+  const t = (en, cn) => zh ? cn : en;
   const $ = (id) => document.getElementById(id);
   const value = (id) => Number($(id).value);
   const put = (id, text) => { $(id).textContent = text; };
@@ -12,17 +14,17 @@
   // Leg designs for the multi-couple module (SI units). The thin-film design keeps
   // the same bulk material so that only geometry and contact resistance change.
   const designs = {
-    bulk: { label: "Bulk module", width: 1.4e-3, length: 1.6e-3, couples: 127 },
-    mini: { label: "Mini module", width: 0.5e-3, length: 0.5e-3, couples: 32 },
-    film: { label: "Thin-film cooler", width: 0.2e-3, length: 20e-6, couples: 49 },
+    bulk: { label: t("Bulk module", "块体模块"), width: 1.4e-3, length: 1.6e-3, couples: 127 },
+    mini: { label: t("Mini module", "微型模块"), width: 0.5e-3, length: 0.5e-3, couples: 32 },
+    film: { label: t("Thin-film cooler", "薄膜制冷器"), width: 0.2e-3, length: 20e-6, couples: 49 },
   };
   // Present-day reference devices for the working-environment check. The 6 A class
   // equals the bulk design (a common 40 x 40 mm, 127-couple module); the 15 A class
   // uses wider legs in the same footprint, matching typical high-current modules.
   const references = [
-    { key: "a6", label: "40 × 40 mm module, 6 A class", short: "6 A module", width: 1.4e-3, length: 1.6e-3, couples: 127, fill: 0.3 },
-    { key: "a15", label: "40 × 40 mm module, 15 A class", short: "15 A module", width: 2.0e-3, length: 1.6e-3, couples: 127, fill: 0.6 },
-    { key: "film", label: "Thin-film cooler, 49 couples", short: "Thin film", width: 0.2e-3, length: 20e-6, couples: 49, fill: 0.3 },
+    { key: "a6", label: t("40 × 40 mm module, 6 A class", "40 × 40 mm 模块，6 A 级"), short: t("6 A module", "6 A 模块"), width: 1.4e-3, length: 1.6e-3, couples: 127, fill: 0.3 },
+    { key: "a15", label: t("40 × 40 mm module, 15 A class", "40 × 40 mm 模块，15 A 级"), short: t("15 A module", "15 A 模块"), width: 2.0e-3, length: 1.6e-3, couples: 127, fill: 0.6 },
+    { key: "film", label: t("Thin-film cooler, 49 couples", "薄膜制冷器，49 对热电偶"), short: t("Thin film", "薄膜"), width: 0.2e-3, length: 20e-6, couples: 49, fill: 0.3 },
   ];
   const hotSide = () => value("tc-power-th");
   let design = "bulk";
@@ -118,14 +120,16 @@
     updateLabels("cop");
     const zt = value("tc-cop-zt"), th = value("tc-cop-th"), delta = value("tc-cop-delta");
     const state = model.coolingLimit(zt, th, delta);
-    put("tc-cop-result", state.feasible ? format(state.cop) : "No cooling");
+    put("tc-cop-result", state.feasible ? format(state.cop) : t("No cooling", "无制冷"));
     put("tc-cop-carnot", format(state.carnot));
     put("tc-cop-relative", state.feasible ? percent(state.cop / state.carnot) : "—");
-    const caption = `${sym.Th} = ${th} K · ${sym.Tc} = ${state.tc} K · ${sym.dT} = ${delta} K. Positive cooling requires ${sym.ZT} > ${format(state.threshold, 3)}.${state.feasible ? ` At ${sym.ZT} = ${format(zt, 1)}, maximum ${sym.COP} = ${format(state.cop)}.` : ` The selected ${sym.ZT} cannot sustain this hot–cold temperature difference.`} Green band: Bi₂Te₃ modules today (${sym.ZT} ≈ 0.7–1).`;
+    const caption = zh
+      ? `${sym.Th} = ${th} K · ${sym.Tc} = ${state.tc} K · ${sym.dT} = ${delta} K。净制冷需满足 ${sym.ZT} > ${format(state.threshold, 3)}。${state.feasible ? `当 ${sym.ZT} = ${format(zt, 1)} 时，最大 ${sym.COP} = ${format(state.cop)}。` : `所选 ${sym.ZT} 无法维持该温差。`}绿色区域代表现有 Bi₂Te₃ 模块（${sym.ZT} ≈ 0.7–1）。`
+      : `${sym.Th} = ${th} K · ${sym.Tc} = ${state.tc} K · ${sym.dT} = ${delta} K. Positive cooling requires ${sym.ZT} > ${format(state.threshold, 3)}.${state.feasible ? ` At ${sym.ZT} = ${format(zt, 1)}, maximum ${sym.COP} = ${format(state.cop)}.` : ` The selected ${sym.ZT} cannot sustain this hot–cold temperature difference.`} Green band: Bi₂Te₃ modules today (${sym.ZT} ≈ 0.7–1).`;
     putHTML("tc-cop-caption", caption);
     const best = model.coolingLimit(2, th, delta).cop;
     plot("tc-cop-chart", {
-      xMax: 2, xTicks: [0, 0.5, 1, 1.5, 2], xLabel: `Device ${sym.ZT}`, yLabel: sym.COP, yHigh: Math.max(best ?? 0, state.cop ?? 0, 0.5) * 1.15,
+      xMax: 2, xTicks: [0, 0.5, 1, 1.5, 2], xLabel: `${t("Device", "器件")} ${sym.ZT}`, yLabel: sym.COP, yHigh: Math.max(best ?? 0, state.cop ?? 0, 0.5) * 1.15,
       bands: [{ x1: 0.7, x2: 1, cls: "tc-band-today" }, { x2: state.threshold, cls: "tc-band-off" }],
       series: [{ fn: (z) => model.coolingLimit(z, th, delta).cop, color: colors.teal }],
       points: [{ x: zt, y: state.cop, color: colors.teal }], description: caption,
@@ -173,35 +177,44 @@
     $("tc-set-cop").disabled = state.iMaxCOP === null;
     put("tc-power-q", watts(state.qc));
     put("tc-power-flux", state.qc > 0 ? `${format(state.qc / areaCm2, 1)} W cm⁻²` : "—");
-    put("tc-power-cop", state.cop !== null ? format(state.cop) : state.input === 0 ? "Undefined" : "No cooling");
+    put("tc-power-cop", state.cop !== null ? format(state.cop) : state.input === 0 ? t("Undefined", "未定义") : t("No cooling", "无制冷"));
     for (const [name, amount] of Object.entries({ peltier: state.peltier, conduction: state.conduction, joule: state.joule, net: state.qc })) put(`tc-balance-${name}`, watts(amount));
     const zeroDelta = m.alpha ** 2 * th ** 2 / (2 * m.resistance);
     const deltaMax = model.noLoadDelta(m.alpha ** 2 / (m.resistance * m.conductance), th);
-    putHTML("tc-power-module", `${d.label}: ${sym.alpha} = ${p.alpha * 1e3 >= 10 ? format(p.alpha * 1e3, 1) : format(p.alpha * 1e3, 2)} mV K⁻¹ · ${sym.R} = ${format(p.resistance, p.resistance < 1 ? 3 : 2)} Ω · ${sym.K} = ${format(p.conductance, 3)} W K⁻¹ · ${sym.ZT} = ${format(state.zt, 2)} · footprint ≈ ${format(side, 1)} × ${format(side, 1)} mm · ${sym.dTmax} ≈ ${format(deltaMax, 0)} K · ${sym.qmax} ≈ ${format(zeroDelta / areaCm2, 0)} W cm⁻² at ${sym.dT} = 0`);
-    const copNote = state.iMaxCOP !== null ? `Max ${sym.COP} at ${format(state.iMaxCOP)} A; max ${sym.Qc} at ${format(state.iMaxQ)} A.` : `No current produces net cooling at ${sym.dT} = ${p.delta} K; this module's limit is about ${format(deltaMax, 0)} K.`;
-    putHTML("tc-power-note", `${copNote} ${state.qc <= 0 ? `At the selected current, ${sym.Qc} ≤ 0: there is no net cooling.` : `The heat sink must reject ${watts(state.rejected)}: the pumped heat plus ${watts(state.input)} of electrical input.`}`);
-    const caption = `${d.label}: ${value("tc-power-n")} couples · ${sym.Th} = ${th} K · ${sym.Tc} = ${state.tc} K · electrical input ${watts(state.input)}.`;
+    putHTML("tc-power-module", `${d.label}${t(": ", " · ")}${sym.alpha} = ${p.alpha * 1e3 >= 10 ? format(p.alpha * 1e3, 1) : format(p.alpha * 1e3, 2)} mV K⁻¹ · ${sym.R} = ${format(p.resistance, p.resistance < 1 ? 3 : 2)} Ω · ${sym.K} = ${format(p.conductance, 3)} W K⁻¹ · ${sym.ZT} = ${format(state.zt, 2)} · ${t("footprint", "底面尺寸")} ≈ ${format(side, 1)} × ${format(side, 1)} mm · ${sym.dTmax} ≈ ${format(deltaMax, 0)} K · ${sym.qmax} ≈ ${format(zeroDelta / areaCm2, 0)} W cm⁻² ${t("at", "对应")} ${sym.dT} = 0`);
+    const copNote = state.iMaxCOP !== null
+      ? zh ? `${sym.COP} 在 ${format(state.iMaxCOP)} A 时最大，${sym.Qc} 在 ${format(state.iMaxQ)} A 时最大。` : `Max ${sym.COP} at ${format(state.iMaxCOP)} A; max ${sym.Qc} at ${format(state.iMaxQ)} A.`
+      : zh ? `温差 ${sym.dT} = ${p.delta} K 时，任何电流都无法实现净制冷。该模块的温差上限约为 ${format(deltaMax, 0)} K。` : `No current produces net cooling at ${sym.dT} = ${p.delta} K; this module's limit is about ${format(deltaMax, 0)} K.`;
+    const balance = state.qc <= 0
+      ? zh ? `当前电流下 ${sym.Qc} ≤ 0，无净制冷。` : `At the selected current, ${sym.Qc} ≤ 0: there is no net cooling.`
+      : zh ? `散热器需排出 ${watts(state.rejected)}，含移走的热量和 ${watts(state.input)} 的输入电功率。` : `The heat sink must reject ${watts(state.rejected)}: the pumped heat plus ${watts(state.input)} of electrical input.`;
+    putHTML("tc-power-note", `${copNote} ${balance}`);
+    const caption = zh
+      ? `${d.label} · ${value("tc-power-n")} 对热电偶 · ${sym.Th} = ${th} K · ${sym.Tc} = ${state.tc} K · 输入电功率 ${watts(state.input)}。`
+      : `${d.label}: ${value("tc-power-n")} couples · ${sym.Th} = ${th} K · ${sym.Tc} = ${state.tc} K · electrical input ${watts(state.input)}.`;
     putHTML("tc-power-caption", caption);
     const at = (current) => model.cooler({ ...p, current });
     const last = at(xMax);
     const load = value("tc-power-load"), showRefs = $("tc-power-refs").checked;
     const env = { th, delta: p.delta };
     const rows = references.map((ref) => ({ ref, module: model.moduleProperties(ref) }));
-    rows.push({ ref: { label: `Selected: ${d.label.toLowerCase()}, ${value("tc-power-n")} couples`, short: "Selected", selected: true }, module: m });
+    rows.push({ ref: { label: zh ? `已选${d.label}，${value("tc-power-n")} 对热电偶` : `Selected: ${d.label.toLowerCase()}, ${value("tc-power-n")} couples`, short: t("Selected", "已选"), selected: true }, module: m });
     const tbody = rows.map(({ ref, module }) => {
       const share = model.shareLoad({ ...module, ...env }, load);
       const side = Math.sqrt(module.footprint) * 1e3;
-      if (share === null) return `<tr${ref.selected ? ' class="is-selected"' : ""}><th scope="row">${ref.label}</th><td colspan="6">Cannot hold ${sym.dT} = ${p.delta} K</td></tr>`;
+      if (share === null) return `<tr${ref.selected ? ' class="is-selected"' : ""}><th scope="row">${ref.label}</th><td colspan="6">${t("Cannot hold", "无法维持")} ${sym.dT} = ${p.delta} K</td></tr>`;
       const area = share.modules * module.footprint * 1e4;
-      return `<tr${ref.selected ? ' class="is-selected"' : ""}><th scope="row">${ref.label}<small>${format(side, 1)} × ${format(side, 1)} mm each</small></th><td>${watts(share.qMax)}</td><td>${share.modules}</td><td>${format(share.current, 2)} A</td><td>${load > 0 ? watts(share.input) : "—"}</td><td>${share.cop === null ? "—" : format(share.cop, 2)}</td><td>${load > 0 ? `${watts(share.rejected)}<small>${format(area, 0)} cm² of coolers</small>` : "—"}</td></tr>`;
+      return `<tr${ref.selected ? ' class="is-selected"' : ""}><th scope="row">${ref.label}<small>${format(side, 1)} × ${format(side, 1)} mm${t(" each", "／模块")}</small></th><td>${watts(share.qMax)}</td><td>${share.modules}</td><td>${format(share.current, 2)} A</td><td>${load > 0 ? watts(share.input) : "—"}</td><td>${share.cop === null ? "—" : format(share.cop, 2)}</td><td>${load > 0 ? `${watts(share.rejected)}<small>${format(area, 0)} cm²${t(" of coolers", " 制冷面积")}</small>` : "—"}</td></tr>`;
     }).join("");
     putHTML("tc-load-rows", tbody);
-    putHTML("tc-load-title", `Working environment: a ${load} W SoC with the heat sink at ${sym.Th} = ${th} K and ${sym.dT} = ${p.delta} K`);
+    putHTML("tc-load-title", zh
+      ? `应用场景 · ${load} W 的 SoC，散热器温度 ${sym.Th} = ${th} K，温差 ${sym.dT} = ${p.delta} K`
+      : `Working environment: a ${load} W SoC with the heat sink at ${sym.Th} = ${th} K and ${sym.dT} = ${p.delta} K`);
     const refLines = showRefs ? [
-      ...(load > 0 ? [{ y: load, color: colors.load, label: `SoC load ${load} W`, width: 2, dash: "8 4" }] : []),
+      ...(load > 0 ? [{ y: load, color: colors.load, label: `${t("SoC load", "SoC 负载")} ${load} W`, width: 2, dash: "8 4" }] : []),
       ...references.slice(0, 2).map((ref, i) => {
         const share = model.shareLoad({ ...model.moduleProperties(ref), ...env }, 0);
-        return { y: share ? share.qMax : NaN, color: colors.ref, label: `${ref.short} max ${share ? watts(share.qMax) : ""}`, dash: i ? "2 4" : "5 4", width: 1.4 };
+        return { y: share ? share.qMax : NaN, color: colors.ref, label: `${ref.short} ${t("max", "最大")} ${share ? watts(share.qMax) : ""}`, dash: i ? "2 4" : "5 4", width: 1.4 };
       }),
     ] : [];
     const series = [];
@@ -217,10 +230,12 @@
     const high = Math.max(terms ? last.peltier : state.qMax, Math.abs(low) * 0.25, ...refLines.map((line) => Number.isFinite(line.y) ? line.y : 0)) * 1.12;
     const tickStep = xMax <= 6 ? 1 : xMax <= 12 ? 2 : 4;
     plot("tc-power-chart", {
-      xMax, xTicks: Array.from({ length: Math.floor(xMax / tickStep) + 1 }, (_, i) => i * tickStep), xLabel: `Current ${sym.I} (A)`, yLabel: terms ? "Heat-flow contribution (W)" : `Net cooling ${sym.Qc} (W)`,
+      xMax, xTicks: Array.from({ length: Math.floor(xMax / tickStep) + 1 }, (_, i) => i * tickStep), xLabel: `${t("Current", "电流")} ${sym.I} (A)`, yLabel: terms ? t("Heat-flow contribution (W)", "热流分量 (W)") : `${t("Net cooling", "净制冷功率")} ${sym.Qc} (W)`,
       yLow: low, yHigh: high,
       series, guides, lines: refLines, bands: [{ y1: niceAxis(low, high).min, y2: 0, cls: "tc-band-neg" }],
-      points: [{ x: p.current, y: state.qc, color: colors.teal }], description: `${caption} ${copNote} Selected current ${format(p.current)} A; Q c ${format(state.qc)} W; input ${format(state.input)} W.`,
+      points: [{ x: p.current, y: state.qc, color: colors.teal }], description: zh
+        ? `${caption}${copNote}选定电流 ${format(p.current)} A，净制冷功率 ${format(state.qc)} W，输入电功率 ${format(state.input)} W。`
+        : `${caption} ${copNote} Selected current ${format(p.current)} A; Q c ${format(state.qc)} W; input ${format(state.input)} W.`,
     });
   }
 
@@ -232,17 +247,21 @@
     put("tc-gen-carnot", percent(state.carnot));
     put("tc-gen-relative", state.relative === null ? "—" : percent(state.relative));
     put("tc-gen-th", `${state.th} K`);
-    const leftCaption = `${sym.dT} = ${delta} K · ${sym.Tc} = ${tc} K. Selected ${sym.ZT} = ${format(zt, 1)}: ${sym.eta} = ${percent(state.efficiency)}.`;
-    const rightCaption = `${sym.ZT} = ${format(zt, 1)} · ${sym.Tc} = ${tc} K, held fixed across the sweep. Selected ${sym.dT} = ${delta} K.`;
+    const leftCaption = zh
+      ? `${sym.dT} = ${delta} K · ${sym.Tc} = ${tc} K。当 ${sym.ZT} = ${format(zt, 1)} 时，${sym.eta} = ${percent(state.efficiency)}。`
+      : `${sym.dT} = ${delta} K · ${sym.Tc} = ${tc} K. Selected ${sym.ZT} = ${format(zt, 1)}: ${sym.eta} = ${percent(state.efficiency)}.`;
+    const rightCaption = zh
+      ? `固定 ${sym.ZT} = ${format(zt, 1)} 和 ${sym.Tc} = ${tc} K。当前温差 ${sym.dT} = ${delta} K。`
+      : `${sym.ZT} = ${format(zt, 1)} · ${sym.Tc} = ${tc} K, held fixed across the sweep. Selected ${sym.dT} = ${delta} K.`;
     putHTML("tc-gen-zt-caption", leftCaption);
     putHTML("tc-gen-delta-caption", rightCaption);
     plot("tc-gen-zt-chart", {
-      xMax: 2, xTicks: [0, 0.5, 1, 1.5, 2], xLabel: `Device ${sym.ZT}`, yLabel: `Efficiency ${sym.eta.replace(/<sub>max<\/sub>/, "")} (%)`, yHigh: Math.max(5, state.carnot * 107),
+      xMax: 2, xTicks: [0, 0.5, 1, 1.5, 2], xLabel: `${t("Device", "器件")} ${sym.ZT}`, yLabel: `${t("Efficiency", "效率")} ${sym.eta.replace(/<sub>max<\/sub>/, "")} (%)`, yHigh: Math.max(5, state.carnot * 107),
       series: [{ fn: (z) => model.generation(z, tc, delta).efficiency * 100, color: colors.teal }, { fn: () => state.carnot * 100, color: colors.gray, dash: "7 6", width: 1.8 }],
       points: [{ x: zt, y: state.efficiency * 100, color: colors.teal }], description: leftCaption,
     });
     plot("tc-gen-delta-chart", {
-      xMax: 500, xTicks: [0, 100, 200, 300, 400, 500], xLabel: `Temperature difference ${sym.dT} (K)`, yLabel: `Efficiency ${sym.eta.replace(/<sub>max<\/sub>/, "")} (%)`, yHigh: model.generation(zt, tc, 500).carnot * 107,
+      xMax: 500, xTicks: [0, 100, 200, 300, 400, 500], xLabel: `${t("Temperature difference", "温差")} ${sym.dT} (K)`, yLabel: `${t("Efficiency", "效率")} ${sym.eta.replace(/<sub>max<\/sub>/, "")} (%)`, yHigh: model.generation(zt, tc, 500).carnot * 107,
       series: [{ fn: (d) => model.generation(zt, tc, d).efficiency * 100, color: colors.copper }, { fn: (d) => model.generation(zt, tc, d).carnot * 100, color: colors.gray, dash: "7 6", width: 1.8 }],
       points: [{ x: delta, y: state.efficiency * 100, color: colors.copper }], description: rightCaption,
     });

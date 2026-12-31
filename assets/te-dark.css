@@ -1,8 +1,7 @@
 /* Dark theme for the Plastic TE pages (.pt-page views, including the homepage).
  * te-theme.js sets body.te-dark from the header toggle. The site chrome rules below apply on
- * every page; site-dark.css covers Agent Workspace, About and Contact. Figure cards (paper
- * figures, photos, schematics and the flexibility demo) stay as light "islands" so published
- * figures keep their colours.
+ * every page; site-dark.css covers Agent Workspace, About and Contact. Illustrations use the active theme.
+ * Published figures keep their original colours.
  */
 
 /* Site chrome (header, nav, footer) in dark mode, on every page. */
@@ -42,13 +41,23 @@ body.te-dark .site-footer { color: #939ab7; }
   --tc-c-purple: #c6a0f6; --tc-c-load: #ed8796; --tc-c-ref: #b8c0e0;
 }
 
-/* Light islands: figures keep their published colours and dark text. */
-.te-dark .pt-page :is(.pm-paper-figure, .te-figure-button, .tc-chip-panel, .at-timeline .at-photo, .flex-demo, .mechanics-literature) {
-  --ink: #172026; --muted: #5b6670; --pt-faint: #66766d; --teal: #0b766b; --teal-deep: #064d49; --pt-rule: #d3ddd5; --line: rgba(23, 32, 38, 0.14);
-  color: #172026;
-}
-.te-dark .pt-page :is(.pt-diagram img, .tc-effect img, .pt-work-card > img) { border-radius: 5px; background: #eef3ef; }
-.te-dark .pt-page .tc-effect img { padding: 0.35rem; }
+/* Use the same drawing surface for the interactive wafer and the static figures. */
+.te-dark .pt-page .flex-demo { --flex-accent: #8bd5ca; --wafer: #8ab8f3; background: var(--pt-panel); border-color: var(--line); }
+.te-dark .flex-demo:is([data-state="fracture"], [data-state="limit"]) { --flex-accent: #f58c88; }
+.te-dark .flex-demo :is(.flex-stage, .flex-metrics, .flex-radius-options) { background: var(--drawing-paper); }
+.te-dark .flex-demo :is(.flex-controls, .flex-metrics, .flex-metrics > div, .flex-strain, .flex-radius-options) { border-color: var(--line); }
+.te-dark .flex-wafer text { fill: var(--ink); }
+.te-dark .flex-wafer .flex-svg-label { fill: var(--muted); }
+.te-dark .flex-wafer > path { stroke: #42516b; }
+.te-dark .flex-demo :is(.flex-specimen, .flex-stage-bottom p, .flex-si, .flex-thickness-heading label, .flex-radius legend, .flex-threshold strong, .flex-strain p strong, .flex-metrics strong) { color: var(--ink); }
+.te-dark .flex-demo :is(.flex-reset, .flex-control-heading .meta, .flex-scale-note, .flex-assumption, .flex-radius span, .flex-range-labels, .flex-strain > div:first-child, .flex-strain p, .flex-threshold, .flex-metrics p, .flex-metrics span, .flex-metrics small) { color: var(--muted); }
+.te-dark .flex-demo :is(.flex-load-button, .flex-presets button) { color: var(--ink); background: var(--pt-panel); border-color: #535b76; }
+.te-dark .flex-demo :is(.flex-load-button:hover, .flex-presets button[aria-pressed="true"], .flex-radius input:checked + span) { color: var(--teal); background: #2f4853; border-color: var(--teal); box-shadow: none; }
+.te-dark .flex-strain-track { background: #494d64; }
+.te-dark .pt-page .mechanics-literature { background: var(--pt-panel); border-color: var(--copper); }
+.te-dark .pt-page .mechanics-literature :is(.meta, a) { color: var(--copper); }
+.te-dark .pt-page .mechanics-literature p { color: var(--muted); }
+.te-dark .pt-page .pt-work-card > img { border-radius: 5px; background: #eef3ef; }
 
 /* Controls and small surfaces. */
 .te-dark .pt-page .back-link { background: #363a4f; border-color: var(--line); color: var(--muted); }
@@ -60,12 +69,6 @@ body.te-dark .site-footer { color: #939ab7; }
 .te-dark .pt-page .at-own .at-year { background: #3b3342; border-color: #8a6766; color: #f5a97f; }
 .te-dark .pt-page .at-own-link { color: #f5a97f; }
 .te-dark .pt-page :is(.pm-check strong, .tc-context strong, .tc-gen-plots h4, .tc-control label) { color: var(--ink); }
-
-/* Application sketches drawn straight on the page. */
-.te-dark .pt-page .pm-applications .pm-app-base { fill: #363a4f; }
-.te-dark .pt-page .pm-applications .pm-app-device { fill: #3a5560; stroke: #8bd5ca; }
-.te-dark .pt-page .pm-applications .pm-app-line { stroke: #8bd5ca; }
-.te-dark .pt-page .pm-applications .pm-app-sun { fill: #6b5258; stroke: #f5a97f; }
 
 /* Ductility map. */
 .te-dark .pt-page .dm-plot-bg { fill: #181926; }

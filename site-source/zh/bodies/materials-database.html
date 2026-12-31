@@ -1,0 +1,224 @@
+<section class="ws-section ws-db" id="ws-database" aria-label="材料数据库">
+            <div class="ws-db-map" aria-label="数据入库流程">
+              <div class="ws-db-src">
+                <span class="ws-db-tag">实验室</span>
+                <strong>ZEM、LFA 和 XRD 导出文件</strong>
+                <small><code>data/raw/[&lt;system&gt;/]&lt;batch&gt;/</code></small>
+              </div>
+              <div class="ws-db-src">
+                <span class="ws-db-tag is-lit">文献</span>
+                <strong>论文表格与图中数据</strong>
+                <small><code>data/references/literature/*.xlsx</code></small>
+              </div>
+              <div class="ws-db-flow" aria-hidden="true"><span></span><span></span></div>
+              <div class="ws-db-core">
+                <span class="ws-db-tag is-core">统一数据结构</span>
+                <strong><code>samples.json</code> + <code>lab_metadata.md</code></strong>
+                <small>成分 · 改性元素 · 占位 · 密度 · c<sub>p</sub> · 制备工艺</small>
+              </div>
+              <div class="ws-db-flow is-out" aria-hidden="true"><span></span></div>
+              <div class="ws-db-out">
+                <span>每个样品的 CSV 包含 <b>15</b> 个标准列</span>
+                <span><b>特征</b> JSON，供排序和智能体调用</span>
+                <span><b>图表</b> · 拟合结果 · 报告</span>
+              </div>
+            </div>
+            <div class="ws-db-layout" data-ws-db>
+              <ol class="ws-db-steps">
+                <li class="ws-db-step is-active" data-step="0">
+                  <span class="ws-db-num">01</span>
+                  <h4>识别原始文件</h4>
+                  <p>匹配 <code>&lt;sample&gt;_ZEM.txt</code> 和 <code>&lt;sample&gt;_LFA.csv|xlsx</code>，补建批次或样品记录。默认扫描一层子目录，按材料体系分组时扫描两层。</p>
+                  <code class="ws-db-cmd">te sync metadata</code>
+                </li>
+                <li class="ws-db-step" data-step="1">
+                  <span class="ws-db-num">02</span>
+                  <h4>保留手动录入的信息</h4>
+                  <p>重新扫描只更新路径和数据表状态，保留人工核对的成分和指定的处理结果路径。</p>
+                </li>
+                <li class="ws-db-step" data-step="2">
+                  <span class="ws-db-num">03</span>
+                  <h4>用实验台账编辑数据</h4>
+                  <p>按批次导出 Markdown 台账，直接在表格中修改成分、密度、热容和退火记录。路径只读。</p>
+                  <code class="ws-db-cmd">te sync markdown export</code>
+                </li>
+                <li class="ws-db-step" data-step="3">
+                  <span class="ws-db-num">04</span>
+                  <h4>导回 JSON</h4>
+                  <p>数值留空转为 <code>null</code>，逗号分隔的列表转为数组。删除台账中的段落后，只有加上 <code>--prune</code> 才会删除对应记录。</p>
+                  <code class="ws-db-cmd">te sync markdown import</code>
+                </li>
+                <li class="ws-db-step" data-step="4">
+                  <span class="ws-db-num">05</span>
+                  <h4>统一文献单位</h4>
+                  <p>按表头将 mΩ·cm、S/cm、µV/K、µW cm<sup>−1</sup> K<sup>−2</sup> 等换算为国际单位，并推算缺失的 σ、PF、<i>zT</i>、洛伦兹数、κ<sub>L</sub> 和加权迁移率。</p>
+                  <code class="ws-db-cmd">te sync reference-xlsx</code>
+                </li>
+                <li class="ws-db-step" data-step="5">
+                  <span class="ws-db-num">06</span>
+                  <h4>实验与文献共用一套字段</h4>
+                  <p>文献样品另记数据来源。从样品名解析出的成分会标为待核实。</p>
+                </li>
+                <li class="ws-db-step" data-step="6">
+                  <span class="ws-db-num">07</span>
+                  <h4>提取样品特征</h4>
+                  <p>提取各项指标的极值和对应温度。脚本按固定规则打分，语言模型只解读结果。</p>
+                  <code class="ws-db-cmd">te assess &lt;batch&gt;</code>
+                </li>
+              </ol>
+              <div class="ws-db-panel">
+                <div class="ws-code-tabs" role="tablist" aria-label="数据库相关源文件" data-ws-tabs></div>
+                <div class="ws-code-window">
+                  <pre class="ws-code is-active" data-code="0" data-lang="py" data-file="te_analysis/sync/metadata.py" data-hl="1-4,12-16"><code>RAW_FILE_PATTERN = re.compile(
+    r"^(?P&lt;sample_id&gt;.+)_(?P&lt;kind&gt;ZEM|LFA)\.(?P&lt;ext&gt;txt|csv|xlsx)$",
+    re.IGNORECASE,
+)
+
+def discover_raw_samples(raw_dir):
+    discovered = {}
+    ws = get_workspace()
+    for entry_dir in sorted(p for p in Path(raw_dir).iterdir() if p.is_dir()):
+        before = len(discovered)
+        _scan_batch_folder(entry_dir, entry_dir.name, discovered)
+        if len(discovered) == before and ws.grouping_mode == "by_system_batch":
+            # Two-level &lt;raw&gt;/&lt;system&gt;/&lt;batch_id&gt;/ layout
+            for batch_dir in sorted(p for p in entry_dir.iterdir() if p.is_dir()):
+                _scan_batch_folder(batch_dir, batch_dir.name, discovered,
+                                   material_family=entry_dir.name)
+    return discovered</code></pre>
+                  <pre class="ws-code" data-code="1" data-lang="py" data-file="te_analysis/sync/metadata.py" data-hl="5-7,15-17"><code>def merge_sample_records(existing_samples, discovered_samples):
+    samples_by_id = existing_by_key(existing_samples, "sample_id")
+    for sample_id, discovered in discovered_samples.items():
+        existing = samples_by_id.get(sample_id, {})
+        # Preserve a manually curated processed path; only default when unset.
+        processed_file = existing.get("processed_file") or build_processed_path(
+            discovered["batch_id"], sample_id, system=discovered.get("material_family", ""))
+        merged = {
+            "sample_id": sample_id,
+            "batch_id": discovered["batch_id"],
+            "zem": discovered.get("zem", existing.get("zem", "")),
+            "lfa": discovered.get("lfa", existing.get("lfa", "")),
+            "processed_file": processed_file,
+        }
+        # Curated chemistry survives every rescan.
+        for key, value in CHEMISTRY_DEFAULTS.items():
+            merged[key] = existing.get(key, value)
+        samples_by_id[sample_id] = merged</code></pre>
+                  <pre class="ws-code" data-code="2" data-lang="md" data-file="data/metadata/lab_metadata.md" data-hl="10-18"><code>## DEMO-01
+
+&lt;!-- lab-sync:sample DEMO-01-B --&gt;
+### Sample DEMO-01-B
+- Raw: ZEM `data/raw/DEMO-01/DEMO-01-B_ZEM.txt` · LFA `data/raw/DEMO-01/DEMO-01-B_LFA.xlsx`
+- Processed: `data/processed/DEMO-01/DEMO-01-B.csv` (exists)
+
+| Field | Value |
+| --- | --- |
+| density | 6.71 |
+| cp_value | 0.39 |
+| matrix_composition | Cu2Se |
+| sample_composition | Cu2Se0.96S0.04 |
+| optimization_type | alloy |
+| modifier_elements | S |
+| modifier_amount | 0.04 |
+| modifier_site | Se site |
+| annealing_condition | 773 K, 48 h |</code></pre>
+                  <pre class="ws-code" data-code="3" data-lang="json" data-file="data/metadata/samples.json" data-hl="7-8,12-13"><code>{
+  "sample_id": "DEMO-01-B",
+  "batch_id": "DEMO-01",
+  "zem": "data/raw/DEMO-01/DEMO-01-B_ZEM.txt",
+  "lfa": "data/raw/DEMO-01/DEMO-01-B_LFA.xlsx",
+  "processed_file": "data/processed/DEMO-01/DEMO-01-B.csv",
+  "density": 6.71,
+  "cp_value": 0.39,
+  "matrix_composition": "Cu2Se",
+  "sample_composition": "Cu2Se0.96S0.04",
+  "optimization_type": "alloy",
+  "modifier_elements": ["S"],
+  "modifier_amount": 0.04,
+  "modifier_site": "Se site",
+  "synthesis_route": "",
+  "annealing_condition": "773 K, 48 h"
+}</code></pre>
+                  <pre class="ws-code" data-code="4" data-lang="py" data-file="te_analysis/sync/reference_xlsx.py" data-hl="3-6,12"><code># Normalized header  -&gt;  (standard column, factor to SI)
+HEADER_MAP = {
+    "resistivitymohmcm": ("Resistivity", 1e-5),    # mOhm cm   -&gt; Ohm m
+    "conductivityscm":   ("Conductivity", 100.0),  # S/cm      -&gt; S/m
+    "seebeckuvk":        ("Seebeck", 1e-6),        # uV/K      -&gt; V/K
+    "pfuwcmk2":          ("Power_Factor", 1e-4),   # uW/(cm K2) -&gt; W/(m K2)
+    # ... 16 more header spellings
+}
+
+# Fill what the paper did not tabulate:
+# sigma = 1/rho,  PF = S^2 sigma,  zT = PF T / kappa,  then L, kappa_e, kappa_L, mu_w, B
+df = add_derived_columns(df)</code></pre>
+                  <pre class="ws-code" data-code="5" data-lang="json" data-file="data/reference/samples.json" data-hl="3,13-15"><code>{
+  "sample_id": "GeSe-GeSe_Bi2Te3_0_08",
+  "reference_id": "GeSe",
+  "matrix_composition": "GeSe",
+  "sample_composition": "GeSe-Bi2Te3-0.08",
+  "optimization_type": "alloy",
+  "modifier_species": "0.08 Bi2Te3",
+  "modifier_element": "Bi",
+  "modifier_elements": ["Bi", "Te"],
+  "modifier_amount": 0.08,
+  "modifier_unit": "nominal_fraction_from_sample_name",
+  "performance_file": "data/reference/processed/GeSe/GeSe_Bi2Te3_0_08.csv",
+  "performance_source": "reference_xlsx_table",
+  "source_workbook": "data/reference/GeSe.xlsx",
+  "notes": "Parsed from sample name; verify composition metadata before publication use."
+}</code></pre>
+                  <pre class="ws-code" data-code="6" data-lang="json" data-file="data/reference/features/GeSe/sample_features.json" data-hl="5-6"><code>{
+  "Samples": "GeSe-Bi2Te3-0.08",
+  "reference_id": "GeSe",
+  "optimization_type": "alloy",
+  "ZT_max": 0.204,
+  "T_ZT_max(K)": 523.0,
+  "S_max(V/K)": 1.81e-4,
+  "T_S_max(K)": 523.0,
+  "C_max(S/m)": 9454,
+  "K_min(W/(m*K))": 0.527,
+  "T_K_min(K)": 673.0,
+  "KL_min(W/(m*K))": 0.496,
+  "T_KL_min(K)": 673.0
+}</code></pre>
+                </div>
+                <p class="ws-code-note" data-ws-note></p>
+              </div>
+            </div>
+            <p class="ws-privacy">
+              实验记录使用虚拟批次和示例数值。真实编号、原始文件和未发表结果仅留在私有工作区。GeSe 记录来自公开文献。
+
+            </p>
+          </section>
+<section class="ws-section ws-eng" id="ws-engineering" aria-labelledby="ws-eng-title">
+            <header class="ws-section-head">
+              <h2 id="ws-eng-title">测试与诊断</h2>
+              <p>怎样检查拟合结果和图表？</p>
+            </header>
+            <div class="ws-eng-grid">
+              <article class="ws-eng-card">
+                <h4>统一安装</h4>
+                <p><code>te_analysis</code> 集成数据处理与元数据同步。用 <code>pip install .</code> 注册 <code>te</code>、<code>tedex</code>、<code>te-init</code>、<code>te-plot-te</code>、<code>te-plot-xrd</code>、<code>te-sciplot</code> 和 <code>te-spb-*</code>。<code>main.py</code> 和 <code>scripts/</code> 仅转发调用。</p>
+              </article>
+              <article class="ws-eng-card">
+                <h4>拟合不确定度</h4>
+                <p>模型将雅可比矩阵的条件数、标准误、95% 置信区间和相关矩阵写入 <code>*_summary.json</code>。参数间 |r| ≥ 0.90 时会报警。</p>
+              </article>
+              <article class="ws-eng-card">
+                <h4>图例自动排版</h4>
+                <p><code>plot-te</code>、<code>sciplot</code>、<code>plot-xrd</code>、SPB 和物理模型共用排版程序。图例在坐标轴内自动避开数据，调整列数和字号，必要时增加顶部留白。</p>
+              </article>
+              <article class="ws-eng-card">
+                <h4>102 项测试</h4>
+                <p>将 <code>plot-te</code>、<code>plot-xrd</code>、各项 <code>sciplot</code> 配置和 SPB 的输出与基准图比对。另测物理模型、Markdown 导入导出、LFA Excel 读取、配色、图例布局和模式 B 的工作区路径。</p>
+              </article>
+              <figure class="ws-eng-figure">
+                <img src="{{root}}assets/workspace/v15/color-sets-categorical.webp" alt="用模拟曲线展示不同的分类配色方案" loading="lazy" />
+                <figcaption>模拟曲线展示了 <code>docs/COLOR_SETS.md</code> 中的分类配色方案，默认使用 <code>science</code>。</figcaption>
+              </figure>
+            </div>
+            <div class="ws-links">
+              <a class="button primary" href="https://github.com/aioyouko/TEDEX" target="_blank" rel="noopener"><span>在 GitHub 上查看 TEDEX</span><span aria-hidden="true">-&gt;</span></a>
+              <a class="button secondary" href="{{view:plastic-te}}">研究背景</a>
+            </div>
+          </section>

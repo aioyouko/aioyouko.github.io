@@ -2,15 +2,15 @@
       
       <div class="pm-applications">
         <article>
-          <svg viewBox="0 0 280 115" aria-hidden="true" focusable="false"><path class="pm-app-base" d="M28 94 Q75 82 96 59 Q130 20 175 38 Q218 57 252 49 L252 85 Q214 92 181 73 Q148 55 122 83 Q88 111 28 113Z"/><path class="pm-app-device" d="M81 67 Q126 14 180 37 L192 26 Q128 0 70 56Z"/><path class="pm-app-line" d="M83 60 Q126 17 184 31"/><circle cx="130" cy="28" r="3"/><circle cx="146" cy="26" r="3"/></svg>
+          <img class="te-drawing" src="{{root}}assets/flat/diagrams/wearables.svg" width="280" height="115" alt="A flexible patch follows the curved surface of the skin. A pair of contacts connects to a central sensor through flexible traces." loading="lazy" decoding="async" />
           <p class="pm-stage">Conform &amp; follow motion</p><h4>Wearables &amp; skin sensors</h4><p>Fit a curved surface and move with the body while maintaining contact and electrical function.</p><p class="pm-check"><strong>Evaluate</strong> Bending radius, repeated cycles, contact stability, and output under motion.</p>
         </article>
         <article>
-          <svg viewBox="0 0 280 115" aria-hidden="true" focusable="false"><path class="pm-app-base" d="M28 103 Q140 18 252 103 V114 H28Z"/><path class="pm-app-device" d="M42 84 Q140 6 238 84 L238 94 Q140 16 42 94Z"/><path class="pm-app-line" d="M42 89 Q140 11 238 89 M81 60V70 M120 45V55 M159 46V56 M198 61V71"/><circle cx="232" cy="22" r="10" class="pm-app-sun"/><path class="pm-app-line" d="M232 5V0 M249 22H256 M216 22H209 M232 39V45"/></svg>
+          <img class="te-drawing" src="{{root}}assets/flat/diagrams/solar-cells.svg" width="280" height="115" alt="A thin photovoltaic sheet bends to match a curved support. The grid of cells and the conducting lines follow its arch." loading="lazy" decoding="async" />
           <p class="pm-stage">Wrap a curved surface</p><h4>Conformal solar cells</h4><p>Use thin semiconductor sheets on curved supports. Edge and surface quality become part of the mechanical design.<a class="pt-cite" href="#ref-1" data-te-jump="ref-1" aria-label="Reference 1">[1]</a></p><p class="pm-check"><strong>Evaluate</strong> Surface strain, edge defects, thermal cycling, and retained efficiency.</p>
         </article>
         <article>
-          <svg viewBox="0 0 280 115" aria-hidden="true" focusable="false"><path class="pm-app-base" d="M28 94H252V101H28Z"/><path class="pm-app-device" d="M43 62 L104 62 Q122 62 125 44 Q130 12 158 12 Q190 12 194 47 Q197 74 237 74 L237 88 Q185 88 180 53 Q177 25 158 25 Q142 25 138 48 Q132 76 104 76 H43Z"/><path class="pm-app-line" d="M44 69H102 Q129 69 132 46 Q136 18 158 18 Q183 18 187 50 Q191 81 236 81"/></svg>
+          <img class="te-drawing" src="{{root}}assets/flat/diagrams/formed-foil.svg" width="280" height="115" alt="A ductile foil retains a raised arch between its flat ends after forming. The dashed line marks the original flat profile." loading="lazy" decoding="async" />
           <p class="pm-stage">Form &amp; retain a shape</p><h4>Deformable TE foils</h4><p>Roll or form a plastic semiconductor into a useful geometry, then operate it within an appropriate service window.<a class="pt-cite" href="#ref-2" data-te-jump="ref-2" aria-label="Reference 2">[2]</a></p><p class="pm-check"><strong>Evaluate</strong> Forming strain, cracking, and transport properties after deformation.</p>
         </article>
       </div>
@@ -22,7 +22,7 @@
       <details open class="pm-flex-explainer" id="pm-flexibility-explorer">
         <summary>Explore flexibility: compare the routes &amp; try the thickness demo <span aria-hidden="true">+</span></summary>
         <div class="pm-flex-explainer-body">
-<div class="pt-detailed-diagram"><figure class="pt-diagram"><picture><source media="(max-width: 520px)" srcset="{{root}}assets/research/plastic-te-flexibility-mobile.svg" width="320" height="636" /><img src="{{root}}assets/research/plastic-te-flexibility.svg" width="640" height="360" alt="Compliant architecture around rigid semiconductor islands versus plastic flow inside a continuous semiconductor." loading="lazy" decoding="async" /></picture><figcaption>Original schematic. The slip lines are symbolic, not a crystallographic model.</figcaption></figure></div>
+<div class="pt-detailed-diagram"><figure class="pt-diagram"><picture><source media="(max-width: 520px)" srcset="{{root}}assets/flat/diagrams/plastic-te-flexibility-mobile.svg" width="320" height="636" /><img src="{{root}}assets/flat/diagrams/plastic-te-flexibility.svg" width="640" height="360" alt="Rigid islands remain flat while their support and links bend. In a continuous ductile foil, plastic slip allows a new shape to persist after release. The atomic rows are schematic." loading="lazy" decoding="async" /></picture><figcaption>Original schematic. The slip lines are symbolic, not a crystallographic model.</figcaption></figure></div>
 <div class="pt-table-wrap"><table class="pt-table"><caption class="visually-hidden">Comparison of extrinsic flexibility and intrinsic plasticity</caption><thead><tr><th scope="col">Design question</th><th scope="col">Extrinsic flexibility</th><th scope="col">Intrinsic plasticity</th></tr></thead><tbody><tr><th scope="row">What changes?</th><td>Thickness, geometry, interconnects, or the supporting architecture.</td><td>Permanent deformation within the semiconductor.</td></tr><tr><th scope="row">How does it work?</th><td>Reduce strain in a thin sheet or accommodate bending between rigid elements.</td><td>Enable slip and other plastic deformation mechanisms before fracture.</td></tr><tr><th scope="row">Examples</th><td>Thin silicon sheets; rigid TE pillars in flexible supports.</td><td>Ductile α-Ag<sub>2</sub>S and selected Ag<sub>2</sub>S-based alloys.</td></tr><tr><th scope="row">What must be checked?</th><td>Curvature, surface strain, interfaces, and cyclic reliability.</td><td>Loading mode, plastic strain, toughness, and retained transport properties.</td></tr></tbody></table></div><p class="pt-note">The two routes can be combined. Thin foils made from a ductile semiconductor benefit from both their material response and their geometry.<a class="pt-cite" href="#ref-4" data-te-jump="ref-4" aria-label="Reference 4">[4]</a><a class="pt-cite" href="#ref-3" data-te-jump="ref-3" aria-label="Reference 3">[3]</a><a class="pt-cite" href="#ref-5" data-te-jump="ref-5" aria-label="Reference 5">[5]</a><a class="pt-cite" href="#ref-2" data-te-jump="ref-2" aria-label="Reference 2">[2]</a></p>
           <section class="flexibility-section" aria-labelledby="flexibility-title">
             <div class="mechanics-section-heading">
@@ -40,19 +40,6 @@
                 <svg class="flex-wafer" viewBox="0 0 700 410" role="img" aria-labelledby="flex-svg-title flex-svg-desc">
                   <title id="flex-svg-title">Thickness-dependent bending of a silicon sheet</title>
                   <desc id="flex-svg-desc">An illustrative silicon sheet bends without fracture when its surface strain stays below the assumed failure strain.</desc>
-                  <defs>
-                    <linearGradient id="flex-silicon" x1="0" y1="1" x2="0.8" y2="0">
-                      <stop offset="0" stop-color="#243b55" />
-                      <stop offset="0.38" stop-color="#446480" />
-                      <stop offset="0.7" stop-color="#8196ad" />
-                      <stop offset="1" stop-color="#343b67" />
-                    </linearGradient>
-                    <linearGradient id="flex-edge" x1="0" y1="0" x2="0" y2="1">
-                      <stop stop-color="#adbed0" /><stop offset="1" stop-color="#41566e" />
-                    </linearGradient>
-                    <radialGradient id="flex-shadow"><stop stop-color="#304957" stop-opacity="0.18" /><stop offset="1" stop-color="#304957" stop-opacity="0" /></radialGradient>
-                  </defs>
-                  <ellipse cx="350" cy="331" rx="242" ry="37" fill="url(#flex-shadow)" />
                   <path d="M65 337 H635" stroke="#cbd7d7" stroke-width="1" />
                   <g data-flex-guide fill="none" stroke="#6c8b89" stroke-width="1.2" stroke-dasharray="4 5"></g>
                   <g data-flex-sheet></g>

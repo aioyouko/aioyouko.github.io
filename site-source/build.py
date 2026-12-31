@@ -8,34 +8,41 @@ Edit these:
   site.json          sections, overview text, article titles, summaries and order
   home.html          homepage, About and Contact ({{sections}} is filled in)
   bodies/<slug>.html article text for Plastic TE Materials and Agent Workspace
-TE-PlotBench articles are cut from extractbench/index.html, so that report stays their only source.
+  zh/                Chinese copy for the same series, pages and interactive charts
+English TE-PlotBench articles and shared charts come from extractbench/index.html.
 """
-import html, json, math, pathlib, re, shutil, sys
+import calendar, html, json, math, pathlib, re, shutil, sys
 
 SRC = pathlib.Path(__file__).resolve().parent
 REPO = SRC.parent
 PREVIEW = "--out" in sys.argv
 OUT = pathlib.Path(sys.argv[sys.argv.index("--out") + 1]) if PREVIEW else REPO
-V = "20261230e"  # change after editing css or js, so browsers fetch the new file
+V = "20261231bench2"  # change after editing css or js, so browsers fetch the new file
 
-site = json.loads((SRC / "site.json").read_text())
-SERIES = site["series"]
 report = (REPO / "extractbench/index.html").read_text()
 BENCH = json.JSONDecoder().raw_decode(report[report.index("const D=") + 8:])[0]
-ARTICLES = []
-for s in SERIES:
-    s.setdefault("short", s["name"])  # breadcrumb label for a section with a long name
-    s["head"] = s["name"] if s["short"] != s["name"] else s["overview"]
-    s["list"] = [dict(a, group=g["name"], series=s) for g in s["groups"] for a in g["articles"]]
-    ARTICLES += s["list"]
+ZH_SRC = SRC / "zh"
+KINDS = {"Study": "研究论文", "Explainer": "研究笔记", "Timeline": "时间线", "Interactive": "互动演示",
+         "Results": "评测结果", "Method": "评测方法", "Examples": "案例"}
 VIEWS = {"home": "", "about": "#about", "contact": "#contact", "plastic-te": "plastic-te/", "agent-workspace": "agent-workspace/",
          "plastic-te-applications": "plastic-te/thermoelectric-cooling-for-chips/", "plastic-te-mechanics": "plastic-te/stress-strain-curves/",
          "plastic-te-ag2se": "plastic-te/ag2se-fracture-toughness/", "plastic-te-ag2ssete": "plastic-te/ductile-ag2ssete-thermoelectrics/"}
 
 
+def tr(en, zh):
+    return zh if ZH else en
+
+
 def link(root, path):
     """A link to a page of this site; previews opened from a folder need the file name."""
+    # Internal links to former articles should go straight to their new sections.
+    path = REDIRECTS.get(path, path)
     page, _, anchor = path.partition("#")
+    if page.startswith(("extractbench/", "kanatzidis-demo/")):
+        if PREVIEW:  # These standalone sites are not part of the folder preview.
+            return "https://aioyouko.github.io/" + path
+    else:
+        page = PREFIX + page
     if PREVIEW and not page.endswith(".html"):
         page += "index.html"
     return (root + page or "./") + ("#" + anchor if anchor else "")
@@ -63,7 +70,9 @@ def plain(text):
 def minutes(text):
     text = re.sub(r"<(math|svg|noscript|script)\b.*?</\1>", " ", text, flags=re.S)
     text = re.sub(r'<section class="(pt-references|reference-panel)".*?</section>', " ", text, flags=re.S)
-    return max(2, math.ceil(len(plain(text).split()) / 200))
+    words = plain(text)
+    han = r"[\u4e00-\u9fff]"
+    return max(2, math.ceil(len(re.findall(han, words)) / 350 + len(re.sub(han, " ", words).split()) / 200))
 
 
 # ---------- article bodies ----------
@@ -80,16 +89,62 @@ def bench_body(a):
             b = b.replace(head, "", 1)
         b = re.sub(r'<h3 class="mid-h trc-h">.*?</h3>', "", b)  # repeats the article title
         b = re.sub(r'\s*<p class="bk">.*?</p>', "", b, flags=re.S)
-        b = re.sub(r' aria-labelledby="(?:bgT|bnT|dsT|readT|faultT|repT|knowT|costT)"', "", b, count=1)
+        if n == 0:
+            b = re.sub(r' aria-labelledby="(?:bgT|bnT|dsT|readT|faultT|repT|knowT|costT)"', "", b, count=1)
         parts.append(b)
     return "\n".join(parts).replace("the bottleneck section", 'the <a href="#bottleneck">common errors</a>')
 
 
-for a in ARTICLES:
-    a["path"] = f'{a["series"]["id"]}/{a["slug"]}/'
-    a["body"] = bench_body(a) if "ids" in a else (SRC / "bodies" / f'{a["slug"]}.html').read_text()
-    a["min"] = minutes(a.get("intro", "") + a["body"])
-    a["thumb"] = f'assets/articles/{a["slug"]}.webp' if a["img"] == "thumb" else a["img"]
+def localize_series(s, copy):
+    """Keep the slugs, article order, illustrations and references shared."""
+    for field in ("name", "short", "overview", "intro", "summary", "line", "lede", "alt", "keys"):
+        if field in s or field in copy:
+            s[field] = copy[field]
+    month, year = s["updated"].split()
+    s["updated"] = f"{year} 年 {list(calendar.month_name).index(month)} 月"
+    if len(s["keys"]) != len(KEY[s["id"]]):
+        raise ValueError(f'Check the translated statistics for {s["id"]}')
+    for group in s["groups"]:
+        group.update(copy["groups"][group["name"]])
+        for a in group["articles"]:
+            item = copy["articles"][a["slug"]]
+            for field in ("title", "dek", "alt"):
+                if field in a:
+                    a[field] = item[field]
+            if a.get("intro") or item.get("intro"):
+                refs = "".join(re.findall(r'<a class="pt-cite".*?</a>', a.get("intro", "")))
+                a["intro"] = item["intro"] + refs.replace("Reference ", "参考文献 ")
+            for section in a.get("sections", []):
+                section["title"] = item["sections"][section["id"]]
+            a["kind"] = KINDS[a["kind"]]
+
+
+def load_series():
+    sections = json.loads((SRC / "site.json").read_text())["series"]
+    if ZH:
+        translations = json.loads((ZH_SRC / "site.json").read_text())
+        for s in sections:
+            localize_series(s, translations[s["id"]])
+        sections.sort(key=lambda s: list(translations).index(s["id"]))
+    for s in sections:
+        s.setdefault("short", s["name"])
+        s["head"] = s["name"] if s["short"] != s["name"] else s["overview"]
+        s["list"] = [dict(a, group=g["name"], series=s) for g in s["groups"] for a in g["articles"]]
+        for a in s["list"]:
+            a["path"] = f'{s["id"]}/{a["slug"]}/'
+            if "ids" in a and not ZH:
+                a["body"] = bench_body(a)
+            else:
+                a["body"] = (tr(SRC, ZH_SRC) / "bodies" / f'{a["slug"]}.html').read_text()
+            a["min"] = minutes(a.get("intro", "") + a["body"])
+            a["thumb"] = f'assets/articles/{a["slug"]}.webp' if a["img"] == "thumb" else a["img"]
+            for section in a.get("sections", []):
+                if f'id="{section["id"]}"' not in a["body"]:
+                    raise ValueError(f'Missing section {a["path"]}#{section["id"]}')
+                if "old_slug" in section:
+                    old = f'{s["id"]}/{section["old_slug"]}/'
+                    REDIRECTS[old] = a["path"] + "#" + section["id"]
+    return sections
 
 
 def finish(text, root):
@@ -98,43 +153,61 @@ def finish(text, root):
     return text.replace("{{root}}", root)
 
 
-def bench_links(body):
+def bench_links(body, series):
     body = re.sub(r'(src|href|data-full)="(figures/|explorer/)', r'\1="{{root}}extractbench/\2', body)
     def jump(m):
         if f'id="{m.group(1)}"' in body:
             return m.group(0)
-        for a in SERIES[1]["list"]:
+        for a in series["list"]:
             if f'id="{m.group(1)}"' in a["body"]:
                 return f'href="{{{{page:{a["path"]}#{m.group(1)}}}}}"'
         raise SystemExit(f"no article holds #{m.group(1)}")
     body = re.sub(r'href="#([\w-]+)"', jump, body)
-    return re.sub(r'\{\{root\}\}extractbench/explorer/"', "{{page:extractbench/explorer/}}\"", body)
+    return re.sub(r'\{\{root\}\}extractbench/(explorer/[^"]*)"', r'{{page:extractbench/\1}}"', body)
 
 
 # ---------- shared page parts ----------
 THEME_ICON = '<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.75a7.25 7.25 0 0 0 0 14.5z" fill="currentColor"/></svg>'
 
 
+def language_links(path):
+    base = "https://aioyouko.github.io/"
+    return (f'<link rel="canonical" href="{base}{PREFIX}{path}" />\n'
+            f'    <link rel="alternate" hreflang="en" href="{base}{path}" />\n'
+            f'    <link rel="alternate" hreflang="zh-CN" href="{base}zh/{path}" />')
+
+
+def language_switch(path):
+    target = tr("zh/", "") + path + ("index.html" if PREVIEW else "")
+    other = tr("zh-CN", "en")
+    return (f'<a class="language-switch" href="{{{{root}}}}{target}" lang="{other}" '
+            f'hreflang="{other}">{tr("中文", "English")}</a>')
+
+
 def nav(current):
     items = [("home", "{{page:}}", "Home"), ("blog", "{{page:blog/}}", "Blog"), ("about", "{{page:#about}}", "About"), ("contact", "{{page:#contact}}", "Contact")]
-    return "\n        ".join(f'<a href="{h}"{" aria-current=page class=is-active" if k == current else ""}>{t}</a>' for k, h, t in items)
+    labels = {"home": "首页", "blog": "博客", "about": "关于我", "contact": "联系"}
+    return "\n        ".join(f'<a href="{h}"{" aria-current=page class=is-active" if k == current else ""}>{tr(t, labels[k])}</a>' for k, h, t in items)
 
 
 def page(a_title, desc, path, current, main, css, js, bench=False, body_class=""):
-    root = "../" * path.count("/")
+    root = "../" * (PREFIX + path).count("/")
+    js = ["language", *js]
+    if "assets/flat/" in main:
+        js = [*js, "te-illustrations"]
     ids = ('id="siteNav"', 'id="themeBtn"', 'id="navToggle" aria-controls="siteNav"') if bench else ("data-nav", "data-theme-toggle", "data-nav-toggle")
     boot = ('if(t)document.documentElement.dataset.theme=t' if bench else
             'if(t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches)document.body.classList.add("te-dark")')
     boot = '<script>try{var t=localStorage.getItem("te-theme")||localStorage.getItem("tepb-theme");%s}catch(e){}</script>' % boot
     out = f'''<!doctype html>
 <!-- Built by site-source/build.py. Edit the files in site-source/ instead of this page. -->
-<html lang="en">
+<html lang="{LANG}">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="{html.escape(plain(desc))}" />
     <title>{html.escape(plain(a_title))} | Heyang Chen</title>
-    <link rel="canonical" href="https://aioyouko.github.io/{path}" />
+    {language_links(path)}
     <link rel="icon" href="{{{{root}}}}favicon.ico?v=2" sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href="{{{{root}}}}assets/profile/favicon-32.png?v=2" />
     <link rel="apple-touch-icon" href="{{{{root}}}}assets/profile/apple-touch-icon.png" />
@@ -142,26 +215,27 @@ def page(a_title, desc, path, current, main, css, js, bench=False, body_class=""
   </head>
   <body class="{body_class}">
     {"" if bench else boot}
-    <a class="blog-skip" href="#main">Skip to content</a>
+    <a class="blog-skip" href="#main">{tr("Skip to content", "跳到正文")}</a>
     <header class="{"header" if bench else "site-header"}" data-header>
-      <a class="brand" href="{{{{page:}}}}" aria-label="Heyang Chen homepage"><span class="brand-mark" aria-hidden="true"><img src="{{{{root}}}}assets/profile/cat-avatar-popout.png" alt="" width="36" height="48" decoding="async" /></span><span>Heyang Chen</span></a>
-      <nav class="site-nav" aria-label="Primary navigation" {ids[0]}>
+      <a class="brand" href="{{{{page:}}}}" aria-label="{tr("Heyang Chen homepage", "Heyang Chen 的主页")}"><span class="brand-mark" aria-hidden="true"><img src="{{{{root}}}}assets/profile/cat-avatar-popout.png" alt="" width="36" height="48" decoding="async" /></span><span>Heyang Chen</span></a>
+      <nav class="site-nav" aria-label="{tr("Primary navigation", "主导航")}" {ids[0]}>
         {nav(current)}
       </nav>
       <div class="header-tools">
-        <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode" {ids[1]}>{THEME_ICON}</button>
-        <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" {ids[2]}><span></span><span></span></button>
+        {language_switch(path)}
+        <button class="theme-toggle" type="button" aria-label="{tr("Dark mode", "深色模式")}" aria-pressed="false" title="{tr("Switch to dark mode", "切换至深色模式")}" {ids[1]}>{THEME_ICON}</button>
+        <button class="nav-toggle" type="button" aria-label="{tr("Toggle navigation", "展开或收起导航")}" aria-expanded="false" {ids[2]}><span></span><span></span></button>
       </div>
     </header>
     <main id="main">
 {main}
     </main>
-    <footer class="blog-footer"><div class="blog-shell"><span>Heyang Chen</span><span><a href="{{{{page:blog/}}}}">Blog</a><a href="{{{{page:#about}}}}">About</a><a href="{{{{page:#contact}}}}">Contact</a></span></div></footer>
+    <footer class="blog-footer"><div class="blog-shell"><span>Heyang Chen</span><span><a href="{{{{page:blog/}}}}">{tr("Blog", "博客")}</a><a href="{{{{page:#about}}}}">{tr("About", "关于我")}</a><a href="{{{{page:#contact}}}}">{tr("Contact", "联系")}</a></span></div></footer>
     {'<div class="tip" id="tip" role="status"></div>' if bench else ""}
     {"    ".join(f'<script src="{{{{root}}}}assets/{j}.js?v={V}"></script>{chr(10)}' for j in js)}  </body>
 </html>
 '''
-    write(path + "index.html", finish(re.sub(r"\n\s*\n+", "\n", out), root))
+    write(PREFIX + path + "index.html", finish(re.sub(r"\n\s*\n+", "\n", out), root))
 
 
 def write(path, text):
@@ -170,29 +244,59 @@ def write(path, text):
     f.write_text(text)
 
 
+def redirect(old, new):
+    """Keep bookmarks working on the static site and in local previews."""
+    page_path, anchor = new.split("#")
+    target = link("../" * (PREFIX + old).count("/"), page_path)
+    write(PREFIX + old + "index.html", f'''<!doctype html>
+<!-- Built by site-source/build.py. -->
+<html lang="{LANG}">
+  <head>
+    <meta charset="utf-8" />
+    <title>{tr("Article moved", "文章已迁移")} | Heyang Chen</title>
+    <link rel="canonical" href="https://aioyouko.github.io/{PREFIX}{page_path}" />
+    <script>location.replace("{target}" + location.search + (location.hash || "#{anchor}"))</script>
+    <noscript><meta http-equiv="refresh" content="0; url={target}#{anchor}" /></noscript>
+  </head>
+  <body><a href="{target}#{anchor}">{tr("Continue to the article", "前往文章")}</a></body>
+</html>
+''')
+
+
 def meta(a):
-    return f'<span class="blog-meta">{a["group"]} · {a["min"]} min</span>'
+    return f'<span class="blog-meta">{a["group"]} · {a["min"]}{tr(" min", " 分钟")}</span>'
+
+
+def cover(item):
+    """Use a full illustration on the page when the editor supplied a description."""
+    if not item.get("alt"):
+        return ""
+    src = item.get("thumb", item["img"])
+    return f'<img class="blog-cover" src="{{{{root}}}}{src}" width="640" height="360" alt="{html.escape(item["alt"])}" />'
 
 
 # ---------- articles ----------
 def article(a):
     s = a["series"]
     bench, ws = "ids" in a, a.get("wrap") == "ws"
-    body = bench_links(a["body"]) if bench else a["body"]
+    body = bench_links(a["body"], s) if bench else a["body"]
     i = s["list"].index(a)
     prev, nxt = (s["list"][i - 1] if i else None), (s["list"][i + 1] if i + 1 < len(s["list"]) else None)
-    more = "".join(f'<a class="blog-next" href="{{{{page:{x["path"]}}}}}"><span>{w}</span><b>{x["title"]}</b></a>' for w, x in (("Previous", prev), ("Next", nxt)) if x)
+    more = "".join(f'<a class="blog-next" href="{{{{page:{x["path"]}}}}}"><span>{w}</span><b>{x["title"]}</b></a>' for w, x in ((tr("Previous", "上一篇"), prev), (tr("Next", "下一篇"), nxt)) if x)
+    jumps = "".join(f'<a href="#{part["id"]}">{part["title"]}</a>' for part in a.get("sections", []))
+    if jumps:
+        jumps = f'<nav class="blog-links blog-jumps" aria-label="{tr("On this page", "文章目录")}">{jumps}</nav>'
     head = f'''<header class="blog-head">
-  <p class="blog-crumb"><a href="{{{{page:blog/}}}}">Blog</a><span aria-hidden="true">/</span><a href="{{{{page:{s["id"]}/}}}}">{s["short"]}</a><span aria-hidden="true">/</span>{a["group"]}</p>
+  <p class="blog-crumb"><a href="{{{{page:blog/}}}}">{tr("Blog", "博客")}</a><span aria-hidden="true">/</span><a href="{{{{page:{s["id"]}/}}}}">{s["short"]}</a><span aria-hidden="true">/</span>{a["group"]}</p>
   <h1>{a["title"]}</h1>
   <p class="blog-dek">{a["dek"]}</p>
-  <p class="blog-meta">{a["kind"]} · {a["min"]} min read · Updated {s["updated"]}</p>
-</header>
+  <p class="blog-meta">{a["kind"]} · {a["min"]}{tr(" min read · Updated ", " 分钟 · ")}{s["updated"]}</p>
+{cover(a)}{jumps}</header>
 {f'<p class="blog-intro">{a["intro"]}</p>' if a.get("intro") else ""}'''
-    foot = f'<nav class="blog-more" aria-label="More in this series">{more}<a class="blog-all" href="{{{{page:{s["id"]}/}}}}">{s["overview"]}</a></nav>'
+    foot = f'<nav class="blog-more" aria-label="{tr("More in this series", "本系列其他文章")}">{more}<a class="blog-all" href="{{{{page:{s["id"]}/}}}}">{s["overview"]}</a></nav>'
     if bench:
         main = f'<div class="shell blog-article">\n{head}\n{body}\n{foot}\n</div>'
-        return page(a["title"], a["dek"], a["path"], "blog", main, ["bench", "cation", "blog"], ["bench", "cation"], bench=True, body_class="blog-bench")
+        return page(a["title"], a["dek"], a["path"], "blog", main, ["bench", "cation", "blog"], [tr("bench", "bench-zh"), "cation"], bench=True, body_class="blog-bench")
     js = ["blog"]
     if "data-flex-demo" in body: js.append("mechanics")
     if "data-ductility-map" in body: js += ["research/ductility-map-data", "ductility-map"]
@@ -201,21 +305,24 @@ def article(a):
     js += ["te-materials", "te-theme", "cation"]
     if ws:
         attrs = f'class="page-view ws-page is-active" id="agent-workspace" data-gallery-url="{{{{page:agent-workspace/figure-gallery/}}}}" data-skills-url="{{{{page:agent-workspace/five-agent-skills/}}}}" data-console-url="{{{{page:agent-workspace/live-console/}}}}"'
-        css, shell = ["styles", "te-dark", "site-theme", "workspace"], "page-shell ws-shell"
+        css, shell = ["styles", "te-dark", "site-theme", "workspace-colors", "workspace"], "page-shell ws-shell"
     else:
         attrs = f'class="page-view pt-page te-research is-active{" te-lab" if "te-lab" in a["wrap"] else ""}" id="{a["view"]}"'
         css, shell = PT_CSS, "page-shell"
-    dialog = DIALOG if "data-te-figure" in body else ""
+    dialog = figure_dialog() if "data-te-figure" in body else ""
     main = f'<article {attrs}><div class="{shell} blog-article">\n{head}\n{body}\n{foot}\n</div></article>\n{dialog}'
     page(a["title"], a["dek"], a["path"], "blog", main, css + ["cation", "blog"], js, body_class="" if ws else "plastic-te-active")
 
 
 PT_CSS = ["styles", "mechanics", "te-materials", "plastic-te", "ductility-map", "thermoelectric-lab", "te-system", "te-dark", "site-theme"]
-DIALOG = '''<dialog class="te-figure-dialog" id="te-figure-dialog" aria-labelledby="te-figure-title" aria-describedby="te-figure-caption">
-  <div class="te-dialog-header"><h3 id="te-figure-title">Research figure</h3><button class="te-dialog-close" type="button" aria-label="Close figure" data-te-close autofocus>×</button></div>
+
+
+def figure_dialog():
+    return f'''<dialog class="te-figure-dialog" id="te-figure-dialog" aria-labelledby="te-figure-title" aria-describedby="te-figure-caption">
+  <div class="te-dialog-header"><h3 id="te-figure-title">{tr("Research figure", "论文插图")}</h3><button class="te-dialog-close" type="button" aria-label="{tr("Close figure", "关闭插图")}" data-te-close autofocus>×</button></div>
   <img alt="" />
   <p id="te-figure-caption"></p>
-  <a class="te-dialog-original" data-te-full-size target="_blank" rel="noopener">Open full-resolution figure ↗</a>
+  <a class="te-dialog-original" data-te-full-size target="_blank" rel="noopener">{tr("Open full-resolution figure", "查看高清原图")} ↗</a>
 </dialog>'''
 
 
@@ -226,28 +333,48 @@ KEY = {"plastic-te": [("97%", "tensile elongation of a cubic Ag<sub>2</sub>(S,Se
        "agent-workspace": [("14", "command-line tools", "live-console"), ("5", "agent skills", "five-agent-skills"), ("8", "worked cases", "eight-worked-cases"), ("102", "tests", "tests-and-reliability")]}
 
 
+def thumbnail(a):
+    dark = f' data-dark-src="{{{{root}}}}{a["dark_img"]}"' if a.get("dark_img") else ""
+    return f'<img src="{{{{root}}}}{a["thumb"]}"{dark} width="640" height="360" alt="" loading="lazy" />'
+
+
 def card(a):
-    return (f'<a class="blog-card" href="{{{{page:{a["path"]}}}}}"><img src="{{{{root}}}}{a["thumb"]}" width="640" height="360" alt="" loading="lazy" />'
+    return (f'<a class="blog-card" href="{{{{page:{a["path"]}}}}}">{thumbnail(a)}'
             f'<b>{a["title"]}</b><span>{a["dek"]}</span>{meta(a)}</a>')
+
+
+def report_links(details=False):
+    items = [
+        ("extractbench/", tr("Full report", "完整报告（英文）"),
+         tr("Every section and chart of the benchmark on one page.", "查看全部评测结果和图表。")),
+        ("extractbench/explorer/", tr("Curve Explorer", "曲线浏览器（英文）"),
+         tr("Every curve each model returned, next to the measurements.", "逐条对比模型读数与实测曲线。"))
+    ]
+    links = []
+    for path, title, text in items:
+        content = f"<b>{title}</b><span>{text}</span>" if details else title
+        links.append(f'<a href="{{{{page:{path}}}}}">{content}</a>')
+    return "".join(links)
 
 
 def series(s):
     """The general page of a section: what it is about, part by part, with the articles of each part."""
-    keys = "".join(f'<a href="{{{{page:{s["id"]}/{slug}/}}}}"><strong>{n}</strong><span>{t}</span></a>' for n, t, slug in KEY[s["id"]])
+    keys = "".join(f'<a href="{{{{page:{s["id"]}/{slug}/}}}}"><strong>{n}</strong><span>{s["keys"][i] if ZH else t}</span></a>' for i, (n, t, slug) in enumerate(KEY[s["id"]]))
     parts = []
     for g in s["groups"]:
-        rows = "".join(f'<li><a href="{{{{page:{a["path"]}}}}}"><img src="{{{{root}}}}{a["thumb"]}" width="640" height="360" alt="" loading="lazy" /><span><b>{a["title"]}</b><span>{a["dek"]}</span><em>{a["min"]} min</em></span></a></li>'
+        rows = "".join(f'<li><a href="{{{{page:{a["path"]}}}}}">{thumbnail(a)}<span><b>{a["title"]}</b><span>{a["dek"]}</span><em>{a["min"]}{tr(" min", " 分钟")}</em></span></a></li>'
                        for a in s["list"] if a["group"] == g["name"])
         parts.append(f'<section class="blog-part"><div><h2>{g["heading"]}</h2>{"".join(f"<p>{x}</p>" for x in g["text"])}</div><ol class="blog-rows">{rows}</ol></section>')
     tools = ""
     if s["report"]:
-        tools = ('<aside class="blog-tools"><a href="{{page:extractbench/}}"><b>Full report</b><span>Every section and chart of the benchmark on one page.</span></a>'
-                 '<a href="{{page:extractbench/explorer/}}"><b>Curve Explorer</b><span>Every curve each model returned, next to the measurements.</span></a></aside>')
+        tools = '<aside class="blog-tools">' + report_links(details=True) + '</aside>'
     if s["id"] == "agent-workspace":
-        tools = '<aside class="blog-tools"><a href="https://github.com/aioyouko/TEDEX" target="_blank" rel="noopener"><b>TEDEX on GitHub</b><span>The code, the demo data and all eight worked cases.</span></a></aside>'
+        label = tr("TEDEX on GitHub", "TEDEX 源码")
+        text = tr("The code, the demo data and all eight worked cases.", "在 GitHub 查看代码、数据和八个案例。")
+        tools = f'<aside class="blog-tools"><a href="https://github.com/aioyouko/TEDEX" target="_blank" rel="noopener"><b>{label}</b><span>{text}</span></a></aside>'
     main = f'''<div class="blog-shell blog-series">
-<header class="blog-head"><p class="blog-crumb"><a href="{{{{page:blog/}}}}">Blog</a><span aria-hidden="true">/</span>{s["short"]}</p><h1>{s["head"]}</h1><p class="blog-dek">{s["lede"]}</p>
-<p class="blog-meta">Overview · {len(s["list"])} articles · Updated {s["updated"]}</p></header>
+<header class="blog-head"><p class="blog-crumb"><a href="{{{{page:blog/}}}}">{tr("Blog", "博客")}</a><span aria-hidden="true">/</span>{s["short"]}</p><h1>{s["head"]}</h1><p class="blog-dek">{s["lede"]}</p>
+<p class="blog-meta">{tr("Overview", "专题概览")} · {len(s["list"])}{tr(" articles · Updated ", " 篇文章 · ")}{s["updated"]}</p>{cover(s)}</header>
 <p class="blog-intro">{s["intro"]}</p>
 <div class="blog-keys">{keys}</div>
 {"".join(parts)}
@@ -263,12 +390,14 @@ def chart():
     W, H, L, R, T, B = 640, 400, 46, 12, 34, 46
     x = lambda t: L + (t - 290) / 520 * (W - L - R)
     y = lambda v: H - B - v / 12 * (H - B - T)
-    o = [f'<svg class="blog-chart" viewBox="0 0 {W} {H}" role="img" aria-label="Power factor against temperature. Hollow circles are the measurements; filled points are the values {hero["m"]} returned. {hero["ok"][2]} of {hero["n"]} returned points are right.">']
+    label = tr(f'Power factor against temperature. Hollow circles are the measurements; filled points are the values {hero["m"]} returned. {hero["ok"][2]} of {hero["n"]} returned points are right.',
+               f'功率因子随温度的变化。空心圆为实测值，实心点为 {hero["m"]} 的读数，共 {hero["n"]} 个点，读对 {hero["ok"][2]} 个。')
+    o = [f'<svg class="blog-chart" viewBox="0 0 {W} {H}" role="img" aria-label="{label}">']
     for v in range(0, 13, 3):
         o.append(f'<line class="g" x1="{L}" x2="{W - R}" y1="{y(v):.1f}" y2="{y(v):.1f}"/><text x="{L - 8}" y="{y(v) + 4:.1f}" text-anchor="end">{v}</text>')
     for t in range(300, 801, 100):
         o.append(f'<text x="{x(t):.1f}" y="{H - B + 20}" text-anchor="middle">{t}</text>')
-    o.append(f'<text class="k" x="8" y="16">Power factor (mW m⁻¹ K⁻²)</text><text class="k" x="{(L + W - R) / 2}" y="{H - 6}" text-anchor="middle">Temperature (K)</text>')
+    o.append(f'<text class="k" x="8" y="16">{tr("Power factor", "功率因子")} (mW m⁻¹ K⁻²)</text><text class="k" x="{(L + W - R) / 2}" y="{H - 6}" text-anchor="middle">{tr("Temperature", "温度")} (K)</text>')
     for c in gold:
         o.append('<path class="m" d="' + "".join(("L" if i else "M") + f"{x(t):.1f} {y(v):.1f}" for i, (t, v) in enumerate(c)) + '"/>')
         o += [f'<circle class="m" cx="{x(t):.1f}" cy="{y(v):.1f}" r="4.6"/>' for t, v in c]
@@ -281,46 +410,95 @@ def blog():
     """The blog page: every section with its overview and all its articles."""
     svg, hero = chart()
     k = '<svg viewBox="0 0 12 12" aria-hidden="true"><circle class="%s" cx="6" cy="6" r="4"/></svg>'
-    svg = (f'<figure class="blog-plot">{svg}<figcaption><span class="key">{k % "m"}Measured</span><span class="key">{k % "ok"}Returned, right</span><span class="key">{k % "no"}Returned, wrong</span>'
+    svg = (f'<figure class="blog-plot">{svg}<figcaption><span class="key">{k % "m"}{tr("Measured", "实测值")}</span><span class="key">{k % "ok"}{tr("Returned, right", "读数正确")}</span><span class="key">{k % "no"}{tr("Returned, wrong", "读数错误")}</span>'
            f'<span>{hero["m"]}</span></figcaption></figure>')
-    navhtml = "".join(f'<a href="#{s["id"]}"><strong>{s["name"]}</strong><span>{s["line"]}</span><em>Overview and {len(s["list"])} articles</em></a>' for s in SERIES)
+    navhtml = ""
+    for s in SERIES:
+        title = tr(s["name"], s["short"])
+        description = tr(f'<span>{s["line"]}</span>', "")
+        count = len(s["list"])
+        label = tr(f"Overview and {count} articles", f"{count} 篇文章")
+        navhtml += f'<a href="#{s["id"]}"><strong>{title}</strong>{description}<em>{label}</em></a>'
     blocks = []
     for s in SERIES:
         pic = svg if s["img"] == "chart" else f'<figure><img src="{{{{root}}}}{s["img"]}" width="640" height="360" alt="" loading="lazy" /></figure>'
-        extra = '<p class="blog-extra"><a href="{{page:extractbench/}}">Full report</a><a href="{{page:extractbench/explorer/}}">Curve Explorer</a></p>' if s["report"] else ""
+        extra = f'<p class="blog-extra">{report_links()}</p>' if s["report"] else ""
         blocks.append(f'''<section class="blog-block" id="{s["id"]}" aria-labelledby="{s["id"]}-h">
   <header{" class=is-long" if len(s["name"]) > 40 else ""}><h2 id="{s["id"]}-h" tabindex="-1">{s["name"]}</h2><p>{s["line"]}</p></header>
-  <a class="blog-over" href="{{{{page:{s["id"]}/}}}}">{pic}<div><h3>{s["overview"]}</h3><p>{s["summary"]}</p><span class="blog-meta">Overview · Updated {s["updated"]}</span></div></a>
+  <a class="blog-over" href="{{{{page:{s["id"]}/}}}}">{pic}<div><h3>{s["overview"]}</h3><p>{s["summary"]}</p><span class="blog-meta">{tr("Overview · Updated ", "专题概览 · ")}{s["updated"]}</span></div></a>
   <div class="blog-cards">{"".join(card(a) for a in s["list"])}</div>{extra}
 </section>''')
     main = f'''<div class="blog-shell blog-index">
-<header class="blog-head"><h1>Blog</h1><p class="blog-dek">Articles on thermoelectric materials, reading scientific figures with AI, and tools for lab data.</p></header>
-<nav class="blog-nav" aria-label="Sections">{navhtml}</nav>
+<header class="blog-head"><h1>{tr("Blog", "博客")}</h1><p class="blog-dek">{tr("Articles on thermoelectric materials, reading scientific figures with AI, and tools for lab data.", "用 AI 读论文图表，分析热电材料数据。")}</p></header>
+<nav class="blog-nav" aria-label="{tr("Sections", "专题目录")}">{navhtml}</nav>
 {"".join(blocks)}
 </div>'''
-    page("Blog", "Articles by Heyang Chen on plastic thermoelectric materials, the TE-PlotBench benchmark and the Agent Workspace.", "blog/", "blog", main, ["styles", "te-dark", "site-theme", "cation", "blog"], ["blog", "te-theme", "cation"])
+    desc = tr("Articles by Heyang Chen on plastic thermoelectric materials, the TE-PlotBench benchmark and the Agent Workspace.",
+              "Heyang Chen 的研究博客，涵盖 TE-PlotBench、TEDEX 和塑性热电材料。")
+    page(tr("Blog", "博客"), desc, "blog/", "blog", main, ["styles", "te-dark", "site-theme", "cation", "blog"], ["blog", "te-theme", "cation"])
 
 
 def home():
     """The homepage shows each section once, with a few of its articles."""
     PICK = {"plastic-te": ["ductile-ag2ssete-thermoelectrics", "ag2se-fracture-toughness", "ductility-map-of-semiconductors"],
             "figures-to-data": ["common-errors-in-figure-reading", "single-plots-and-multi-panel-figures", "cost-and-accuracy"],
-            "agent-workspace": ["live-console", "eight-worked-cases", "figure-gallery"]}
+            "agent-workspace": ["live-console", "five-agent-skills", "eight-worked-cases"]}
     cols = []
     for s in SERIES:
-        img = "assets/articles/common-errors-in-figure-reading.webp" if s["img"] == "chart" else s["img"]
+        img = s.get("home_img", s["img"])
         items = "".join(f'<li><a href="{{{{page:{a["path"]}}}}}">{a["title"]}</a></li>' for a in s["list"] if a["slug"] in PICK[s["id"]])
         cols.append(f'''<div class="blog-col"><a class="blog-card" href="{{{{page:{s["id"]}/}}}}"><img src="{{{{root}}}}{img}" width="640" height="360" alt="" /><b>{s["name"]}</b><span>{s["line"]}</span></a>
-<ul>{items}</ul><a class="blog-all" href="{{{{page:blog/#{s["id"]}}}}}">All {len(s["list"])} articles</a></div>''')
-    t = (SRC / "home.html").read_text()
+<ul>{items}</ul><a class="blog-all" href="{{{{page:blog/#{s["id"]}}}}}">{tr("All ", "全部 ")}{len(s["list"])}{tr(" articles", " 篇文章")}</a></div>''')
+    t = (tr(SRC, ZH_SRC) / "home.html").read_text()
+    t = t.replace("{{alternates}}", language_links("")).replace("{{language}}", language_switch(""))
     for a, b in (("{{sections}}", "\n".join(cols)), ("{{v}}", V), ("{{count}}", str(len(ARTICLES)))):
         t = t.replace(a, b)
-    write("index.html", finish(t, ""))
+    write(PREFIX + "index.html", finish(t, tr("", "../")))
 
 
 # ---------- TE-PlotBench css and js, taken from the report ----------
+def chart_copy(script, name):
+    """Translate literal labels in one of the report's two scripts in a single pass."""
+    labels = json.loads((ZH_SRC / name).read_text())
+    pattern = "|".join(map(re.escape, sorted(labels, key=len, reverse=True)))
+    seen = set()
+    def lookup(match):
+        key = match.group()
+        seen.add(key)
+        return labels[key]
+    result = re.sub(pattern, lookup, script)
+    if seen != labels.keys():
+        raise ValueError(f"Review changed chart labels in {name}: {labels.keys() - seen}")
+    return result
+
+
+def chinese_bench(js):
+    """Localize the author's annotations, preserving prompts, model replies and data."""
+    traces = json.loads((ZH_SRC / "traces.json").read_text())
+    start = js.index("const D=") + len("const D=")
+    data, end = json.JSONDecoder().raw_decode(js, start)
+    for case in data["tr"]:
+        for field in ("title", "fig", "lead", "why", "wl", "note"):
+            if case.get(field):
+                case[field] = traces[case[field]]
+        for step in case["s"]:
+            step[2] = traces[step[2]]
+        for sample in case.get("names", []):
+            sample[0] = traces[sample[0]]
+    details = js.index("(function(){", end)
+    return (js[:start] + json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+            + chart_copy(js[end:details], "bench.json")
+            + chart_copy(js[details:], "bench-details.json"))
+
+
 def bench_assets():
     css = re.search(r"<style>(.*?)</style>", report, re.S).group(1)
+    # Reuse Bench's Catppuccin palettes without loading its page layout. The
+    # workspace uses body.te-dark for both the system theme and manual toggle.
+    latte, macchiato = re.findall(r':root(?:\[data-theme="dark"\])?\s*\{(\s*--ctp-base:[^{}]+)\}', css)
+    write("assets/workspace-colors.css",
+          "/* Built by site-source/build.py from extractbench/index.html. */\n"
+          f".ws-page {{{latte}}}\nbody.te-dark .ws-page {{{macchiato}}}\n")
     js = "\n".join(re.findall(r"<script>(.*?)</script>", report[report.index("</footer>"):], re.S))
     # The charts look up elements from the whole report. An article holds only a part of it, so
     # missing ones come from an empty, detached copy of the report's tags and draw nothing.
@@ -334,6 +512,7 @@ def bench_assets():
           "const one = (q) => document.querySelector(q) || bones.content.querySelector(q);\n" + js)
     write("assets/bench.css", "/* Built by site-source/build.py from extractbench/index.html. */" + css)
     write("assets/bench.js", js)
+    write("assets/bench-zh.js", chinese_bench(js))
 
 
 if PREVIEW:
@@ -341,13 +520,21 @@ if PREVIEW:
     shutil.copytree(REPO / "assets", OUT / "assets", dirs_exist_ok=True)
     shutil.copy(REPO / "favicon.ico", OUT)
 bench_assets()
-for a in ARTICLES:
-    article(a)
-for s in SERIES:
-    series(s)
-blog()
-home()
-print(len(ARTICLES), "articles,", len(SERIES), "overview pages, the blog page and the homepage written to", OUT)
-for a in ARTICLES:
-    if not (REPO / a["thumb"].split("?")[0]).exists():
-        print("missing image:", a["thumb"])
+for LANG in ("en", "zh-CN"):
+    ZH = LANG == "zh-CN"
+    PREFIX = tr("", "zh/")
+    REDIRECTS = {}
+    SERIES = load_series()
+    ARTICLES = [a for s in SERIES for a in s["list"]]
+    for old, new in REDIRECTS.items():
+        redirect(old, new)
+    for a in ARTICLES:
+        article(a)
+        for img in (a["thumb"], a.get("dark_img")):
+            if img and not (REPO / img.split("?")[0]).exists():
+                print("missing image:", img)
+    for s in SERIES:
+        series(s)
+    blog()
+    home()
+    print(LANG, len(ARTICLES), "articles,", len(SERIES), "overview pages, blog and homepage written to", OUT / PREFIX)

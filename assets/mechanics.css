@@ -11,9 +11,9 @@
 .mechanics-section-heading .section-kicker span, .mechanics-intrinsic .section-kicker span { margin-right: 0.7rem; color: var(--copper); }
 .mechanics-section-heading h3, .mechanics-intrinsic h3 { font-family: var(--font-serif); font-size: clamp(1.9rem, 3vw, 2.5rem); line-height: 1.15; font-weight: 600; }
 .mechanics-section-heading > p:last-child { max-width: 710px; margin-top: 0.7rem; color: var(--muted); line-height: 1.7; font-size: 0.94rem; }
-.flex-demo { --flex-accent: #0b766b; --flex-critical: 16.667%; display: grid; grid-template-columns: minmax(0, 1fr) 318px; overflow: hidden; border: 1px solid #d4dedb; border-radius: 10px; background: #fff; box-shadow: 0 12px 36px #243b5510; }
+.flex-demo { --flex-accent: #0b766b; --flex-critical: 16.667%; display: grid; grid-template-columns: minmax(0, 1fr) 318px; overflow: hidden; border: 1px solid #d4dedb; border-radius: 10px; background: #fff; box-shadow: none; }
 .flex-demo[data-state="fracture"], .flex-demo[data-state="limit"] { --flex-accent: #a34630; }
-.flex-stage { display: flex; flex-direction: column; min-width: 0; padding: 1.5rem 1.6rem 1rem; background: radial-gradient(ellipse at 55% 48%, #fff 0, #f0f5f4 70%, #eaf0ef 100%); }
+.flex-stage { display: flex; flex-direction: column; min-width: 0; padding: 1.5rem 1.6rem 1rem; background: #f1f5f8; }
 .flex-stage-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.8rem; }
 .flex-specimen { display: flex; align-items: center; gap: 0.65rem; color: #40565b; font-size: 0.73rem; font-weight: 600; }
 .flex-si { display: grid; place-items: center; width: 33px; height: 36px; border: 1px solid #b2c1c7; border-radius: 3px; color: #2a455a; font-size: 1.1rem; font-family: var(--font-serif); }
@@ -140,4 +140,9 @@
   .flex-metrics p { grid-column: 1; font-size: 0.61rem; }
   .mechanics-literature { padding: 1.25rem; }
   .mechanics-reference { grid-template-columns: 1fr; gap: 0.4rem; }
+}
+
+@media (max-width: 540px) {
+  .flex-wafer text { font-size: 23px; }
+  .flex-wafer .flex-svg-label { font-size: 19px; }
 }

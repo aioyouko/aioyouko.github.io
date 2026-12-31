@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 636" role="img" aria-labelledby="flex-title flex-desc">
+  <title id="flex-title">Two routes to deformable electronics</title>
+  <desc id="flex-desc">Rigid islands remain flat while their support and links bend. In a continuous ductile foil, plastic slip allows a new shape to persist after release. The atomic rows are schematic.</desc>
+  <style>
+    :root{--paper:#F1F5F8;--ink:#203951;--muted:#536C82;--blue:#477DBD;--red:#DC655D;--teal:#18847E;--gold:#EDAE4B;--pale:#CEE0F3;--soft:#BDE5D9;--pink:#F7D5D0;--white:#FFFFFF;--navy:#1B3551;--hot:#AD433D;--cold:#2B5E9F;--deep:#086862}
+    @media (prefers-color-scheme:dark){:root{--paper:#1E273D;--ink:#DFE9FB;--muted:#A9BBD7;--blue:#8AB8F3;--red:#F58C88;--teal:#74CFBF;--gold:#F5C67B;--pale:#31496D;--soft:#244D50;--pink:#623A4C;--white:#FFFFFF;--navy:#192C46;--hot:#FFAAA4;--cold:#A9D2FF;--deep:#8BE3CF}}
+  </style>
+  <style>
+    text { font-family: Helvetica, Arial, sans-serif; fill: var(--ink); font-size: 14px; }
+    .heading { font-size: 20px; font-weight: 700; letter-spacing: -.45px; }
+    .letter { font-size: 16px; font-weight: 700; fill: var(--paper); text-anchor: middle; }
+    .label { font-weight: 700; }
+    .lead { fill: none; stroke: var(--ink); stroke-width: 1.25; }
+    .caption { text-anchor: middle; }
+  </style>
+  <defs>
+    <pattern id="fine-dots" width="5" height="5" patternUnits="userSpaceOnUse">
+      <circle cx="2.5" cy="2.5" r=".82" fill="var(--ink)"/>
+    </pattern>
+    <g id="island">
+      <rect x="-18" y="-27" width="36" height="28" fill="var(--blue)"/>
+      <path d="M-18 -4H18" stroke="var(--ink)" stroke-width="4"/>
+    </g>
+    <g id="link">
+      <path d="M-20 0C-12 0 -14 -20 0 -20S12 0 20 0" stroke="var(--red)" stroke-width="5" fill="none"/>
+      <circle cx="-20" r="3.5" fill="var(--red)"/><circle cx="20" r="3.5" fill="var(--red)"/>
+    </g>
+    <path id="arc" d="M26.42 218.87A177 177 0 0 1 293.58 218.87L278.49 232A157 157 0 0 0 41.51 232Z"/>
+    <path id="continuous" d="M22 149C52 149 60 99 103 99S172 163 216 163C256 163 263 114 297 114" fill="none"/>
+    <g id="planes" fill="var(--blue)">
+      <circle cx="-22" r="4.5"/><circle cx="-11" r="4.5"/><circle r="4.5"/><circle cx="11" r="4.5"/><circle cx="22" r="4.5"/>
+    </g>
+    <circle id="anchor" r="3.4" fill="var(--ink)" stroke="var(--paper)" stroke-width="1.3"/>
+  </defs>
+  <rect width="100%" height="100%" fill="var(--paper)"/>
+  <path d="M20 318H300" stroke="var(--ink)" stroke-width="1.5"/>
+  <g id="extrinsic-flexibility" transform="translate(0 0)">
+    <rect x="20" y="16" width="26" height="26" fill="var(--blue)"/>
+    <text class="letter" x="33" y="35">A</text>
+    <text class="heading" x="56" y="36">Extrinsic flexibility</text>
+    <text class="label" x="21" y="78">Rigid islands</text>
+    <text class="label" x="299" y="78" text-anchor="end">Flexible links</text>
+    <g id="compliant-substrate">
+      <use href="#arc" fill="var(--soft)"/>
+      <use href="#arc" fill="url(#fine-dots)"/>
+    </g>
+    <g id="rigid-islands" transform="translate(160 335)">
+      <use href="#island" transform="rotate(-36) translate(0 -177)"/>
+      <use href="#island" transform="rotate(-18) translate(0 -177)"/>
+      <use href="#island" transform="translate(0 -177)"/>
+      <use href="#island" transform="rotate(18) translate(0 -177)"/>
+      <use href="#island" transform="rotate(36) translate(0 -177)"/>
+    </g>
+    <g id="flexible-links" transform="translate(160 335)">
+      <use href="#link" transform="rotate(-27) translate(0 -202)"/>
+      <use href="#link" transform="rotate(-9) translate(0 -202)"/>
+      <use href="#link" transform="rotate(9) translate(0 -202)"/>
+      <use href="#link" transform="rotate(27) translate(0 -202)"/>
+    </g>
+    <g class="lead">
+      <path d="M27 86V139L48 181"/>
+      <path d="M257 86V101L195 116"/>
+      <path d="M160 168V217"/>
+    </g>
+    <use href="#anchor" x="48" y="181"/>
+    <use href="#anchor" x="195" y="116"/>
+    <use href="#anchor" x="160" y="168"/>
+    <text class="label" x="160" y="235" text-anchor="middle">Flexible support</text>
+    <path d="M20 266H300" stroke="var(--ink)"/>
+    <text class="caption" x="160" y="291">The support bends between rigid islands.</text>
+  </g>
+  <g id="intrinsic-plasticity" transform="translate(0 318)">
+    <rect x="20" y="16" width="26" height="26" fill="var(--blue)"/>
+    <text class="letter" x="33" y="35">B</text>
+    <text class="heading" x="56" y="36">Intrinsic plasticity</text>
+    <text class="label" x="299" y="78" text-anchor="end">Continuous foil</text>
+    <g id="ductile-strip">
+      <use href="#continuous" stroke="var(--blue)" stroke-width="32"/>
+      <use href="#continuous" stroke="var(--pale)" stroke-width="2" y="-10"/>
+      <use href="#continuous" stroke="var(--pale)" stroke-width="2" y="-5"/>
+      <use href="#continuous" stroke="var(--pale)" stroke-width="2"/>
+      <use href="#continuous" stroke="var(--ink)" stroke-width="5" y="10"/>
+    </g>
+    <path class="lead" d="M226 86V98L178 138"/>
+    <use href="#anchor" x="178" y="138"/>
+    <g id="slip-detail">
+      <path d="M92 99L41 208M110 99L134 208" stroke="var(--ink)" stroke-width="1.25" stroke-dasharray="4 3"/>
+      <circle cx="101" cy="99" r="9" stroke="var(--paper)" stroke-width="2" fill="var(--gold)"/>
+      <g transform="translate(87 208)">
+        <circle r="46" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.6"/>
+        <use href="#planes" x="3" y="-18"/><use href="#planes" x="3" y="-7"/>
+        <use href="#planes" x="-3" y="7"/><use href="#planes" x="-3" y="18"/>
+        <path d="M-42 0H42" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="3.5 2.5"/>
+        <path d="M-16 -34H10V-39L20 -32L10 -25V-30H-16Z M16 34H-10V39L-20 32L-10 25V30H16Z" fill="var(--red)"/>
+      </g>
+      <path class="lead" d="M133 208H177"/>
+      <text class="label" x="186" y="213">Local slip</text>
+    </g>
+    <path d="M20 266H300" stroke="var(--ink)"/>
+    <text class="caption" x="160" y="291">The foil keeps its shape after release.</text>
+  </g>
+</svg>

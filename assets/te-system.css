@@ -92,9 +92,6 @@
 .pt-key-results dd { font-size: 0.74rem; }
 
 /* Timeline: original schematics in place of third-party photographs. */
-.at-timeline .at-illustration { background: #fff; }
-.at-timeline .at-illustration:hover { border-color: #d5e0d9; }
-.at-timeline .at-illustration svg { position: absolute; inset: 6px; width: calc(100% - 12px); height: calc(100% - 12px); }
 .pt-page .at-figure figcaption { font-size: 0.62rem; }
 
 @media (max-width: 900px) {

@@ -26,23 +26,24 @@
     />
     <meta name="theme-color" content="#f8f3ea" />
     <title>Heyang Chen</title>
-    <link rel="icon" href="favicon.ico?v=2" sizes="any" />
-    <link rel="icon" type="image/png" sizes="32x32" href="assets/profile/favicon-32.png?v=2" />
-    <link rel="icon" type="image/png" sizes="64x64" href="assets/profile/favicon-64.png?v=2" />
-    <link rel="apple-touch-icon" href="assets/profile/apple-touch-icon.png" />
-    <link rel="stylesheet" href="assets/styles.css?v={{v}}" />
-    <link rel="stylesheet" href="assets/plastic-te.css?v={{v}}" />
-    <link rel="stylesheet" href="assets/te-system.css?v={{v}}" />
-    <link rel="stylesheet" href="assets/te-dark.css?v={{v}}" />
-    <link rel="stylesheet" href="assets/site-theme.css?v={{v}}" />
-    <link rel="stylesheet" href="assets/cation.css?v={{v}}" />
-    <link rel="stylesheet" href="assets/blog.css?v={{v}}" />
+    {{alternates}}
+    <link rel="icon" href="{{root}}favicon.ico?v=2" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="{{root}}assets/profile/favicon-32.png?v=2" />
+    <link rel="icon" type="image/png" sizes="64x64" href="{{root}}assets/profile/favicon-64.png?v=2" />
+    <link rel="apple-touch-icon" href="{{root}}assets/profile/apple-touch-icon.png" />
+    <link rel="stylesheet" href="{{root}}assets/styles.css?v={{v}}" />
+    <link rel="stylesheet" href="{{root}}assets/plastic-te.css?v={{v}}" />
+    <link rel="stylesheet" href="{{root}}assets/te-system.css?v={{v}}" />
+    <link rel="stylesheet" href="{{root}}assets/te-dark.css?v={{v}}" />
+    <link rel="stylesheet" href="{{root}}assets/site-theme.css?v={{v}}" />
+    <link rel="stylesheet" href="{{root}}assets/cation.css?v={{v}}" />
+    <link rel="stylesheet" href="{{root}}assets/blog.css?v={{v}}" />
   </head>
   <body>
     <script>try{var t=localStorage.getItem("te-theme")||localStorage.getItem("tepb-theme");if(t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches)document.body.classList.add("te-dark")}catch(e){}</script>
     <header class="site-header" data-header>
       <a class="brand" href="#home" aria-label="Heyang Chen homepage" data-view-link="home">
-        <span class="brand-mark" aria-hidden="true"><img src="assets/profile/cat-avatar-popout.png" alt="" width="36" height="48" decoding="async" /></span>
+        <span class="brand-mark" aria-hidden="true"><img src="{{root}}assets/profile/cat-avatar-popout.png" alt="" width="36" height="48" decoding="async" /></span>
         <span>Heyang Chen</span>
       </a>
       <nav class="site-nav" aria-label="Primary navigation" data-nav>
@@ -52,6 +53,7 @@
         <a href="#contact" data-view-link="contact">Contact</a>
       </nav>
       <div class="header-tools">
+        {{language}}
         <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode" data-theme-toggle>
           <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.75a7.25 7.25 0 0 0 0 14.5z" fill="currentColor"/></svg>
         </button>
@@ -66,7 +68,7 @@
       <section class="page-view pt-page home-view is-active" id="home" data-view="home" aria-labelledby="hero-title">
         <div class="blog-shell">
           <header class="blog-mast">
-            <img src="assets/profile/heyang-chen-portrait.jpg" alt="Heyang Chen standing in front of an ornate campus building" width="1000" height="1250" decoding="async" />
+            <img src="{{root}}assets/profile/heyang-chen-portrait.jpg" alt="Heyang Chen standing in front of an ornate campus building" width="1000" height="1250" decoding="async" />
             <div>
               <h1 id="hero-title">Heyang Chen</h1>
               <p class="blog-dek">Thermoelectric semiconductors that bend, <em>and materials data you can trust.</em></p>
@@ -74,7 +76,7 @@
             <div class="blog-bio">
               <p>I study how structure, transport and mechanics shape functional semiconductors, and build agent workflows that make materials data easier to trust, compare and reuse.</p>
               <p>Research Fellow at Nanyang Technological University. Visiting Postdoctoral Fellow in the Kanatzidis Group at Northwestern University.</p>
-              <p class="blog-links"><a href="#about" data-view-link="about">About me</a><a href="assets/cv/Heyang_Chen_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a><a href="#contact" data-view-link="contact">Contact</a></p>
+              <p class="blog-links"><a href="#about" data-view-link="about">About me</a><a href="{{root}}assets/cv/Heyang_Chen_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a><a href="#contact" data-view-link="contact">Contact</a></p>
             </div>
           </header>
 
@@ -86,8 +88,8 @@
           <section class="blog-block blog-else" aria-labelledby="else-h">
             <header><h2 id="else-h">Also here</h2></header>
             <div class="blog-cards">
-              <a class="blog-card is-photo" href="#about" data-view-link="about"><img src="assets/astro/andromeda-m31.jpg" width="640" height="360" alt="The Andromeda Galaxy (M31) from my astrophotography gallery" loading="lazy" /><b>Night-sky photographs</b><span>Nine deep-sky images, with field notes, on the About page.</span></a>
-              <div class="blog-card is-text"><b>Kanatzidis Group website preview</b><span>A proposed new website for the group’s research, people, publications and news. Suggestions on content, navigation and design are welcome.</span><p class="blog-links"><a href="/kanatzidis-demo/">Open the preview</a><a href="mailto:heyang.chen@northwestern.edu?subject=Kanatzidis%20website%20demo%20feedback">Share feedback</a></p></div>
+              <a class="blog-card is-photo" href="#about" data-view-link="about"><img src="{{root}}assets/astro/andromeda-m31.jpg" width="640" height="360" alt="The Andromeda Galaxy (M31) from my astrophotography gallery" loading="lazy" /><b>Night-sky photographs</b><span>Nine deep-sky images, with field notes, on the About page.</span></a>
+              <div class="blog-card is-text"><b>Kanatzidis Group website preview</b><span>A proposed new website for the group’s research, people, publications and news. Suggestions on content, navigation and design are welcome.</span><p class="blog-links"><a href="{{page:kanatzidis-demo/}}">Open the preview</a><a href="mailto:heyang.chen@northwestern.edu?subject=Kanatzidis%20website%20demo%20feedback">Share feedback</a></p></div>
               <div class="blog-card is-text"><b>Get in touch</b><span>Email is the best way to reach me. Code, notes and project updates are on GitHub.</span><p class="blog-links"><a href="mailto:heyang.chen@northwestern.edu">heyang.chen@northwestern.edu</a><a href="https://github.com/aioyouko">github.com/aioyouko</a></p></div>
             </div>
           </section>
@@ -110,7 +112,7 @@
                 scientific plotting, and materials screening.
               </p>
               <div class="profile-links" aria-label="CV and academic profiles">
-                <a href="assets/cv/Heyang_Chen_CV.pdf" target="_blank" rel="noopener">CV (PDF) <span aria-hidden="true">&nearr;</span></a>
+                <a href="{{root}}assets/cv/Heyang_Chen_CV.pdf" target="_blank" rel="noopener">CV (PDF) <span aria-hidden="true">&nearr;</span></a>
                 <a href="https://scholar.google.com/citations?user=YEV-WyIAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar <span aria-hidden="true">&nearr;</span></a>
                 <a href="https://orcid.org/0009-0004-5136-6317" target="_blank" rel="noopener">ORCID <span aria-hidden="true">&nearr;</span></a>
               </div>
@@ -174,7 +176,7 @@
                       wearable electronics, and sensors.
                     </p>
                     <div class="career-links" aria-label="Doctoral research themes">
-                      <a href="{{page:plastic-te/}}" data-view-link="plastic-te">Plastic TE Materials <span aria-hidden="true">&rarr;</span></a>
+                      <a href="{{page:plastic-te/}}">Plastic TE Materials <span aria-hidden="true">&rarr;</span></a>
                     </div>
                   </div>
                 </li>
@@ -269,10 +271,10 @@
 
               <div class="astro-gallery" aria-label="Astrophotography deep-sky gallery">
               <figure>
-                <a class="astro-image-link" href="assets/astro/andromeda-m31.jpg" target="_blank" rel="noopener">
+                <a class="astro-image-link" href="{{root}}assets/astro/andromeda-m31.jpg" target="_blank" rel="noopener">
                   <img
                     class="astro-crop-center"
-                    src="assets/astro/andromeda-m31.jpg"
+                    src="{{root}}assets/astro/andromeda-m31.jpg"
                     alt="Astrophotograph of Messier 31, the Andromeda Galaxy"
                     decoding="async"
                   />
@@ -300,10 +302,10 @@
               </figure>
 
               <figure>
-                <a class="astro-image-link" href="assets/astro/veil-nebula-east-west.jpg" target="_blank" rel="noopener">
+                <a class="astro-image-link" href="{{root}}assets/astro/veil-nebula-east-west.jpg" target="_blank" rel="noopener">
                   <img
                     class="astro-crop-center"
-                    src="assets/astro/veil-nebula-east-west.jpg"
+                    src="{{root}}assets/astro/veil-nebula-east-west.jpg"
                     alt="Astrophotograph of the eastern and western Veil Nebula"
                     loading="lazy"
                     decoding="async"
@@ -332,10 +334,10 @@
               </figure>
 
               <figure>
-                <a class="astro-image-link" href="assets/astro/eagle-nebula-m16.jpg" target="_blank" rel="noopener">
+                <a class="astro-image-link" href="{{root}}assets/astro/eagle-nebula-m16.jpg" target="_blank" rel="noopener">
                   <img
                     class="astro-crop-center"
-                    src="assets/astro/eagle-nebula-m16.jpg"
+                    src="{{root}}assets/astro/eagle-nebula-m16.jpg"
                     alt="Astrophotograph of Messier 16, the Eagle Nebula"
                     loading="lazy"
                     decoding="async"
@@ -364,10 +366,10 @@
               </figure>
 
               <figure>
-                <a class="astro-image-link" href="assets/astro/jellyfish-nebula-ic443.jpg" target="_blank" rel="noopener">
+                <a class="astro-image-link" href="{{root}}assets/astro/jellyfish-nebula-ic443.jpg" target="_blank" rel="noopener">
                   <img
                     class="astro-crop-center"
-                    src="assets/astro/jellyfish-nebula-ic443.jpg"
+                    src="{{root}}assets/astro/jellyfish-nebula-ic443.jpg"
                     alt="Astrophotograph of IC 443, the Jellyfish Nebula"
                     loading="lazy"
                     decoding="async"
@@ -396,10 +398,10 @@
               </figure>
 
               <figure>
-                <a class="astro-image-link" href="assets/astro/north-america-nebula-ngc7000.jpg" target="_blank" rel="noopener">
+                <a class="astro-image-link" href="{{root}}assets/astro/north-america-nebula-ngc7000.jpg" target="_blank" rel="noopener">
                   <img
                     class="astro-crop-center"
-                    src="assets/astro/north-america-nebula-ngc7000.jpg"
+                    src="{{root}}assets/astro/north-america-nebula-ngc7000.jpg"
                     alt="Astrophotograph of NGC 7000, the North America Nebula"
                     loading="lazy"
                     decoding="async"
@@ -428,10 +430,10 @@
               </figure>
 
               <figure>
-                <a class="astro-image-link" href="assets/astro/rosette-nebula-ngc2237.jpg" target="_blank" rel="noopener">
+                <a class="astro-image-link" href="{{root}}assets/astro/rosette-nebula-ngc2237.jpg" target="_blank" rel="noopener">
                   <img
                     class="astro-crop-center"
-                    src="assets/astro/rosette-nebula-ngc2237.jpg"
+                    src="{{root}}assets/astro/rosette-nebula-ngc2237.jpg"
                     alt="Astrophotograph of the Rosette Nebula"
                     loading="lazy"
                     decoding="async"
@@ -460,10 +462,10 @@
               </figure>
 
               <figure>
-                <a class="astro-image-link" href="assets/astro/california-nebula-ngc1499.jpg" target="_blank" rel="noopener">
+                <a class="astro-image-link" href="{{root}}assets/astro/california-nebula-ngc1499.jpg" target="_blank" rel="noopener">
                   <img
                     class="astro-crop-center"
-                    src="assets/astro/california-nebula-ngc1499.jpg"
+                    src="{{root}}assets/astro/california-nebula-ngc1499.jpg"
                     alt="Astrophotograph of NGC 1499, the California Nebula"
                     loading="lazy"
                     decoding="async"
@@ -492,10 +494,10 @@
               </figure>
 
               <figure>
-                <a class="astro-image-link" href="assets/astro/cygnus-milky-way-widefield.jpg" target="_blank" rel="noopener">
+                <a class="astro-image-link" href="{{root}}assets/astro/cygnus-milky-way-widefield.jpg" target="_blank" rel="noopener">
                   <img
                     class="astro-crop-center"
-                    src="assets/astro/cygnus-milky-way-widefield.jpg"
+                    src="{{root}}assets/astro/cygnus-milky-way-widefield.jpg"
                     alt="Wide-field astrophotograph of the Milky Way in Cygnus"
                     loading="lazy"
                     decoding="async"
@@ -524,10 +526,10 @@
               </figure>
 
               <figure>
-                <a class="astro-image-link" href="assets/astro/lagoon-trifid-nebulae.jpg" target="_blank" rel="noopener">
+                <a class="astro-image-link" href="{{root}}assets/astro/lagoon-trifid-nebulae.jpg" target="_blank" rel="noopener">
                   <img
                     class="astro-crop-lower"
-                    src="assets/astro/lagoon-trifid-nebulae.jpg"
+                    src="{{root}}assets/astro/lagoon-trifid-nebulae.jpg"
                     alt="Astrophotograph of the Lagoon Nebula and Trifid Nebula"
                     loading="lazy"
                     decoding="async"
@@ -621,7 +623,7 @@
                 rel="noopener"
               >
                 <span class="affiliation-logo-wrap">
-                  <img src="assets/contact/kanatzidis-logo.png" alt="Kanatzidis Research Group logo" />
+                  <img src="{{root}}assets/contact/kanatzidis-logo.png" alt="Kanatzidis Research Group logo" />
                 </span>
                 <span class="affiliation-copy">
                   <span class="meta">Northwestern University</span>
@@ -636,7 +638,7 @@
                 rel="noopener"
               >
                 <span class="affiliation-logo-wrap">
-                  <img src="assets/contact/ntu-logo.svg" alt="Nanyang Technological University logo" />
+                  <img src="{{root}}assets/contact/ntu-logo.svg" alt="Nanyang Technological University logo" />
                 </span>
                 <span class="affiliation-copy">
                   <span class="meta">Nanyang Technological University</span>
@@ -652,9 +654,11 @@
 
     <footer class="blog-footer"><div class="blog-shell"><span>Heyang Chen</span><span><a href="{{page:blog/}}">Blog</a><a href="#about" data-view-link="about">About</a><a href="#contact" data-view-link="contact">Contact</a></span></div></footer>
 
-    <script src="assets/main.js?v={{v}}"></script>
-    <script src="assets/te-materials.js?v={{v}}"></script>
-    <script src="assets/te-theme.js?v={{v}}"></script>
-    <script src="assets/cation.js?v={{v}}"></script>
+    <script src="{{root}}assets/language.js?v={{v}}"></script>
+    <script src="{{root}}assets/main.js?v={{v}}"></script>
+    <script src="{{root}}assets/te-materials.js?v={{v}}"></script>
+    <script src="{{root}}assets/te-theme.js?v={{v}}"></script>
+    <script src="{{root}}assets/te-illustrations.js?v={{v}}"></script>
+    <script src="{{root}}assets/cation.js?v={{v}}"></script>
   </body>
 </html>

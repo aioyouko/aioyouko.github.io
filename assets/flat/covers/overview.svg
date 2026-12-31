@@ -1,0 +1,34 @@
+<svg id="still" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="title desc">
+  <title id="title">A continuous thermoelectric foil</title>
+  <desc id="desc">A broad semiconductor ribbon loops through a half twist. The two colours distinguish the overlapping folds, and a fine line follows the foil around the loop.</desc>
+  <style>
+    :root{--paper:#F1F5F8;--ink:#203951;--muted:#536C82;--blue:#477DBD;--red:#DC655D;--teal:#18847E;--gold:#EDAE4B;--pale:#CEE0F3;--soft:#BDE5D9;--pink:#F7D5D0;--white:#FFFFFF;--navy:#1B3551;--hot:#AD433D;--cold:#2B5E9F;--deep:#086862}
+    @media (prefers-color-scheme:dark){:root{--paper:#1E273D;--ink:#DFE9FB;--muted:#A9BBD7;--blue:#8AB8F3;--red:#F58C88;--teal:#74CFBF;--gold:#F5C67B;--pale:#31496D;--soft:#244D50;--pink:#623A4C;--white:#FFFFFF;--navy:#192C46;--hot:#FFAAA4;--cold:#A9D2FF;--deep:#8BE3CF}}
+  </style>
+  <style>
+    @keyframes trace { to { stroke-dashoffset:-109 } }
+    @media (prefers-reduced-motion:no-preference) {
+      .marker { animation:trace 7s linear infinite }
+    }
+    :root:target * { animation:none !important }
+  </style>
+  <defs>
+    <path id="rear" pathLength="50" d="M71 180C92 73 168 29 271 101C373 171 423 279 505 236Q566 201 565 165"/>
+    <path id="front" pathLength="50" d="M565 165C538 74 449 39 350 131C250 225 193 298 118 259Q78 239 71 180"/>
+  </defs>
+  <rect width="640" height="360" fill="var(--paper)"/>
+  <g transform="rotate(-4 320 180)">
+  <path d="M58 175C58 52 173 6 284 81C394 156 445 258 515 218Q559 185 554 135L580 176C578 266 504 355 398 296C313 249 234 105 163 128Q111 142 88 222L66 200Z" fill="var(--blue)"/>
+  <path d="M86 219Q111 142 163 128C234 105 313 249 398 296C504 355 578 266 580 176C560 246 498 326 401 276C319 234 236 86 159 111Q95 129 76 200Z" fill="#254965"/>
+  <g fill="none" stroke-linecap="round">
+    <use href="#rear" stroke="var(--paper)" stroke-width="3"/>
+    <use href="#rear" stroke="var(--gold)" class="marker" stroke-width="7" stroke-dasharray="4 21" stroke-dashoffset="-9"/>
+  </g>
+  <path d="M58 175C58 308 185 365 305 273C405 196 478 74 580 176C580 31 438 -6 324 104C224 201 109 318 58 145Z" fill="var(--teal)"/>
+  <path d="M58 175C58 308 185 365 305 273C405 196 478 74 580 176C491 40 390 186 294 256C203 325 74 302 58 145Z" fill="#17525B"/>
+  <g fill="none" stroke-linecap="round">
+    <use href="#front" stroke="var(--paper)" stroke-width="3"/>
+    <use href="#front" stroke="var(--gold)" class="marker" stroke-width="7" stroke-dasharray="4 21" stroke-dashoffset="-9"/>
+  </g>
+  </g>
+</svg>

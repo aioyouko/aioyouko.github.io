@@ -10,6 +10,7 @@
 (() => {
   if (window.__cation) return;
   window.__cation = true;
+  const zh = document.documentElement.lang === "zh-CN";
 
   const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -112,8 +113,8 @@
   /* ---------- crystal geometry (shared by both cats) ---------- */
   const LAT = {
     si: { cap: "Si · 5.431 Å", size: 0.46, r: 9, bw: 3.2, base: "#7488ae", hi: "#e6edf8", base2: "#5c73a0" },
-    c: { cap: "diamond · 3.567 Å", size: 0.46 * 3.567 / 5.431, r: 6.5, bw: 2.6, base: "#5fc3d3", hi: "#ffffff", base2: "#46aec0" },
-    gr: { cap: "graphene · 2.46 Å", size: 0.8, r: 6, bw: 2.6, base: "#4a5262", hi: "#bac2cf", base2: "#4a5262" },
+    c: { cap: zh ? "金刚石 · 3.567 Å" : "diamond · 3.567 Å", size: 0.46 * 3.567 / 5.431, r: 6.5, bw: 2.6, base: "#5fc3d3", hi: "#ffffff", base2: "#46aec0" },
+    gr: { cap: zh ? "石墨烯 · 2.46 Å" : "graphene · 2.46 Å", size: 0.8, r: 6, bw: 2.6, base: "#4a5262", hi: "#bac2cf", base2: "#4a5262" },
   };
   function diamondCubic() {
     const pts = [];
@@ -171,6 +172,14 @@
       `<button class="cn-cat-btn" type="button" aria-label="Cat'ion, the lab cat. Click for a reaction.">${catSVG()}</button>` +
       (withHide ? '<button class="cn-hide" type="button" aria-label="Hide the lab cat" title="Hide the lab cat">×</button>' : "");
     const btn = el.querySelector(".cn-cat-btn");
+    if (zh) {
+      btn.setAttribute("aria-label", "点击与实验室小猫互动");
+      if (withHide) {
+        const hide = el.querySelector(".cn-hide");
+        hide.title = "隐藏小猫";
+        hide.setAttribute("aria-label", hide.title);
+      }
+    }
     const cat = btn.querySelector(".cn-cat");
     const bubble = el.querySelector(".cn-bubble");
     const thought = el.querySelector(".cn-thought");
@@ -240,14 +249,14 @@
       const head = part(".head");
       if (id === "hop") {
         if (!RM) cat.animate(HOP, { duration: 650, easing: "ease-out" });
-        say("hup!", 900);
+        say(zh ? "嘿！" : "hup!", 900);
       } else if (id === "mrrp") {
         if (!RM) {
           part(".ear-r").animate([{ transform: "rotate(0)" }, { transform: "rotate(24deg)", offset: 0.25 }, { transform: "rotate(-6deg)", offset: 0.55 }, { transform: "rotate(0)" }], { duration: 520 });
           head.animate([{ transform: "rotate(0)" }, { transform: "rotate(10deg)", offset: 0.3 }, { transform: "rotate(10deg)", offset: 0.8 }, { transform: "rotate(0)" }], { duration: 1200, easing: "ease-in-out" });
         }
         flash("talk", 380);
-        say("mrrp?");
+        say(zh ? "喵？" : "mrrp?");
       } else if (id === "purr") {
         if (!RM) cat.animate([{ transform: "translateX(-.6px)" }, { transform: "translateX(.6px)" }], { duration: 70, iterations: 20, direction: "alternate" });
         flash("eyes-shut", 1500);
@@ -255,7 +264,7 @@
           const p = vb(55 + Math.random() * 90, 50 + Math.random() * 50);
           particle(p.x, p.y, "+", "charge", { dx: (Math.random() - 0.5) * 40, dy: -55 - Math.random() * 40, dur: 1300, delay: i * 170 });
         }
-        say("prrrrr", 1500);
+        say(zh ? "呼噜呼噜" : "prrrrr", 1500);
       } else if (id === "blink") {
         if (!RM) cat.querySelectorAll(".eye").forEach((e) => e.animate([{ transform: "scaleY(1)" }, { transform: "scaleY(.12)", offset: 0.3 }, { transform: "scaleY(.12)", offset: 0.7 }, { transform: "scaleY(1)" }], { duration: 1300, easing: "ease-in-out" }));
         else flash("eyes-shut", 900);
@@ -272,7 +281,7 @@
             particle(p.x, p.y, "", "dust", { dx: (i % 2 ? -1 : 1) * Math.cos(a) * (25 + Math.random() * 35), dy: Math.sin(a) * 24 + 4, dur: 850 });
           }
         }, 500);
-        say("pff-tchoo!", 1400);
+        say(zh ? "阿嚏！" : "pff-tchoo!", 1400);
       }
     };
     let next = 0;
@@ -370,7 +379,7 @@
           const a = Math.random() * Math.PI * 2;
           particle(p0.x, p0.y, "", "spark", { dx: Math.cos(a) * 26, dy: Math.sin(a) * 26, dur: 600, rot: 180 });
         }
-        say("caught it", 1100);
+        say(zh ? "接住了" : "caught it", 1100);
         await wait(900);
       } finally {
         cat.getAnimations().filter((a) => a.effect && a.effect.target === cat).forEach((a) => a.cancel());
@@ -400,7 +409,7 @@
         say(out, 0, true);
         await wait(700);
         flash("eyes-shut", 700);
-        say("it runs.", 1300);
+        say(zh ? "跑通了。" : "it runs.", 1300);
         await wait(1400);
       } finally {
         cat.classList.remove("pose-type");
@@ -417,7 +426,7 @@
   tab.type = "button";
   tab.className = "cn-tab";
   tab.textContent = "Cat'ion";
-  tab.setAttribute("aria-label", "Show the lab cat");
+  tab.setAttribute("aria-label", zh ? "显示小猫" : "Show the lab cat");
   const tx = document.createElement("div");
   tx.className = "cation-tx";
   tx.setAttribute("aria-hidden", "true");

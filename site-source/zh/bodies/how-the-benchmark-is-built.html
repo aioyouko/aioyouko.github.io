@@ -1,0 +1,19 @@
+<section class="block" id="design">
+    <div class="facts">
+      <div><strong>90</strong><span>张图，均有原始数据</span></div>
+      <div><strong>19,803</strong><span>个实测点，分布在 129 道题中</span></div>
+      <div><strong>18</strong><span>个模型版本，来自 6 家厂商</span></div>
+      <div><strong>69</strong><span>种模型与推理强度组合</span></div>
+    </div>
+    <span id="methods"></span>
+    <div class="tracks2">
+      <div class="card"><p class="eyebrow">36 张单图</p><h3>模型能读准单图吗？</h3><ul><li>3 个数据集，6 种物理量</li><li>每种物理量画两次，第二次改用其他单位或对数坐标</li><li>共 2,988 个数据点</li></ul></div>
+      <div class="card"><p class="eyebrow">39 张多子图</p><h3>能关联多张子图吗？</h3><ul><li>3 张或 6 张子图共用一个图例</li><li>22 张图标注正确，另外 17 张图各故意标错一个单位</li><li>每张图分别用简短提示词和详细提示词各问一次，共 13,536 个数据点</li></ul></div>
+      <div class="card"><p class="eyebrow">15 张论文原图</p><h3>能读准论文原图吗？</h3><ul><li>选自 2021 至 2026 年的 <i>Nature Materials</i> 和 <i>Nature Communications</i></li><li>涵盖嵌入小图、°C 与 K 混用、文献对照曲线和霍尔测量数据</li><li>共 3,279 个数据点</li></ul></div>
+    </div>
+    <div class="defs">
+      <div><h3>怎样才算读对一个点？</h3><p>数值相对误差不超过 5%，温度误差不超过 5 K。准确率以全部实测点为分母，漏读也算错。</p></div>
+      <div><h3>如何评价纠错能力？</h3><p>先看模型能否发现单位错误、定位子图，再算纠正后数值误差不超过 10% 的点占多少。</p></div>
+      <div><h3>解读结果时要注意什么？</h3><p>每种配置每题只测一次，数据均来自热电材料。各厂商的推理档位和输出上限不同。DeepSeek V4.1 Flash 测了 1017 和 1214 两版，9 个主要模型的对比采用 1214 版。</p></div>
+    </div>
+  </section>

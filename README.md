@@ -35,20 +35,30 @@ If a merge conflicts, resolve and commit it before continuing. Preserve the Extr
 
 ## Homepage and articles
 
-`blog/` lists 23 articles in three sections, each with an overview page: `plastic-te/`, `figures-to-data/` and `agent-workspace/`. These pages are built, so edit the sources in `site-source/` and then run the build:
+`blog/` lists 18 articles across three series. Plastic TE Materials has eight articles, Figures to Data has six and Agent Workspace has four. Each series has an overview page. Edit the sources in `site-source/` and then run the build.
 
 ```sh
 python3 site-source/build.py                 # writes index.html, the blog page, the overview pages and the articles
 python3 site-source/build.py --out /tmp/site # preview that opens from a folder
 ```
 
-- `site-source/site.json`: sections, overview text, article titles, summaries, order and card images.
+- `site-source/site.json` defines sections, overview text, article titles, summaries, order and images. Set `home_img` for a separate homepage thumbnail. An `alt` description also enables the cover beside the title on the article or overview page. Plastic TE uses theme-aware SVGs in `assets/flat/covers/`, `assets/flat/diagrams/` and `assets/flat/studies/`. On study pages, `data-te-figure` and `data-figure-alt` refer to the original paper figure in `assets/research/`, while the thumbnail and its alt text describe the illustrated summary.
+- A merged article's `sections` list supplies the jump links under its title. Each `id` must exist in the body. Use `old_slug` to send a former article URL to that section and preserve existing bookmarks.
 - `site-source/home.html`: homepage, About and Contact.
 - `site-source/bodies/<slug>.html`: text of the Plastic TE Materials and Agent Workspace articles.
 - TE-PlotBench articles, `assets/bench.css` and `assets/bench.js` are cut from `extractbench/index.html`. Edit that report, then build.
+- The build also extracts the report’s Catppuccin Latte and Macchiato colours into `assets/workspace-colors.css`. Style Agent Workspace code blocks in `assets/workspace.css` and use `dark_img` in `site.json` for an optional dark thumbnail.
 - `assets/blog.css`: homepage, overview pages and the frame around each article. Change `V` in `build.py` after editing CSS or JavaScript.
 
 To add an article, write `bodies/<slug>.html`, add an entry to `site.json` and build. Old addresses such as `/#plastic-te` redirect to the new pages. Because the homepage includes TE-PlotBench, the articles live on `demo`; do not merge an older homepage from `main` over them.
+
+### English and Simplified Chinese
+
+The same build also writes the Chinese homepage and blog under `zh/`. Open `zh/blog/index.html` in the folder preview. Links to the standalone report, Curve Explorer and group preview use the live site in folder previews.
+
+- Edit `site-source/zh/home.html`, `site-source/zh/site.json` and `site-source/zh/bodies/<slug>.html` for Chinese copy. Slugs, article order within a series, images and section IDs come from the English sources. The order of the series in the Chinese JSON controls the Chinese index.
+- The Chinese TE-PlotBench articles use translated body fragments. Keep them in sync with the report. The build applies `zh/bench.json` and `zh/bench-details.json` to the two chart scripts, and `zh/traces.json` to the author's replay annotations. If a source label changes, update its entry before rebuilding. Preserve original prompts, quotes, answer files and data.
+- Run `python3 tests/blog_locales.py` to check both languages, links and article anchors in a temporary preview.
 
 ## Updating the group demo
 

@@ -1,0 +1,73 @@
+<!doctype html>
+<!-- Built by site-source/build.py. Edit the files in site-source/ instead of this page. -->
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="36 张单图、39 张多子图、15 张论文原图，均有实测值可核对。" />
+    <title>TE-PlotBench 如何评分？ | Heyang Chen</title>
+    <link rel="canonical" href="https://aioyouko.github.io/zh/figures-to-data/how-the-benchmark-is-built/" />
+    <link rel="alternate" hreflang="en" href="https://aioyouko.github.io/figures-to-data/how-the-benchmark-is-built/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://aioyouko.github.io/zh/figures-to-data/how-the-benchmark-is-built/" />
+    <link rel="icon" href="../../../favicon.ico?v=2" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../../../assets/profile/favicon-32.png?v=2" />
+    <link rel="apple-touch-icon" href="../../../assets/profile/apple-touch-icon.png" />
+    <link rel="stylesheet" href="../../../assets/bench.css?v=20261231bench2" />
+    <link rel="stylesheet" href="../../../assets/cation.css?v=20261231bench2" />
+    <link rel="stylesheet" href="../../../assets/blog.css?v=20261231bench2" />
+    <script>try{var t=localStorage.getItem("te-theme")||localStorage.getItem("tepb-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  </head>
+  <body class="blog-bench">
+    <a class="blog-skip" href="#main">跳到正文</a>
+    <header class="header" data-header>
+      <a class="brand" href="../../../zh/" aria-label="Heyang Chen 的主页"><span class="brand-mark" aria-hidden="true"><img src="../../../assets/profile/cat-avatar-popout.png" alt="" width="36" height="48" decoding="async" /></span><span>Heyang Chen</span></a>
+      <nav class="site-nav" aria-label="主导航" id="siteNav">
+        <a href="../../../zh/">首页</a>
+        <a href="../../../zh/blog/" aria-current=page class=is-active>博客</a>
+        <a href="../../../zh/#about">关于我</a>
+        <a href="../../../zh/#contact">联系</a>
+      </nav>
+      <div class="header-tools">
+        <a class="language-switch" href="../../../figures-to-data/how-the-benchmark-is-built/" lang="en" hreflang="en">English</a>
+        <button class="theme-toggle" type="button" aria-label="深色模式" aria-pressed="false" title="切换至深色模式" id="themeBtn"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.75a7.25 7.25 0 0 0 0 14.5z" fill="currentColor"/></svg></button>
+        <button class="nav-toggle" type="button" aria-label="展开或收起导航" aria-expanded="false" id="navToggle" aria-controls="siteNav"><span></span><span></span></button>
+      </div>
+    </header>
+    <main id="main">
+<div class="shell blog-article">
+<header class="blog-head">
+  <p class="blog-crumb"><a href="../../../zh/blog/">博客</a><span aria-hidden="true">/</span><a href="../../../zh/figures-to-data/">从图表到数据</a><span aria-hidden="true">/</span>背景与设计</p>
+  <h1>TE-PlotBench 如何评分？</h1>
+  <p class="blog-dek">36 张单图、39 张多子图、15 张论文原图，均有实测值可核对。</p>
+  <p class="blog-meta">评测方法 · 2 分钟 · 2026 年 12 月</p>
+</header>
+<p class="blog-intro">我们逐项改变布局、坐标轴、单位或提示词，比较模型的读数。论文原图由作者提供源数据。</p>
+<section class="block" id="design">
+    <div class="facts">
+      <div><strong>90</strong><span>张图，均有原始数据</span></div>
+      <div><strong>19,803</strong><span>个实测点，分布在 129 道题中</span></div>
+      <div><strong>18</strong><span>个模型版本，来自 6 家厂商</span></div>
+      <div><strong>69</strong><span>种模型与推理强度组合</span></div>
+    </div>
+    <span id="methods"></span>
+    <div class="tracks2">
+      <div class="card"><p class="eyebrow">36 张单图</p><h3>模型能读准单图吗？</h3><ul><li>3 个数据集，6 种物理量</li><li>每种物理量画两次，第二次改用其他单位或对数坐标</li><li>共 2,988 个数据点</li></ul></div>
+      <div class="card"><p class="eyebrow">39 张多子图</p><h3>能关联多张子图吗？</h3><ul><li>3 张或 6 张子图共用一个图例</li><li>22 张图标注正确，另外 17 张图各故意标错一个单位</li><li>每张图分别用简短提示词和详细提示词各问一次，共 13,536 个数据点</li></ul></div>
+      <div class="card"><p class="eyebrow">15 张论文原图</p><h3>能读准论文原图吗？</h3><ul><li>选自 2021 至 2026 年的 <i>Nature Materials</i> 和 <i>Nature Communications</i></li><li>涵盖嵌入小图、°C 与 K 混用、文献对照曲线和霍尔测量数据</li><li>共 3,279 个数据点</li></ul></div>
+    </div>
+    <div class="defs">
+      <div><h3>怎样才算读对一个点？</h3><p>数值相对误差不超过 5%，温度误差不超过 5 K。准确率以全部实测点为分母，漏读也算错。</p></div>
+      <div><h3>如何评价纠错能力？</h3><p>先看模型能否发现单位错误、定位子图，再算纠正后数值误差不超过 10% 的点占多少。</p></div>
+      <div><h3>解读结果时要注意什么？</h3><p>每种配置每题只测一次，数据均来自热电材料。各厂商的推理档位和输出上限不同。DeepSeek V4.1 Flash 测了 1017 和 1214 两版，9 个主要模型的对比采用 1214 版。</p></div>
+    </div>
+  </section>
+<nav class="blog-more" aria-label="本系列其他文章"><a class="blog-next" href="../../../zh/figures-to-data/common-errors-in-figure-reading/"><span>上一篇</span><b>从论文图表到材料数据库</b></a><a class="blog-next" href="../../../zh/figures-to-data/single-plots-and-multi-panel-figures/"><span>下一篇</span><b>单图与多子图的读数准确率</b></a><a class="blog-all" href="../../../zh/figures-to-data/">TE-PlotBench 评测概览</a></nav>
+</div>
+    </main>
+    <footer class="blog-footer"><div class="blog-shell"><span>Heyang Chen</span><span><a href="../../../zh/blog/">博客</a><a href="../../../zh/#about">关于我</a><a href="../../../zh/#contact">联系</a></span></div></footer>
+    <div class="tip" id="tip" role="status"></div>
+    <script src="../../../assets/language.js?v=20261231bench2"></script>
+    <script src="../../../assets/bench-zh.js?v=20261231bench2"></script>
+    <script src="../../../assets/cation.js?v=20261231bench2"></script>
+  </body>
+</html>

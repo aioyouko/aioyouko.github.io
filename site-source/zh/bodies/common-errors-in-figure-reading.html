@@ -1,0 +1,150 @@
+<section class="block" id="background">
+    <div class="bg">
+      <div class="part-head">
+        <p>材料的成分、工艺和性能分散在论文的正文、表格和曲线里。建库的第一步，是把同一样品的信息汇成一条记录。</p>
+        <ul class="needs">
+          <li><b>样品信息</b>　准确的化学式、掺杂量和样品形态。</li>
+          <li><b>合成工艺</b>　制备方法、温度、时间和压力。</li>
+          <li><b>结构与物理性质</b>　晶体结构、成键、能带和声子。</li>
+          <li><b>性能数据</b>　每条实测曲线都要统一到国际单位制，并与相应样品一一对应。</li>
+          <li><b>校验与溯源</b>　相关物理量要相互吻合，每个数值都能追溯到原图。</li>
+        </ul>
+      </div>
+      <div class="oc"><div class="code-win" aria-label="结构化材料数据记录示例（JSON）">
+      <div class="code-bar">
+        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="fname">material_record.json</span>
+        <button type="button" class="hl-btn" id="hlBtn" aria-pressed="false">高亮评测字段</button>
+      </div>
+      <pre class="code" id="codeBlock"><code><span class="blk" data-k="id"><span class="p">{</span>
+  <span class="k">"record_id"</span>: <span class="s">"demo-0001"</span>,
+  <span class="k">"material"</span>: {
+    <span class="k">"formula"</span>: <span class="s">"Ag2Se0.9Te0.1"</span>,
+    <span class="k">"doping"</span>: { <span class="k">"element"</span>: <span class="s">"Te"</span>, <span class="k">"x"</span>: <span class="n">0.10</span> },
+    <span class="k">"form"</span>: <span class="s">"polycrystalline bulk"</span>
+  },</span>
+<span class="blk" data-k="syn">  <span class="k">"synthesis"</span>: {
+    <span class="k">"method"</span>: <span class="s">"melting + spark plasma sintering"</span>,
+    <span class="k">"steps"</span>: [
+      { <span class="k">"step"</span>: <span class="s">"melt"</span>, <span class="k">"T_K"</span>: <span class="n">1273</span>, <span class="k">"time_h"</span>: <span class="n">12</span> },
+      { <span class="k">"step"</span>: <span class="s">"SPS"</span>,  <span class="k">"T_K"</span>: <span class="n">723</span>,  <span class="k">"pressure_MPa"</span>: <span class="n">50</span> }
+    ],
+    <span class="k">"relative_density"</span>: <span class="n">0.975</span>
+  },</span>
+<span class="blk" data-k="phys">  <span class="k">"crystal_structure"</span>: {
+    <span class="k">"system"</span>: <span class="s">"orthorhombic"</span>, <span class="k">"space_group"</span>: <span class="s">"P2_12_12_1"</span>,
+    <span class="k">"lattice_A"</span>: { <span class="k">"a"</span>: <span class="n">4.33</span>, <span class="k">"b"</span>: <span class="n">7.06</span>, <span class="k">"c"</span>: <span class="n">7.76</span> },
+    <span class="k">"coordination"</span>: [
+      { <span class="k">"site"</span>: <span class="s">"Ag1"</span>, <span class="k">"polyhedron"</span>: <span class="s">"AgSe4 tetrahedron"</span>, <span class="k">"CN"</span>: <span class="n">4</span> },
+      { <span class="k">"site"</span>: <span class="s">"Ag2"</span>, <span class="k">"polyhedron"</span>: <span class="s">"AgSe3 triangle"</span>,    <span class="k">"CN"</span>: <span class="n">3</span> }
+    ],
+    <span class="k">"bonding"</span>: <span class="s">"mixed ionic-covalent Ag-Se; weak, anharmonic Ag bonds"</span>
+  },
+  <span class="k">"electronic_structure"</span>: {
+    <span class="k">"band_gap_eV"</span>: <span class="n">0.12</span>, <span class="k">"gap_type"</span>: <span class="s">"direct"</span>, <span class="k">"carrier_type"</span>: <span class="s">"n"</span>,
+    <span class="k">"cb_valley_degeneracy"</span>: <span class="n">1</span>, <span class="k">"m_eff_me"</span>: <span class="n">0.21</span>
+  },
+  <span class="k">"phonons"</span>: {
+    <span class="k">"debye_temperature_K"</span>: <span class="n">165</span>, <span class="k">"sound_velocity_m_s"</span>: <span class="n">1510</span>, <span class="k">"gruneisen"</span>: <span class="n">2.1</span>,
+    <span class="k">"low_lying_optical_THz"</span>: <span class="n">1.0</span>,
+    <span class="k">"key_feature"</span>: <span class="s">"soft Ag modes scatter heat-carrying acoustic phonons"</span>
+  },</span>
+<span class="blk test" data-k="prop">  <span class="k">"plot_records"</span>: [
+    { <span class="k">"quantity_id"</span>: <span class="s">"seebeck_coefficient"</span>, <span class="k">"y_unit"</span>: <span class="s">"V/K"</span>,
+      <span class="k">"x_values"</span>: [<span class="n">300</span>, <span class="n">350</span>, <span class="n">400</span>], <span class="k">"y_values"</span>: [<span class="n">-1.20e-4</span>, <span class="n">-1.31e-4</span>, <span class="n">-1.40e-4</span>] },
+    { <span class="k">"quantity_id"</span>: <span class="s">"electrical_conductivity"</span>, <span class="k">"y_unit"</span>: <span class="s">"S/m"</span>,
+      <span class="k">"x_values"</span>: [<span class="n">300</span>, <span class="n">350</span>, <span class="n">400</span>], <span class="k">"y_values"</span>: [<span class="n">1.00e5</span>, <span class="n">0.92e5</span>, <span class="n">0.85e5</span>] },
+    { <span class="k">"quantity_id"</span>: <span class="s">"thermal_conductivity"</span>, <span class="k">"y_unit"</span>: <span class="s">"W/(m K)"</span>,
+      <span class="k">"x_values"</span>: [<span class="n">300</span>, <span class="n">350</span>, <span class="n">400</span>], <span class="k">"y_values"</span>: [<span class="n">0.80</span>, <span class="n">0.78</span>, <span class="n">0.76</span>] },
+    { <span class="k">"quantity_id"</span>: <span class="s">"dimensionless_figure_of_merit"</span>, <span class="k">"y_unit"</span>: <span class="s">"1"</span>,
+      <span class="k">"x_values"</span>: [<span class="n">300</span>, <span class="n">350</span>, <span class="n">400</span>], <span class="k">"y_values"</span>: [<span class="n">0.54</span>, <span class="n">0.71</span>, <span class="n">0.88</span>] }
+  ],</span>
+<span class="blk test" data-k="ver">  <span class="k">"verification"</span>: [
+    { <span class="k">"relation_id"</span>: <span class="s">"zt_from_s_sigma_kappa"</span>, <span class="k">"shared_point_count"</span>: <span class="n">3</span>,
+      <span class="k">"max_relative_deviation"</span>: <span class="n">0.004</span>, <span class="k">"verdict"</span>: <span class="s">"consistent"</span> }
+  ],</span>
+<span class="blk" data-k="src">  <span class="k">"provenance"</span>: {
+    <span class="k">"doi"</span>: <span class="s">"10.0000/demo"</span>, <span class="k">"figure"</span>: <span class="s">"Fig. 3"</span>, <span class="k">"panels"</span>: [<span class="s">"a"</span>, <span class="s">"b"</span>, <span class="s">"c"</span>, <span class="s">"d"</span>]
+  }
+<span class="p">}</span></span></code></pre>
+      <div class="code-legend">
+        <span><i class="sw id"></i>成分与合成工艺</span>
+        <span><i class="sw phys"></i>结构、能带与声子</span>
+        <span><i class="sw prop"></i>输运性质曲线（从图中提取）</span>
+        <span><i class="sw ver"></i>物理一致性检验</span>
+        <span><i class="sw src"></i>数据来源</span>
+      </div>
+      <p class="code-note">在代码框内滚动可查看完整记录。这里用的是示例数据。<code>plot_records</code> 和 <code>verification</code> 两个字段采用 TE-PlotBench 规定的输出格式。</p>
+    </div></div>
+    </div>
+    <div class="oc"><div class="pipe" aria-label="从论文到数据库">
+    <div class="pipe-step"><span class="pk">论文</span><b>正文、表格、图片</b></div>
+    <span class="pipe-arrow" aria-hidden="true">→</span>
+    <div class="pipe-step hot"><span class="pk">关键难点</span><b>图表 → 数值</b><small>TE-PlotBench 评测环节</small></div>
+    <span class="pipe-arrow" aria-hidden="true">→</span>
+    <div class="pipe-step"><span class="pk">记录</span><b>样品、单位、数值</b></div>
+    <span class="pipe-arrow" aria-hidden="true">→</span>
+    <div class="pipe-step hot"><span class="pk">校验</span><b><var>PF</var> = <var>S</var>²<var>σ</var>, <var>zT</var> = <var>PF</var>·<var>T</var>/<var>κ</var></b><small>TE-PlotBench 评测环节</small></div>
+    <span class="pipe-arrow" aria-hidden="true">→</span>
+    <div class="pipe-step"><span class="pk">数据库</span><b>材料筛选、新材料发现、模型训练</b></div>
+  </div></div>
+    <div class="oc whybox"><div class="panel">
+        <h3>为什么选热电材料？</h3>
+        <p>同一样品的多项性能满足特定的物理关系，可以跨子图核对读数。</p>
+        <div class="eq"><span><var>PF</var> = <var>S</var>²<var>σ</var></span><span><var>zT</var> = <var>PF</var>·<var>T</var> / <var>κ</var><sub>tot</sub></span></div>
+        <div class="unit-demo" aria-label="示例：塞贝克系数的单位读错了">
+          <div class="box"><span>将坐标轴上的 mV/K 误读为 μV/K</span><b class="num"><var>S</var> 只有实际值的 1/1,000</b></div>
+          <span class="arrow" aria-hidden="true">→</span>
+          <div class="box bad"><span>计算 <var>PF</var> 和 <var>zT</var> 时要对其平方</span><b class="num">结果只有实际值的 1/10⁶</b></div>
+        </div>
+      </div></div>
+  </section>
+<section class="block" id="bottleneck" aria-labelledby="bnT">
+    <div class="part-head">
+      <h2 id="bnT">从图中还原数值，难在哪里？</h2>
+      <p>辨认标记、匹配样品、读取坐标、换算单位，任何一步出错，都可能得到一条平滑却错误的曲线。</p>
+    </div>
+    <h3 class="q"><span>A</span>数据点密集时，还能读准吗？</h3>
+    <div class="card">
+      <h3 id="axT"></h3>
+      <p class="sub">把同一组 5 个样品的 94 个实测点分别画在线性坐标和对数坐标上。</p>
+      <div class="ctl">
+        <span>坐标轴 <span class="seg" id="axSeg" role="group" aria-label="坐标轴"></span></span>
+        <label>模型 <select id="axSel"></select></label>
+      </div>
+      <div id="axPlot" style="margin-top:12px"></div>
+      <div class="legend" id="axLegend"></div>
+      <p class="say" id="axSay" aria-live="polite"></p>
+      <p class="note">这里展示的是高推理强度下读取电导率单图的结果。电导率相对误差在 5% 以内、温度误差在 5 K 以内，才算读对。细线连接读错的点和与它匹配的实测点。<span id="axBreak">图中断轴只为略去没有数据的区间，模型看到的是完整的坐标轴。</span></p>
+    </div>
+    <h3 class="q"><span>B</span>公式对不上，错在哪张子图？</h3>
+    <div class="card">
+      <h3>找出标错单位的坐标轴</h3>
+      <p class="sub">三张子图共用 5 个样品。以红色的 1 号样品为例，功率因子应满足 <var>PF</var> = <var>S</var>²/<var>ρ</var>。悬停查看读数，点击单位标错的子图。</p>
+      <div class="game" id="game"></div>
+      <div class="legend" id="gameLegend"></div>
+      <p class="say" id="gameRead" aria-live="polite"></p>
+      <div id="gameOut"></div>
+    </div>
+    <h3 class="q"><span>C</span>公式成立，读数就可信吗？</h3>
+    <section class="card" id="demo" aria-labelledby="demoTitle">
+    <div class="demo">
+      <div>
+        <h3 id="demoTitle"></h3>
+        <p class="sub">每张子图中，彩色空心标记表示 5 个样品的 94 个实测点。</p>
+        <div class="demo-top"><div class="seg" id="panelSeg" role="group" aria-label="子图"></div>
+          <button type="button" class="main-btn" id="reveal" aria-pressed="false">显示模型读数</button>
+        </div>
+        <div id="demoPlot"></div>
+        <div class="legend" id="demoLegend"></div>
+        <p class="note" id="demoNote" aria-live="polite"></p>
+      </div>
+      <div>
+        <div class="demo-score" id="demoScore"></div>
+        <h3 style="margin-top:20px">选择模型</h3>
+        <p class="sub">通过检验并不意味着读数准确。</p>
+        <ul class="rows" id="demoRows"></ul>
+      </div>
+    </div>
+  </section>
+  </section>

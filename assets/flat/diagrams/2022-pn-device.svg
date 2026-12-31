@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" width="160" height="120" role="img" aria-labelledby="pn-title pn-desc">
+  <title id="pn-title">A flexible thermoelectric module</title>
+  <desc id="pn-desc">Three pairs of red p-type and blue n-type legs follow a curved surface. Alternating bridges connect them in series as heat flows outward.</desc>
+  <style>
+    :root{--paper:#F1F5F8;--ink:#203951;--muted:#536C82;--blue:#477DBD;--red:#DC655D;--teal:#18847E;--gold:#EDAE4B;--pale:#CEE0F3;--soft:#BDE5D9;--pink:#F7D5D0;--white:#FFFFFF;--navy:#1B3551;--hot:#AD433D;--cold:#2B5E9F;--deep:#086862}
+    @media (prefers-color-scheme:dark){:root{--paper:#1E273D;--ink:#DFE9FB;--muted:#A9BBD7;--blue:#8AB8F3;--red:#F58C88;--teal:#74CFBF;--gold:#F5C67B;--pale:#31496D;--soft:#244D50;--pink:#623A4C;--white:#FFFFFF;--navy:#192C46;--hot:#FFAAA4;--cold:#A9D2FF;--deep:#8BE3CF}}
+  </style>
+  <rect width="100%" height="100%" fill="var(--paper)"/>
+  <defs>
+    <g id="pn-legs">
+      <path d="M-22 -101L-6 -103L-4 -67L-15 -66Z" fill="var(--red)"/>
+      <path d="M6 -103L22 -101L15 -66L4 -67Z" fill="var(--blue)"/>
+      <path d="M-24 -102Q0 -108 24 -102" stroke="var(--ink)" stroke-width="6" fill="none"/>
+    </g>
+  </defs>
+  <g transform="translate(80 132)">
+    <path d="M-58 -24A63 63 0 0 1 58 -24Z" fill="var(--soft)"/>
+    <path d="M-53 -31A61.4 61.4 0 0 1 53 -31" fill="none" stroke="var(--teal)" stroke-width="6"/>
+    <use href="#pn-legs" transform="rotate(-30)"/>
+    <use href="#pn-legs"/>
+    <use href="#pn-legs" transform="rotate(30)"/>
+    <path d="M-58 -32A66 66 0 0 1 -37 -55M-31 -58A66 66 0 0 1 -4 -66M4 -66A66 66 0 0 1 31 -58M37 -55A66 66 0 0 1 58 -32" stroke="var(--ink)" stroke-width="5" fill="none"/>
+    <path d="M-74 -84A112 112 0 0 1 74 -84" fill="none" stroke="var(--teal)" stroke-width="7"/>
+  </g>
+  <g stroke="var(--red)" stroke-width="3.5" fill="none" stroke-linejoin="round">
+    <path d="M80 104V83L74 90M80 83L86 90"/>
+    <path d="M57 106L51 91L48 99M51 91L59 94M103 106L109 91L112 99M109 91L101 94"/>
+  </g>
+</svg>

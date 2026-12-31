@@ -13,13 +13,19 @@
   const write = (theme) => { try { localStorage.setItem(KEY, theme); localStorage.setItem(LEGACY_KEY, theme); } catch { /* storage unavailable */ } };
   const preferred = () => read() || (media && media.matches ? "dark" : "light");
   const buttons = Array.from(document.querySelectorAll("[data-theme-toggle]"));
+  const thumbnails = Array.from(document.querySelectorAll("img[data-dark-src]"), img => ({
+    img, light: img.getAttribute("src"), dark: img.dataset.darkSrc
+  }));
 
   function apply(theme) {
     const dark = theme === "dark";
     document.body.classList.toggle("te-dark", dark);
+    thumbnails.forEach(item => { item.img.src = dark ? item.dark : item.light; });
     buttons.forEach((button) => {
       button.setAttribute("aria-pressed", String(dark));
-      button.title = dark ? "Switch to light mode" : "Switch to dark mode";
+      button.title = document.documentElement.lang === "zh-CN"
+        ? (dark ? "切换至浅色模式" : "切换至深色模式")
+        : (dark ? "Switch to light mode" : "Switch to dark mode");
     });
   }
 

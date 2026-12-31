@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-labelledby="title desc">
+  <title id="title">An equimolar starting composition</title>
+  <desc id="desc">The centroid of the Ag₂S, Ag₂Se and Ag₂Te triangle represents equal fractions of S, Se and Te. The colored dots show the three anion fractions.</desc>
+  <style>
+    :root{--paper:#F1F5F8;--ink:#203951;--muted:#536C82;--blue:#477DBD;--red:#DC655D;--teal:#18847E;--gold:#EDAE4B;--pale:#CEE0F3;--soft:#BDE5D9;--pink:#F7D5D0;--white:#FFFFFF;--navy:#1B3551;--hot:#AD433D;--cold:#2B5E9F;--deep:#086862}
+    @media (prefers-color-scheme:dark){:root{--paper:#1E273D;--ink:#DFE9FB;--muted:#A9BBD7;--blue:#8AB8F3;--red:#F58C88;--teal:#74CFBF;--gold:#F5C67B;--pale:#31496D;--soft:#244D50;--pink:#623A4C;--white:#FFFFFF;--navy:#192C46;--hot:#FFAAA4;--cold:#A9D2FF;--deep:#8BE3CF}}
+  </style>
+  <rect width="100%" height="100%" fill="var(--paper)"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="20" font-weight="550" fill="var(--ink)">
+    <path d="M178 65L50 287H306Z" stroke="var(--muted)" stroke-linejoin="round" stroke-linecap="round" stroke-width="3" stroke-dasharray="none" fill="none"/>
+    <path d="M178 65L178 287M50 287L242 176M306 287L114 176" stroke="var(--muted)" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" stroke-dasharray="5 6" fill="none"/>
+    <circle cx="178" cy="65" r="12" fill="var(--gold)"/><circle cx="50" cy="287" r="12" fill="var(--teal)"/><circle cx="306" cy="287" r="12" fill="var(--blue)"/>
+    <text x="178" y="39" font-size="22" font-weight="550" fill="var(--ink)" text-anchor="middle">Ag₂S</text><text x="58" y="331" font-size="22" font-weight="550" fill="var(--ink)" text-anchor="middle">Ag₂Se</text><text x="300" y="331" font-size="22" font-weight="550" fill="var(--ink)" text-anchor="middle">Ag₂Te</text>
+    <circle cx="178" cy="213" r="18" fill="var(--paper)"/><circle cx="178" cy="213" r="13" fill="var(--ink)"/><circle cx="178" cy="213" r="5" fill="var(--paper)"/>
+    <path d="M202 213H342L378 177H406" stroke="var(--ink)" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" stroke-dasharray="none" fill="none"/>
+    <text x="490" y="73" font-size="23" font-weight="680" fill="var(--ink)" text-anchor="middle">Equimolar anions</text>
+    <circle cx="439" cy="125" r="18" fill="var(--teal)"/>
+    <circle cx="491" cy="125" r="18" fill="var(--blue)"/>
+    <circle cx="543" cy="125" r="18" fill="var(--gold)"/>
+    <circle cx="439" cy="177" r="18" fill="var(--blue)"/>
+    <circle cx="491" cy="177" r="18" fill="var(--gold)"/>
+    <circle cx="543" cy="177" r="18" fill="var(--teal)"/>
+    <circle cx="439" cy="229" r="18" fill="var(--gold)"/>
+    <circle cx="491" cy="229" r="18" fill="var(--teal)"/>
+    <circle cx="543" cy="229" r="18" fill="var(--blue)"/>
+    <text x="490" y="299" font-size="21" font-weight="550" fill="var(--muted)" text-anchor="middle">S   /   Se   /   Te</text><text x="490" y="333" font-size="26" font-weight="700" fill="var(--ink)" text-anchor="middle">1   ∶   1   ∶   1</text>
+
+  </g>
+</svg>

@@ -8,7 +8,8 @@
 .tc-contents a:hover span { text-decoration: underline; text-underline-offset: 4px; }
 .tc-basics, .tc-experiment { scroll-margin-top: 90px; }
 .tc-effects { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
-.tc-effect { padding: 1.5rem 1.7rem 1rem; background: #eaf0eb; border: 1px solid #d9e2da; border-radius: 5px; }
+.tc-effect { display: flex; flex-direction: column; padding: 1.5rem 1.7rem 1rem; background: #eaf0eb; border: 1px solid #d9e2da; border-radius: 5px; }
+.tc-effect > div:first-child { flex: 1; }
 .tc-effect-generation { background: #f3eee5; border-color: #e4ddd1; }
 .tc-eyebrow { color: var(--teal); font-size: .65rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
 .tc-effect-generation .tc-eyebrow { color: #9c5b36; }
@@ -112,11 +113,7 @@
 .tc-chip-panel { min-width: 0; padding: 1rem 1.1rem 0.8rem; background: #fff; border: 1px solid var(--pt-rule); border-radius: 6px; }
 .tc-chip-label { margin-bottom: 0.4rem; color: var(--teal-deep); font-size: 0.74rem; font-weight: 600; }
 .tc-chip-label b { margin-right: 0.45rem; font: 600 1rem var(--pt-serif); color: var(--teal); }
-.tc-chip-svg { display: block; width: 100%; height: auto; }
-.tc-chip-svg text { font: 11px var(--font-sans); fill: #3f5549; }
-.tc-chip-svg .tc-chip-strong { font-weight: 650; }
-.tc-chip-svg .tc-chip-small { font-size: 9.5px; fill: #66766d; }
-.tc-chip-leader path { stroke: #9fb1a5; stroke-width: 1; }
+.tc-chip-panel .te-drawing { display: block; width: 100%; height: auto; }
 .tc-chip-figure figcaption { margin-top: 0.7rem; }
 .tc-chip-needs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; margin-top: 1.8rem; padding-top: 1.4rem; border-top: 1px solid var(--pt-rule); }
 .tc-chip-needs h4 { margin: 0.4rem 0 0.55rem; font: 600 1.3rem/1.25 var(--pt-serif); letter-spacing: -0.02em; }
@@ -145,7 +142,7 @@
   .tc-derivation-grid { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 760px) {
-  .tc-chip-panels, .tc-chip-needs { grid-template-columns: 1fr; }
+  .tc-chip-panels, .tc-chip-needs, .tc-effects { grid-template-columns: 1fr; }
   .tc-chip-needs { gap: 1.2rem; }
   .tc-module-summary { padding: 0.8rem 1rem; }
   .tc-controls .tc-designs { grid-column: 1 / -1; }
@@ -171,7 +168,6 @@
   .te-lab .tc-hero h2 { font-size: 2.25rem; }
   .te-lab .tc-hero h2 br { display: none; }
   .tc-contents a { font-size: .65rem; }
-  .tc-effects { grid-template-columns: 1fr; }
   .tc-zt-band { grid-template-columns: 1fr; padding-block: 0; }
   .tc-zt-band > div, .tc-zt-band > div:first-child { border-right: 0; padding: 1.3rem 0; }
   .tc-zt-band > div + div { border-top: 1px solid var(--pt-rule); }
@@ -198,10 +194,6 @@
   .tc-context > div { grid-template-columns: 1fr; gap: 1rem; }
   .tc-assumption-copy { columns: 1; }
 }
-.tc-chip-svg .tc-chip-white { fill: #fff; }
-.tc-chip-svg .tc-chip-hot { fill: #9c5b36; }
-.tc-chip-svg .tc-chip-tec { fill: #2f6b5c; }
-.tc-chip-svg .tc-chip-sub { font-size: 8px; }
 .tc-equation .tc-math-italic { font-style: italic; }
 
 /* Plot palette as custom properties, so the dark theme can restyle every chart. */

@@ -7,20 +7,22 @@
     <meta name="description" content="Strength, elasticity, plasticity and toughness, and what each one means for a device." />
     <title>Stress–strain curves of semiconductors | Heyang Chen</title>
     <link rel="canonical" href="https://aioyouko.github.io/plastic-te/stress-strain-curves/" />
+    <link rel="alternate" hreflang="en" href="https://aioyouko.github.io/plastic-te/stress-strain-curves/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://aioyouko.github.io/zh/plastic-te/stress-strain-curves/" />
     <link rel="icon" href="../../favicon.ico?v=2" sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href="../../assets/profile/favicon-32.png?v=2" />
     <link rel="apple-touch-icon" href="../../assets/profile/apple-touch-icon.png" />
-    <link rel="stylesheet" href="../../assets/styles.css?v=20261230e" />
-    <link rel="stylesheet" href="../../assets/mechanics.css?v=20261230e" />
-    <link rel="stylesheet" href="../../assets/te-materials.css?v=20261230e" />
-    <link rel="stylesheet" href="../../assets/plastic-te.css?v=20261230e" />
-    <link rel="stylesheet" href="../../assets/ductility-map.css?v=20261230e" />
-    <link rel="stylesheet" href="../../assets/thermoelectric-lab.css?v=20261230e" />
-    <link rel="stylesheet" href="../../assets/te-system.css?v=20261230e" />
-    <link rel="stylesheet" href="../../assets/te-dark.css?v=20261230e" />
-    <link rel="stylesheet" href="../../assets/site-theme.css?v=20261230e" />
-    <link rel="stylesheet" href="../../assets/cation.css?v=20261230e" />
-    <link rel="stylesheet" href="../../assets/blog.css?v=20261230e" />
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261231bench2" />
+    <link rel="stylesheet" href="../../assets/mechanics.css?v=20261231bench2" />
+    <link rel="stylesheet" href="../../assets/te-materials.css?v=20261231bench2" />
+    <link rel="stylesheet" href="../../assets/plastic-te.css?v=20261231bench2" />
+    <link rel="stylesheet" href="../../assets/ductility-map.css?v=20261231bench2" />
+    <link rel="stylesheet" href="../../assets/thermoelectric-lab.css?v=20261231bench2" />
+    <link rel="stylesheet" href="../../assets/te-system.css?v=20261231bench2" />
+    <link rel="stylesheet" href="../../assets/te-dark.css?v=20261231bench2" />
+    <link rel="stylesheet" href="../../assets/site-theme.css?v=20261231bench2" />
+    <link rel="stylesheet" href="../../assets/cation.css?v=20261231bench2" />
+    <link rel="stylesheet" href="../../assets/blog.css?v=20261231bench2" />
   </head>
   <body class="plastic-te-active">
     <script>try{var t=localStorage.getItem("te-theme")||localStorage.getItem("tepb-theme");if(t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches)document.body.classList.add("te-dark")}catch(e){}</script>
@@ -34,6 +36,7 @@
         <a href="../../#contact">Contact</a>
       </nav>
       <div class="header-tools">
+        <a class="language-switch" href="../../zh/plastic-te/stress-strain-curves/" lang="zh-CN" hreflang="zh-CN">中文</a>
         <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode" data-theme-toggle><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.75a7.25 7.25 0 0 0 0 14.5z" fill="currentColor"/></svg></button>
         <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" data-nav-toggle><span></span><span></span></button>
       </div>
@@ -45,7 +48,7 @@
   <h1>Stress–strain curves of semiconductors</h1>
   <p class="blog-dek">Strength, elasticity, plasticity and toughness, and what each one means for a device.</p>
   <p class="blog-meta">Explainer · 2 min read · Updated November 2026</p>
-</header>
+<img class="blog-cover" src="../../assets/flat/covers/stress-strain-curves.svg" width="640" height="360" alt="Two schematic responses. The steep blue curve ends in brittle fracture at low strain. A ductile specimen stretches along the light red curve, necks after peak stress and then fractures. The curves and specimen dimensions are illustrative." /></header>
 <p class="blog-intro">Strength, elastic limits, plastic deformation, and resistance to fracture matter at different stages of a device’s life. No single mechanical metric describes them all.<a class="pt-cite" href="#ref-1" data-te-jump="ref-1" aria-label="Reference 1">[1]</a></p>
 <section class="pm-part" id="pm-properties" aria-labelledby="pm-properties-title">
       <div class="pm-outcomes">
@@ -56,11 +59,8 @@
       <div class="pm-curve-heading"><p class="section-kicker">A common language</p><h4>Read the stress–strain curve.</h4><p>The curve separates how easily a material deforms, how much stress it supports, and whether that deformation is recoverable.</p></div>
       <div class="pm-curve-layout">
         <figure class="te-figure pm-paper-figure">
-          <button class="te-figure-button" type="button" aria-label="Enlarge: Mechanical responses from the InfoMat review" data-te-figure="../../assets/research/infomat-2021-stress-strain.png" data-figure-title="Mechanical response: stress–strain curves" data-figure-caption="Heyang Chen et al., InfoMat 3, 22–35 (2021), Figure 1A. Panel cropped from the supplied review; curves, labels, and colors are unchanged. Schematic material classes, not measured semiconductor data. © 2020 The Authors. DOI: 10.1002/inf2.12149.">
-            <img src="../../assets/research/infomat-2021-stress-strain.png" width="882" height="728" alt="Figure 1A compares brittle ceramic, low-carbon steel, plastic semicrystalline polymer, and elastomeric polymer stress–strain curves. It labels Young’s modulus, elastic limit, yield strength, and ultimate strength." loading="lazy" decoding="async" />
-            <span class="pm-enlarge" aria-hidden="true">View figure ↗</span>
-          </button>
-          <figcaption>From my <a href="https://doi.org/10.1002/inf2.12149" target="_blank" rel="noopener">InfoMat review (2021), Fig. 1A</a>. Schematic responses; panel cropped from the original figure.</figcaption>
+          <button class="te-figure-button flat-study" type="button" aria-label="View original figure — Mechanical responses from the InfoMat review" data-te-figure="../../assets/research/infomat-2021-stress-strain.png" data-figure-title="Mechanical response: stress–strain curves" data-figure-caption="Heyang Chen et al., InfoMat 3, 22–35 (2021), Figure 1A. Panel cropped from the supplied review; curves, labels, and colors are unchanged. Schematic material classes, not measured semiconductor data. © 2020 The Authors. DOI: 10.1002/inf2.12149." data-figure-alt="Figure 1A compares brittle ceramic, low-carbon steel, plastic semicrystalline polymer, and elastomeric polymer stress–strain curves. It labels Young’s modulus, elastic limit, yield strength, and ultimate strength."><img class="te-drawing" src="../../assets/flat/studies/stress.svg" width="640" height="360" alt="A ceramic fractures at low strain. Low-carbon steel yields and hardens, a semicrystalline polymer draws and hardens, and an elastomer stretches with a nonlinear rise in stress. Curves are schematic." loading="lazy" decoding="async" /><span class="study-action"><span>Schematic</span><span>View original figure ↗</span></span></button>
+          <figcaption>Schematic based on my <a href="https://doi.org/10.1002/inf2.12149" target="_blank" rel="noopener">InfoMat review (2021), Fig. 1A</a>.</figcaption>
         </figure>
         <dl class="pm-glossary">
           <div><dt><span class="pm-math"><var>E</var></span> Stiffness / Young’s modulus</dt><dd>The initial linear slope, <span class="pm-math"><var>E</var> = d<var>σ</var>/d<var>ε</var></span>. A larger modulus means more stress is needed for the same small elastic strain.</dd></div>
@@ -88,9 +88,11 @@
 </dialog>
     </main>
     <footer class="blog-footer"><div class="blog-shell"><span>Heyang Chen</span><span><a href="../../blog/">Blog</a><a href="../../#about">About</a><a href="../../#contact">Contact</a></span></div></footer>
-    <script src="../../assets/blog.js?v=20261230e"></script>
-    <script src="../../assets/te-materials.js?v=20261230e"></script>
-    <script src="../../assets/te-theme.js?v=20261230e"></script>
-    <script src="../../assets/cation.js?v=20261230e"></script>
+    <script src="../../assets/language.js?v=20261231bench2"></script>
+    <script src="../../assets/blog.js?v=20261231bench2"></script>
+    <script src="../../assets/te-materials.js?v=20261231bench2"></script>
+    <script src="../../assets/te-theme.js?v=20261231bench2"></script>
+    <script src="../../assets/cation.js?v=20261231bench2"></script>
+    <script src="../../assets/te-illustrations.js?v=20261231bench2"></script>
   </body>
 </html>

@@ -1,6 +1,4 @@
-<section class="ws-section ws-db" id="ws-database" aria-labelledby="ws-db-title">
-            
-
+<section class="ws-section ws-db" id="ws-database" aria-label="Materials database">
             <div class="ws-db-map" aria-label="How records flow into the database">
               <div class="ws-db-src">
                 <span class="ws-db-tag">Lab</span>
@@ -194,4 +192,36 @@ df = add_derived_columns(df)</code></pre>
               Lab records above use a placeholder batch with illustrative values; real sample IDs, raw files and
               unpublished results stay in the private workspace. The GeSe records come from a published-literature workbook.
             </p>
+          </section>
+<section class="ws-section ws-eng" id="ws-engineering" aria-labelledby="ws-eng-title">
+            <header class="ws-section-head">
+              <h2 id="ws-eng-title">Tests and diagnostics</h2>
+              <p>Once the records share a common format, how do we check the fits and plots they produce?</p>
+            </header>
+            <div class="ws-eng-grid">
+              <article class="ws-eng-card">
+                <h4>A self-contained package</h4>
+                <p>The pipeline and metadata sync now live inside <code>te_analysis</code>, so a plain <code>pip install .</code> registers <code>te</code>, <code>tedex</code>, <code>te-init</code>, <code>te-plot-te</code>, <code>te-plot-xrd</code>, <code>te-sciplot</code> and the <code>te-spb-*</code> tools. <code>main.py</code> and <code>scripts/</code> remain as thin shims.</p>
+              </article>
+              <article class="ws-eng-card">
+                <h4>Fits that report their own doubts</h4>
+                <p>Every physics model writes a <code>*_summary.json</code> with the Jacobian condition number, standard errors, 95% intervals and a correlation matrix, and prints a warning for any pair with |r| ≥ 0.90.</p>
+              </article>
+              <article class="ws-eng-card">
+                <h4>Legends that stay inside</h4>
+                <p>A shared layout engine picks the least crowded spot inside the axes, adjusts columns and font size, and adds headroom when nothing fits, across <code>plot-te</code>, <code>sciplot</code>, <code>plot-xrd</code>, SPB and the physics models.</p>
+              </article>
+              <article class="ws-eng-card">
+                <h4>102 tests</h4>
+                <p>Golden-figure tests for <code>plot-te</code>, <code>plot-xrd</code>, every <code>sciplot</code> recipe and SPB, plus physics models, Markdown round trips, LFA Excel input, colour sets, inside-legend layout and Mode B workspace paths.</p>
+              </article>
+              <figure class="ws-eng-figure">
+                <img src="{{root}}assets/workspace/v15/color-sets-categorical.webp" alt="Preview of the categorical color sets applied to simulated curves" loading="lazy" />
+                <figcaption>Categorical colour sets on simulated curves, from <code>docs/COLOR_SETS.md</code>. <code>science</code> is the default.</figcaption>
+              </figure>
+            </div>
+            <div class="ws-links">
+              <a class="button primary" href="https://github.com/aioyouko/TEDEX" target="_blank" rel="noopener"><span>TEDEX on GitHub</span><span aria-hidden="true">-&gt;</span></a>
+              <a class="button secondary" href="{{view:plastic-te}}">Research context</a>
+            </div>
           </section>

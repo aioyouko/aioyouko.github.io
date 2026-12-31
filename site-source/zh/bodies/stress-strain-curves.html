@@ -1,0 +1,30 @@
+<section class="pm-part" id="pm-properties" aria-label="材料力学性能">
+
+      <div class="pm-outcomes">
+        <article><span class="pm-stage">制备</span><h4>加工良率</h4><p>切割、减薄、搬运和组装都会引入局部应力。材料的强度和缺陷容限影响加工良率。</p><span class="pm-property-line">强度 · 韧性 · 加工性能</span></article>
+        <article><span class="pm-stage">运行</span><h4>工作稳定性</h4><p>热膨胀和反复加载可能损伤半导体或接触部位。稳定运行要求器件结构完好、功能正常。</p><span class="pm-property-line">弹性极限 · 裂纹 · 疲劳</span></article>
+        <article><span class="pm-stage">应用</span><h4>场景需求</h4><p>刚性封装要保持尺寸稳定，贴肤传感器要能反复弯曲复原，箔材则要保持成形后的形状。</p><span class="pm-property-line">刚度 · 柔性 · 塑性</span></article>
+      </div>
+
+      <div class="pm-curve-heading"><p class="section-kicker">基本概念</p><h4>怎样读应力–应变曲线？</h4><p>看材料有多容易变形、能承受多大应力，以及卸载后能否复原。</p></div>
+      <div class="pm-curve-layout">
+        <figure class="te-figure pm-paper-figure">
+          <button class="te-figure-button flat-study" type="button" aria-label="查看论文原图 · InfoMat 综述中的力学响应" data-te-figure="{{root}}assets/research/infomat-2021-stress-strain.png" data-figure-title="力学响应与应力–应变曲线" data-figure-caption="Heyang Chen et al., InfoMat 3, 22–35 (2021)，图 1A。此图裁自原综述，曲线、标注与配色均保留原样。图中展示各类材料的典型响应，曲线仅作示意，未采用半导体实测数据。© 2020 The Authors. DOI: 10.1002/inf2.12149." data-figure-alt="图 1A 对比脆性陶瓷、低碳钢、具有塑性的半结晶聚合物和弹性体的应力–应变曲线，并标出杨氏模量、弹性极限、屈服强度和极限强度。"><img class="te-drawing" src="{{root}}assets/flat/studies/stress.svg" width="640" height="360" alt="陶瓷在低应变下断裂。低碳钢屈服后硬化，半结晶聚合物拉伸取向后硬化，弹性体拉伸时应力呈非线性上升。曲线仅作示意。" loading="lazy" decoding="async" /><span class="study-action"><span>示意图</span><span>查看论文原图 ↗</span></span></button>
+          <figcaption>示意图依据我在 <a href="https://doi.org/10.1002/inf2.12149" target="_blank" rel="noopener">InfoMat 发表的综述（2021）图 1A 绘制</a>。</figcaption>
+        </figure>
+        <dl class="pm-glossary">
+          <div><dt><span class="pm-math"><var>E</var></span> 刚度与杨氏模量</dt><dd>曲线起始线性段的斜率，即 <span class="pm-math"><var>E</var> = d<var>σ</var>/d<var>ε</var></span>。小应变下，模量越大，产生相同弹性应变所需的应力越大。</dd></div>
+          <div><dt><span class="pm-math"><var>σ</var><sub>el</sub></span> 弹性极限</dt><dd>卸载后不留永久应变的最大应力。可用的弹性应变范围还取决于模量。</dd></div>
+          <div><dt><span class="pm-math"><var>σ</var><sub>y</sub> · <var>σ</var><sub>UTS</sub></span> 强度</dt><dd>屈服强度按给定判据标志塑性流动的开始，抗拉强度是工程拉应力的峰值。强度高的材料，延展性未必好。</dd></div>
+          <div><dt><span class="pm-math"><var>ε</var><sub>p</sub></span> 塑性与延展性</dt><dd>塑性变形在卸载后留下永久形变。拉伸时，材料断裂前能承受的塑性变形越大，延展性就越好。仅凭压缩应变难以判断。</dd></div>
+        </dl>
+      </div>
+      <div class="pm-toughness">
+        <div><p class="pm-stage">吸收能量</p><h4>韧性</h4><p>单轴应力–应变曲线下从加载到断裂的面积表示单位体积吸收的能量，取决于材料能承受的应力和应变。</p></div>
+        <div><p class="pm-stage">抵抗裂纹扩展</p><h4>断裂韧度</h4><p>材料抵抗已有裂纹扩展的能力需单独评价。断裂韧度 <span class="pm-math"><var>K</var><sub>IC</sub></span> （MPa m<sup>1/2</sup>）需通过断裂试验测定，无法直接从曲线上读出。</p></div>
+      </div>
+      <p class="pt-note">除材料性能外，缺陷、试样尺寸、加载方式、界面和温度也会影响加工良率与器件可靠性。</p>
+    </section>
+<section class="pt-references" id="references" aria-labelledby="refs-title"><div class="pt-reference-heading"><h3 id="refs-title" tabindex="-1">参考文献</h3></div><ol class="pt-ref-list">
+<li id="ref-1" tabindex="-1" class="pt-ref-own"><span class="pt-ref-number">[1]</span><p><strong>Heyang Chen et al.</strong> <a href="https://doi.org/10.1002/inf2.12149" target="_blank" rel="noopener">Room-temperature plastic inorganic semiconductors for flexible and deformable electronics.</a> <cite>InfoMat 3, 22–35 (2021).</cite> 见图 1A 和第 2 至 3 节。</p></li>
+</ol></section>

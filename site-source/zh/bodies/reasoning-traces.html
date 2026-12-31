@@ -1,0 +1,55 @@
+<section class="part" id="knowledge">
+      <p class="trc-sub">选择一条记录回放，配合原图和实测值核对读数。点击子图可放大查看。英文引文保留原貌。</p>
+      <div class="trc" id="trc">
+        <div class="trc-pick"><label for="trSel">会话</label><select id="trSel"></select></div>
+        <div class="trc-grid">
+          <nav class="trc-rail" id="trRail" aria-label="推理案例"></nav>
+          <div class="trc-main" id="trMain"></div>
+        </div>
+      </div>
+        <p class="note">[…] 表示删节。厂商返回的推理文本未必涵盖完整推理过程。这些案例仅用于说明现象，不作排名。</p>
+      <h3 class="mid-h">从数据看模型的三种读图习惯</h3>
+      <div class="tabs" role="tablist" aria-label="三个例子" id="knowTabs">
+      <button role="tab" id="tab0" aria-controls="pane0" aria-selected="true">统一温度点</button>
+      <button role="tab" id="tab1" aria-controls="pane1" aria-selected="false" tabindex="-1">改写样品名</button>
+      <button role="tab" id="tab2" aria-controls="pane2" aria-selected="false" tabindex="-1">用公式算数值</button>
+    </div>
+    <div class="card" role="tabpanel" id="pane0" aria-labelledby="tab0">
+      <h3>5 个样品的实际测量温度各不相同</h3>
+      <p class="sub">短线代表实际测量温度，圆点代表模型返回的温度。这里沿用<a href="#bottleneck">三类读图错误</a>中的六子图。</p>
+      <div class="ctl"><label>模型 <select id="gridSel"></select></label></div>
+      <div id="gridPlot" style="margin-top:12px"></div>
+      <p class="say" id="gridSay" aria-live="polite"></p>
+      <p class="note">在高推理强度下回答 78 道多子图题时，DeepSeek（1214）有 60 次为所有曲线套用了同一组温度点，Qwen 有 25 次。</p>
+    </div>
+    <div class="card" role="tabpanel" id="pane1" aria-labelledby="tab1" hidden>
+      <h3>样品名只差一个数字</h3>
+      <p class="sub">在<a href="#bottleneck">三类读图错误</a>用到的六子图中，图例里有 4 个样品的名称含有 0.76。DeepSeek（1214）把其中 3 个写成了 0.75。</p>
+      <div class="subs">
+        <div><span>样品 1</span><b>0.76</b><span aria-hidden="true">→</span><b>0.76</b><small>匹配成功</small></div>
+        <div class="bad"><span>样品 3</span><b>0.76</b><span aria-hidden="true">→</span><b>0.75</b><small>每张子图有 21 个点无法匹配</small></div>
+        <div class="bad"><span>样品 4</span><b>0.76</b><span aria-hidden="true">→</span><b>0.75</b><small>每张子图有 21 个点无法匹配</small></div>
+        <div class="bad"><span>样品 5</span><b>0.76</b><span aria-hidden="true">→</span><b>0.75</b><small>每张子图有 21 个点无法匹配</small></div>
+      </div>
+      <p class="say">样品名一旦写错，整条记录就会被归到另一种材料名下。这样一来，即使曲线本身看似正确，每张子图的 <b>94 个点中也有 63 个</b>无法匹配到正确的样品。</p>
+      <p class="note">在高推理强度下，9 张六子图中有 8 张被 DeepSeek（1214）改写了样品名。Qwen 一次也没有改写。</p>
+    </div>
+    <div class="card" role="tabpanel" id="pane2" aria-labelledby="tab2" hidden>
+      <h3>符合物理公式，并不意味着读数准确</h3>
+      <p class="sub">这里仍使用<a href="#bottleneck">三类读图错误</a>中的六子图。每个圆点代表一个模型。越靠右，模型返回的功率因子与 <var>S</var>²<var>σ</var> 越吻合。越靠上，功率因子与实测值越吻合。</p>
+      <div id="calcPlot" style="margin-top:12px"></div>
+      <p class="say"><b>DeepSeek（1214）返回的 55 个功率因子全部精确等于 <var>S</var>²<var>σ</var>。</b>如果用同一公式算出功率因子，再代回去检验，结果必然通过，也就无法检验读数是否准确。</p>
+      <p class="note">其他模型也有类似表现。在 GPT-5.6 系列的 488 次回答中，有 75 次返回的所有功率因子都与 <var>S</var>²<var>σ</var> 一致，精确到最后一位小数。这提示模型可能用公式计算了这些数值，但仅凭回答还无法证实。</p>
+      <p class="note">也有相反的情况。94 个功率因子中，GPT-6.1 Sol 读对了 85 个，但只有 56 个与 <var>S</var>²<var>σ</var> 的偏差在检验阈值 5% 以内。这是因为电导率很低时，微小的读数偏差也会带来很大的相对误差。这里只展示一张图在高推理强度下的结果（DeepSeek 1214 使用最高档），仅用作示例，不代表模型排名。</p>
+    </div>
+      <div class="card" style="margin-top:16px">
+        <h3>模型说“数据一致”，经得起复核吗？</h3>
+        <p class="sub">对 22 张没有单位错误的图，可以做 25 项物理一致性检验。凡是模型声称通过的检验，我们都用它返回的数值重新核算了一遍。</p>
+        <div class="ctl"><span>提示词 <span class="seg" id="verP" role="group" aria-label="提示词"></span></span><span>推理强度 <span class="seg" id="verE" role="group" aria-label="推理强度"></span></span></div>
+        <div id="verPlot" style="margin-top:12px"></div>
+        <div class="legend"><span><i class="sq" style="background:var(--rep)"></i>模型报告通过，复核通过</span><span><i class="sq" style="background:var(--repbad)"></i>模型报告通过，复核未能确认</span><span><i class="sq" style="background:var(--soft)"></i>模型未报告通过</span></div>
+        <p class="say" id="verSay" aria-live="polite"></p>
+        <p class="note">只有在每个共有温度点上，5 个样品的公式两侧数值偏差都在 5% 以内，才算通过检验。</p>
+        <details class="tbl"><summary>查看表格</summary><div class="scroll" id="verTbl"></div></details>
+      </div>
+    </section>

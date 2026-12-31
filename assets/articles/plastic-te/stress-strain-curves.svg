@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="title desc">
+  <title id="title">Brittle and ductile stress–strain responses</title>
+  <desc id="desc">The steep copper line ends at low strain. The teal curve yields, hardens and then drops before fracture. Conceptual engineering curves without a numerical scale.</desc>
+  <defs>
+    <linearGradient id="paper" x2=".35" y2="1">
+      <stop stop-color="#e3eee8"/><stop offset=".5" stop-color="#edf5ef"/><stop offset="1" stop-color="#d9eae5"/>
+    </linearGradient>
+    <pattern id="grid" width="46" height="38" patternUnits="userSpaceOnUse" x="62" y="13">
+      <path d="M0 38V0H46" stroke="#80aca8" fill="none" opacity=".55"/>
+    </pattern>
+    <linearGradient id="foil">
+      <stop stop-color="#132e38"/><stop offset=".15" stop-color="#42848a"/><stop offset=".27" stop-color="#a1c6c8"/>
+      <stop offset=".46" stop-color="#296467"/><stop offset=".68" stop-color="#0d4347"/>
+      <stop offset=".87" stop-color="#568d90"/><stop offset="1" stop-color="#142f3b"/>
+    </linearGradient>
+    <linearGradient id="copper" x2="0" y2="1">
+      <stop stop-color="#9d461c"/><stop offset=".25" stop-color="#ed985e"/><stop offset=".45" stop-color="#bf602c"/>
+      <stop offset=".68" stop-color="#fcb983"/><stop offset="1" stop-color="#913814"/>
+    </linearGradient>
+    <linearGradient id="wash" x2="0" y2="1">
+      <stop stop-color="#3f8582" stop-opacity=".48"/><stop offset="1" stop-color="#80b1af" stop-opacity=".05"/>
+    </linearGradient>
+    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+      <path d="M1 0V6" stroke="#427a7a" opacity=".48"/>
+    </pattern>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="1" dy="4" stdDeviation="3.5" flood-color="#084245" flood-opacity=".45"/>
+    </filter>
+    <path id="ductile" d="M61 317L153 181C166 162 177 171 203 155C272 114 355 76 430 76Q503 76 561 142"/>
+    <path id="energy" d="M61 317L153 181C166 162 177 171 203 155C272 114 355 76 430 76Q503 76 561 142V317Z"/>
+    <path id="brittle" d="M61 317L112 58"/>
+  </defs>
+  <rect width="640" height="360" fill="url(#paper)"/>
+  <rect x="61" y="29" width="530" height="287" fill="url(#grid)"/>
+  <g fill="none" stroke="#629695">
+    <path d="M15 76H620M15 142H620M430 11V340M561 11V340" stroke-dasharray="5 5"/>
+    <path d="M61 344V23M39 317H610" stroke="#22595b" stroke-width="2.6"/>
+    <path d="M52 76h9M52 142h9M112 317v9M430 317v9M561 317v9" stroke-width="2.5"/>
+  </g>
+  <use href="#energy" fill="url(#wash)"/>
+  <use href="#energy" fill="url(#hatch)"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#shadow)">
+    <use href="#brittle" stroke="#8b431c" stroke-width="12"/>
+    <use href="#brittle" stroke="url(#copper)" stroke-width="10"/>
+    <use href="#ductile" stroke="#133d43" stroke-width="17"/>
+    <use href="#ductile" stroke="url(#foil)" stroke-width="15"/>
+    <use href="#ductile" transform="translate(0 -5)" stroke="#fff" stroke-opacity=".6" stroke-width="1.5"/>
+    <circle cx="112" cy="58" r="13" fill="url(#copper)" stroke="#914527" stroke-width="2"/>
+    <circle cx="561" cy="142" r="13" fill="url(#foil)" stroke="#10393d" stroke-width="2"/>
+  </g>
+</svg>

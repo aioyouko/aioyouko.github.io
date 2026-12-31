@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="115" viewBox="0 0 280 115" role="img" aria-labelledby="formed-arch-title formed-arch-desc">
+  <title id="formed-arch-title">A formed thermoelectric foil retains its shape</title>
+  <desc id="formed-arch-desc">A ductile foil retains a raised arch between its flat ends after forming. The dashed line marks the original flat profile.</desc>
+  <style>
+    :root{--paper:#F1F5F8;--ink:#203951;--muted:#536C82;--blue:#477DBD;--red:#DC655D;--teal:#18847E;--gold:#EDAE4B;--pale:#CEE0F3;--soft:#BDE5D9;--pink:#F7D5D0;--white:#FFFFFF;--navy:#1B3551;--hot:#AD433D;--cold:#2B5E9F;--deep:#086862}
+    @media (prefers-color-scheme:dark){:root{--paper:#1E273D;--ink:#DFE9FB;--muted:#A9BBD7;--blue:#8AB8F3;--red:#F58C88;--teal:#74CFBF;--gold:#F5C67B;--pale:#31496D;--soft:#244D50;--pink:#623A4C;--white:#FFFFFF;--navy:#192C46;--hot:#FFAAA4;--cold:#A9D2FF;--deep:#8BE3CF}}
+  </style>
+  <rect width="280" height="115" fill="var(--paper)"/>
+  <g stroke-linejoin="round">
+    <path d="M54 96H218" stroke="var(--muted)" stroke-width="2" stroke-dasharray="6 5"/>
+    <path d="M129 88V69H120L133 52L146 69H137V88Z" fill="var(--red)"/>
+    <!-- A single strip extends through the two bends and the crown. -->
+    <path d="M16 93H54C94 93 87 38 133 38S172 93 212 93H250L264 68H226C186 68 193 13 147 13S108 68 68 68H30Z" fill="var(--pale)" stroke="var(--blue)" stroke-width="2"/>
+    <path d="M16 93H54C94 93 87 38 133 38S172 93 212 93H250L264 68V76L250 101H212C172 101 179 46 133 46S94 101 54 101H16Z" fill="var(--blue)" stroke="var(--blue)" stroke-width="1.5"/>
+    <path d="M250 93V101L264 76V68Z" fill="var(--ink)"/>
+    <g fill="none" stroke="var(--blue)" stroke-width="1.6" opacity=".65">
+      <path d="M20 86H58C98 86 91 31 137 31S176 86 216 86H254"/>
+      <path d="M26 75H64C104 75 97 20 143 20S182 75 222 75H260"/>
+    </g>
+  </g>
+</svg>

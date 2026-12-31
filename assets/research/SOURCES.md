@@ -1,5 +1,19 @@
 # Thermoelectric research figures
 
+## Plastic TE illustrations
+
+The nine covers and eighteen explanatory diagrams in `assets/flat/` are editable SVGs with light and dark palettes. Three diagrams have separate narrow layouts. The covers use simplified geometries for orientation. The quantitative ductility map still reads `ductility-map-data.js`.
+
+The nine drawings in `assets/flat/studies/` summarize selected results from the articles below. Five cover composition, tensile elongation, transport, rolled foils and a device from AEM (2024). Three cover mechanical properties, subgrain boundaries and transport from NSO (2025). The stress–strain comparison is a schematic based on InfoMat (2021), Fig. 1A. The boundary drawing illustrates the arrangement of dislocations. The original TEM image, published plots and the 2024 timeline photograph remain available by selecting the corresponding illustrations.
+
+## Earlier blog covers and article diagrams
+
+The seven WebP covers in `assets/articles/plastic-te/` and the two WebP homepage illustrations in `assets/home/` were created with OpenAI ImageGen. They depict concepts, with illustrative geometry and lighting. The experimental photographs and published figures appear separately in the articles with their credits.
+
+The two SVG covers in `assets/articles/plastic-te/` are editable. The ductility map uses selected points from `ductility-map-data.js` on logarithmic axes and omits the separate near-zero-gap strip. The stress–strain cover contrasts two schematic responses without a numerical scale. The earlier animated study thumbnails remain in `assets/research/`.
+
+The Peltier drawing follows the conventional current direction in [Stanford's thermoelectrics chapter, Fig. 2](https://nanoheat.stanford.edu/wp-content/uploads/2019/09/thermoelectric-chapter.pdf#page=7). Current flows from n to p at the cold junction. On the generator drawing, current travels through the load from the p leg to the n leg.
+
 ## InfoMat (2021): semiconductor mechanics chapter
 
 Heyang Chen, Tian-Ran Wei, Kunpeng Zhao, Pengfei Qiu, Lidong Chen, Jian He, and Xun Shi. *Room-temperature plastic inorganic semiconductors for flexible and deformable electronics.* **3**, 22–35 (2021). DOI: https://doi.org/10.1002/inf2.12149. Published online 6 September 2020; issue year and pagination verified against the publisher. © 2020 The Authors.
@@ -39,7 +53,7 @@ Heyang Chen, Shenghong Ren et al. *Robust mechanical properties of Ag2Se1−xTex
 
 The 26.7 ± 4.5% strain is compression strain, not tensile elongation. Fracture toughness is 4.5 ± 0.6 MPa m1/2; both values refer to Ag2Se0.9Te0.1. Error bars in Figure 2 represent standard deviations from multiple measurements. The alloys exhibit brittle behavior in bending. The transport study optimizes small Ag deficiencies while retaining nominal stoichiometric composition labels; zT = 0.78 at 300 K and 1.1 at 380 K refers to the nominal Ag2Se0.9Te0.1 composition. Sub-grain rotation is a proposed mechanism, not a directly established dynamic observation.
 
-## Representative-work card illustrations (2026-11-19)
+## Earlier representative-work card illustrations (2026-11-19)
 
 `plastic-te-toughness.svg` (Ag2Se-based card) and `plastic-te-ductility-motion.svg` (cubic Ag2(S,Se,Te) card) are original conceptual vectors that replace `plastic-te-compression.svg` and `plastic-te-ductility.svg` on the overview (the old files are no longer referenced).
 

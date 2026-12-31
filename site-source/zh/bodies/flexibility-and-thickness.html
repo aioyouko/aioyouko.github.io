@@ -1,0 +1,122 @@
+<section class="pm-part" id="pm-flexibility" aria-label="半导体的柔性">
+
+      <div class="pm-applications">
+        <article>
+          <img class="te-drawing" src="{{root}}assets/flat/diagrams/wearables.svg" width="280" height="115" alt="柔性贴片贴合皮肤曲面，两个触点通过柔性导线连接到中央的传感器。" loading="lazy" decoding="async" />
+          <p class="pm-stage">贴合身体，随之运动</p><h4>可穿戴设备与贴肤传感器</h4><p>贴合身体曲面，运动时保持良好接触和正常的电学功能。</p><p class="pm-check"><strong>评估要点</strong> 弯曲半径、循环次数、接触稳定性和运动中的输出。</p>
+        </article>
+        <article>
+          <img class="te-drawing" src="{{root}}assets/flat/diagrams/solar-cells.svg" width="280" height="115" alt="光伏薄片弯曲后贴合曲面支撑体。电池单元形成的网格及导电线路也随之弯曲。" loading="lazy" decoding="async" />
+          <p class="pm-stage">覆盖曲面</p><h4>共形太阳能电池</h4><p>半导体薄片贴合曲面时，力学设计要兼顾边缘与表面质量。<a class="pt-cite" href="#ref-1" data-te-jump="ref-1" aria-label="参考文献 1">[1]</a></p><p class="pm-check"><strong>评估要点</strong> 表面应变、边缘缺陷、热循环与效率保持率。</p>
+        </article>
+        <article>
+          <img class="te-drawing" src="{{root}}assets/flat/diagrams/formed-foil.svg" width="280" height="115" alt="塑性箔材成形后，两端仍然平整，中段保持拱起。虚线表示原先平直的轮廓。" loading="lazy" decoding="async" />
+          <p class="pm-stage">成形与保形</p><h4>可塑形热电箔材</h4><p>通过轧制等工艺将塑性半导体加工成形，再在合适的工况下使用。<a class="pt-cite" href="#ref-2" data-te-jump="ref-2" aria-label="参考文献 2">[2]</a></p><p class="pm-check"><strong>评估要点</strong> 成形应变、开裂情况与变形后的输运性能。</p>
+        </article>
+      </div>
+      <div class="pm-bending">
+        <div class="pm-bending-copy"><p class="section-kicker">材料与几何形状</p><h4>脆性材料也能弯曲</h4><p>将厚度为 <var>h</var> 的均匀薄片弯至半径 <var>R</var>。半径相同时，薄片越薄，表面应变和所需的力就越小，因此仅靠弹性变形也能实现柔性。<a class="pt-cite" href="#ref-3" data-te-jump="ref-3" aria-label="参考文献 3">[3]</a></p></div>
+        <div class="pm-equations"><div><span>表面应变</span><strong class="pm-math"><var>ε</var><sub>max</sub> ≈ <var>h</var> / (2<var>R</var>)</strong><p>弯曲半径相同时，薄片越薄，表面应变越小。</p></div><div><span>弹性弯曲极限</span><strong class="pm-math"><var>R</var><sub>min</sub> ≈ <var>h</var> / (2<var>ε</var><sub>limit</sub>)</strong><p>取可恢复应变的上限，脆性材料常由断裂应变限定。</p></div><small>这里考虑自支撑薄片的简单弯曲，<var>R</var> 在中性面处测量。固定模量和宽度时，弯曲刚度正比于 <span class="pm-math"><var>h</var><sup>3</sup></span>。</small></div>
+      </div>
+      <div class="pm-route-note"><p><strong>弹性弯曲</strong><br />使用中可以弯曲，卸载后恢复原状。</p><span aria-hidden="true">+</span><p><strong>本征塑性</strong><br />材料能永久成形而不发生断裂。</p><p class="pm-route-takeaway">这类薄箔加工时可以塑性成形，使用时可以弹性弯曲。</p></div>
+      <details open class="pm-flex-explainer" id="pm-flexibility-explorer">
+        <summary>比较两种路径，调节薄片厚度 <span aria-hidden="true">+</span></summary>
+        <div class="pm-flex-explainer-body">
+<div class="pt-detailed-diagram"><figure class="pt-diagram"><picture><source media="(max-width: 520px)" srcset="{{root}}assets/flat/diagrams/plastic-te-flexibility-mobile.svg" width="320" height="636" /><img src="{{root}}assets/flat/diagrams/plastic-te-flexibility.svg" width="640" height="360" alt="支撑层和连接部分发生弯曲时，刚性岛仍保持平整。连续的塑性箔材则通过塑性滑移，在卸载后保留新的形状。原子排列仅作示意。" loading="lazy" decoding="async" /></picture><figcaption>原创示意图。滑移线只表示滑移现象，不代表实际的晶体学模型。</figcaption></figure></div>
+<div class="pt-table-wrap"><table class="pt-table"><caption class="visually-hidden">外在柔性与本征塑性的比较</caption><thead><tr><th scope="col">设计问题</th><th scope="col">外在柔性</th><th scope="col">本征塑性</th></tr></thead><tbody><tr><th scope="row">什么发生了变化？</th><td>厚度、几何形状、互连方式或支撑结构。</td><td>半导体内部发生永久变形。</td></tr><tr><th scope="row">原理是什么？</th><td>将材料减薄以降低应变，或让刚性元件之间的连接部分承担弯曲。</td><td>材料在断裂前可通过滑移等机制产生塑性变形。</td></tr><tr><th scope="row">实例</th><td>薄硅片、柔性支撑结构中的刚性热电柱。</td><td>具有室温塑性的 α-Ag<sub>2</sub>S 及部分 Ag<sub>2</sub>S 基合金。</td></tr><tr><th scope="row">需要检查什么？</th><td>曲率、表面应变、界面状态和循环可靠性。</td><td>加载方式、塑性应变、韧性及变形后保留的输运性能。</td></tr></tbody></table></div><p class="pt-note">两条路径可以结合。塑性半导体制成薄箔后，既能永久成形，又能弹性弯曲。<a class="pt-cite" href="#ref-4" data-te-jump="ref-4" aria-label="参考文献 4">[4]</a><a class="pt-cite" href="#ref-3" data-te-jump="ref-3" aria-label="参考文献 3">[3]</a><a class="pt-cite" href="#ref-5" data-te-jump="ref-5" aria-label="参考文献 5">[5]</a><a class="pt-cite" href="#ref-2" data-te-jump="ref-2" aria-label="参考文献 2">[2]</a></p>
+          <section class="flexibility-section" aria-labelledby="flexibility-title">
+            <div class="mechanics-section-heading">
+              <p class="section-kicker">交互演示 · 外在柔性</p>
+              <h3 id="flexibility-title">同样的硅片，厚度有何影响？</h3>
+              <p>块体硅具有脆性，薄硅片却能弹性弯曲。拖动滑块看看厚度的影响。</p>
+            </div>
+
+            <div class="flex-demo" data-flex-demo data-state="elastic">
+              <div class="flex-stage">
+                <div class="flex-stage-top">
+                  <span class="flex-specimen"><span class="flex-si">Si</span>自支撑硅片</span>
+                  <span class="flex-state" data-flex-state>弹性弯曲</span>
+                </div>
+                <svg class="flex-wafer" viewBox="0 0 700 410" role="img" aria-labelledby="flex-svg-title flex-svg-desc">
+                  <title id="flex-svg-title">厚度对硅片弯曲行为的影响</title>
+                  <desc id="flex-svg-desc">在示意模型中，只要硅片的表面应变低于假设的失效应变，就能弯曲而不断裂。</desc>
+                  <path d="M65 337 H635" stroke="#cbd7d7" stroke-width="1" />
+                  <g data-flex-guide fill="none" stroke="#6c8b89" stroke-width="1.2" stroke-dasharray="4 5"></g>
+                  <g data-flex-sheet></g>
+                  <g data-flex-annotations></g>
+                </svg>
+                <div class="flex-stage-bottom">
+                  <p data-flex-caption>硅片可弯到目标半径，卸载后恢复原状。</p>
+                  <button class="flex-load-button" type="button" data-flex-load aria-pressed="true"><span aria-hidden="true">↗</span> 卸载试样</button>
+                </div>
+                <p class="flex-scale-note">几何示意图 · 厚度经放大 · 无衬底</p>
+              </div>
+
+              <div class="flex-controls">
+                <div class="flex-control-heading"><span class="meta">调节几何参数</span><button type="button" class="flex-reset" data-flex-reset>重置</button></div>
+                <div class="flex-thickness-heading"><label for="flex-thickness">硅片厚度 <i>h</i></label><output for="flex-thickness" data-flex-thickness-output>60 <span>μm</span></output></div>
+                <div class="flex-range-wrap">
+                  <input id="flex-thickness" type="range" min="20" max="500" step="1" value="60" aria-describedby="flex-thickness-help flex-threshold" />
+                  <span class="flex-critical-tick" data-flex-critical-tick aria-hidden="true"></span>
+                </div>
+                <div class="flex-range-labels" id="flex-thickness-help"><span>20 μm · 薄</span><span>厚 · 500 μm</span></div>
+                <div class="flex-presets" aria-label="预设厚度">
+                  <button type="button" data-flex-preset="60" aria-pressed="true">60 μm</button>
+                  <button type="button" data-flex-preset="180" aria-pressed="false">180 μm</button>
+                  <button type="button" data-flex-preset="500" aria-pressed="false">500 μm</button>
+                </div>
+                <fieldset class="flex-radius">
+                  <legend>目标弯曲半径 <i>R</i></legend>
+                  <div class="flex-radius-options">
+                    <label><input type="radio" name="flex-radius" value="5" /><span>5 mm</span></label>
+                    <label><input type="radio" name="flex-radius" value="10" checked /><span>10 mm</span></label>
+                    <label><input type="radio" name="flex-radius" value="20" /><span>20 mm</span></label>
+                  </div>
+                </fieldset>
+                <div class="flex-strain">
+                  <div><span>达到目标半径 <i>R</i> 所需的应变</span><strong data-flex-strain>0.30%</strong></div>
+                  <div class="flex-strain-track" aria-hidden="true"><span data-flex-strain-bar></span><i></i></div>
+                  <p>假设的失效应变 <strong>0.50%</strong></p>
+                </div>
+                <p class="flex-threshold" id="flex-threshold">该半径下的临界厚度 <strong>h<sub>c</sub> = <span data-flex-critical>100</span> μm</strong></p>
+                <p class="flex-assumption">失效判据仅作演示。硅的实际极限与缺陷、表面、晶向和载荷有关。</p>
+                <p class="visually-hidden" data-flex-live aria-live="polite" aria-atomic="true"></p>
+              </div>
+
+              <div class="flex-metrics" aria-label="弯曲参数之间的关系">
+                <div><span>目标半径下的表面应变</span><strong>ε = h / (2R)</strong><p>厚度越小，应变越小。</p></div>
+                <div><span>模型中的最小弯曲半径</span><strong>R<sub>min</sub> = <output data-flex-min-radius>6.0</output> <small>mm</small></strong><p>R<sub>min</sub> = h / (2ε<sub>limit</sub>)</p></div>
+                <div><span>相对弯曲刚度</span><strong><output data-flex-rigidity>0.0017</output><small> ×</small></strong><p>∝ h³ · 以 500 μm 厚的硅片为基准</p></div>
+              </div>
+            </div>
+            <noscript><p class="flex-no-script">请启用 JavaScript 调节硅片参数。若 h = 60 μm、R = 10 mm，则 ε = 0.30%，低于演示中假设的失效应变 0.50%。</p></noscript>
+
+            <div class="flex-reading">
+              <div class="flex-takeaway"><span class="meta">什么发生了变化？</span><p>几何尺寸改变了硅片的弯曲响应。 <strong>材料本身依然具有脆性。</strong> 弹性弯曲在卸载后可恢复，塑性变形则会使形状永久改变。</p></div>
+              <details class="flex-model-notes"><summary>模型与假设 <span aria-hidden="true">+</span></summary>
+                <div>
+                  <p>均匀的自支撑薄片弹性弯曲时，中性面位于厚度方向的中间，表面应变 ε<sub>max</sub> = h/(2R)，R 在中性面处测量。假设 ε<sub>limit</sub> = 0.50%，不随厚度变化。表面应变达到此值即失效。</p>
+                  <p>给定 R 后，临界厚度 h<sub>c</sub> = 2Rε<sub>limit</sub>。这一边界取决于几何尺寸，不能视为普适的脆性到柔性转变阈值。超出临界厚度，硅片会在达到目标曲率前断裂。读数仍为目标应变，并非断裂后的测量值。改变厚度或半径可换用新试样。</p>
+                  <p>宽度、弹性模量与泊松比固定时，弯曲刚度正比于 h³。模型控制曲率，施力不固定。实际强度还受厚度、表面损伤、边缘质量和缺陷分布影响。衬底或多层结构会改变中性面位置。</p>
+                  <p>Peng 和 Snyder 用 1/R<sub>min</sub> = (2/h)(σ<sub>y</sub>/E) 表示柔性，以 σ<sub>y</sub>/E 为材料指标。对本例的脆性硅，ε<sub>limit</sub> 指断裂极限，不涉及塑性屈服。</p>
+                </div>
+              </details>
+            </div>
+          </section>
+
+          <aside class="mechanics-literature" aria-labelledby="flex-literature-title">
+            <div class="mechanics-literature-label"><span class="meta">从几何设计到器件</span><h3 id="flex-literature-title">柔性硅太阳能电池</h3></div>
+            <div><p>Liu 等人将硅片减薄至约 60 μm 并钝化边缘，制成柔性太阳能电池。边缘处理能减少尖锐表面结构诱发的开裂。</p><a href="https://doi.org/10.1038/s41586-023-05921-z" target="_blank" rel="noopener">Liu et al. · Nature 617, 717–723 (2023) <span aria-hidden="true">↗</span></a></div>
+          </aside>
+<section class="pt-detail-section"><p class="section-kicker">材料的力学响应 · 本征塑性</p><h3>Ag<sub>2</sub>S 体系提供了另一条路径</h3><p>α-Ag<sub>2</sub>S 的研究表明，无机半导体在室温下也能发生大幅塑性变形。文献认为，晶面间相互作用较弱，滑移时的化学键重排又抑制了解理。<a class="pt-cite" href="#ref-5" data-te-jump="ref-5" aria-label="参考文献 5">[5]</a></p><p>银硫属化合物的合金化可同时调控变形能力和热电输运。Ag<sub>2</sub>S 基材料已用于柔性无机热电器件。我的立方相 Ag<sub>2</sub>(S,Se,Te) 研究进一步探索了成分、结构与性能的关系。<a class="pt-cite" href="#ref-6" data-te-jump="ref-6" aria-label="参考文献 6">[6]</a><a class="pt-cite" href="#ref-2" data-te-jump="ref-2" aria-label="参考文献 2">[2]</a></p><p class="pt-note">塑性受成分、物相、温度和加载方式影响。某一种 Ag<sub>2</sub>S 基材料的塑性不能代表所有银硫属化合物。</p></section>
+        </div>
+      </details>
+    </section>
+<section class="pt-references" id="references" aria-labelledby="refs-title"><div class="pt-reference-heading"><h3 id="refs-title" tabindex="-1">参考文献</h3></div><ol class="pt-ref-list">
+<li id="ref-1" tabindex="-1"><span class="pt-ref-number">[1]</span><p>W. Liu et al. <a href="https://doi.org/10.1038/s41586-023-05921-z" target="_blank" rel="noopener">Flexible solar cells based on foldable silicon wafers with blunted edges.</a> <cite>Nature 617, 717–723 (2023).</cite></p></li>
+<li id="ref-2" tabindex="-1" class="pt-ref-own"><span class="pt-ref-number">[2]</span><p><strong>Heyang Chen et al.</strong> <a href="https://doi.org/10.1002/aenm.202303473" target="_blank" rel="noopener">High-Entropy Cubic Pseudo-Ternary Ag₂(S, Se, Te) Materials With Excellent Ductility and Thermoelectric Performance.</a> <cite>Advanced Energy Materials 14, 2303473 (2024).</cite></p></li>
+<li id="ref-3" tabindex="-1"><span class="pt-ref-number">[3]</span><p>J. Peng &amp; G. J. Snyder. <a href="https://doi.org/10.1126/science.aaz5704" target="_blank" rel="noopener">A figure of merit for flexibility.</a> <cite>Science 366, 690–691 (2019).</cite></p></li>
+<li id="ref-4" tabindex="-1"><span class="pt-ref-number">[4]</span><p>S. Hong et al. <a href="https://doi.org/10.1126/sciadv.aaw0536" target="_blank" rel="noopener">Wearable thermoelectrics for personalized thermoregulation.</a> <cite>Science Advances 5, eaaw0536 (2019).</cite></p></li>
+<li id="ref-5" tabindex="-1"><span class="pt-ref-number">[5]</span><p>X. Shi et al. <a href="https://doi.org/10.1038/s41563-018-0047-z" target="_blank" rel="noopener">Room-temperature ductile inorganic semiconductor.</a> <cite>Nature Materials 17, 421–426 (2018).</cite></p></li>
+<li id="ref-6" tabindex="-1"><span class="pt-ref-number">[6]</span><p>J. Liang et al. <a href="https://doi.org/10.1039/C9EE01777A" target="_blank" rel="noopener">Flexible thermoelectrics: from silver chalcogenides to full-inorganic devices.</a> <cite>Energy &amp; Environmental Science 12, 2983–2990 (2019).</cite></p></li>
+</ol></section>

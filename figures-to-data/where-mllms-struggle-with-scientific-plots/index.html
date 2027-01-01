@@ -15,7 +15,7 @@
     <link rel="stylesheet" href="../../assets/bench.css?v=20270101read2" />
     <link rel="stylesheet" href="../../assets/cation.css?v=20270101read2" />
     <link rel="stylesheet" href="../../assets/blog.css?v=20270101read2" />
-    <link rel="stylesheet" href="../../assets/reading-article.css?v=20270101read2" />
+    <link rel="stylesheet" href="../../assets/reading-article.css?v=20270101read2-axis1" />
     <script>try{var t=localStorage.getItem("te-theme")||localStorage.getItem("tepb-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
   </head>
   <body class="blog-bench">
@@ -41,7 +41,29 @@
   <h1>Where do MLLMs struggle when reading scientific plots?</h1>
   <p class="blog-dek">Four common difficulties, each with a real example: overlapping markers, sample names, units, and values that may not have been read at all.</p>
   <p class="blog-meta">Explainer · 28 min read · Updated December 2026</p>
-<nav class="blog-links blog-jumps" aria-label="On this page"><a href="#markers">Overlapping markers</a><a href="#names">Sample names</a><a href="#units">Units</a><a href="#calculated">Read or calculated</a><a href="#database">For a database</a></nav></header>
+</header>
+<nav class="ra-nav" aria-label="On this page">
+  <button type="button" class="ra-menu" aria-expanded="false" aria-controls="ra-links">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5"/></svg>
+    <b>Contents</b><span>Introduction</span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+  </button>
+  <div id="ra-links">
+    <a href="#main"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1c3-2 7-2 10-1V5q-5-2-10 1v14"/></svg></span>Introduction</a>
+    <a href="#markers"><span aria-hidden="true">01</span>Overlapping markers</a>
+    <a href="#names"><span aria-hidden="true">02</span>Sample names</a>
+    <a href="#units"><span aria-hidden="true">03</span>Unit errors</a>
+    <a href="#calculated"><span aria-hidden="true">04</span>Read or calculated?</a>
+    <a href="#database"><span aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg></span>Database tips</a>
+  </div>
+  <a class="ra-top" href="#main" aria-label="Back to top" title="Back to top">
+    <svg viewBox="0 0 36 36" aria-hidden="true">
+      <circle cx="18" cy="18" r="16" stroke="var(--line)"/>
+      <circle cx="18" cy="18" r="16" pathLength="1" transform="rotate(-90 18 18)" stroke-dasharray="var(--progress, 0) 1"/>
+      <path d="M18 24V12m-5 5 5-5 5 5"/>
+    </svg>
+  </a>
+</nav>
 <div class="ra">
 <p>Multimodal large language models (MLLMs) can now read charts, tables and PDFs. For materials science this is very useful. A paper gives the composition, crystal structure and synthesis in its text and tables, but many properties, especially those that change with temperature or composition, appear only as plots. To build a reliable database, we need those numbers back.</p>
 <p>So, can MLLMs extract reliable scientific data from interrelated plots? For one plot at a time, the best models can: they read more than 99% of the points correctly. For several linked plots, they are much less reliable, and the mistakes are often hard to see.</p>
@@ -52,14 +74,27 @@
 <h2>1. Separating overlapping markers</h2>
 <p>Before a model can read a value, it has to find the marker. When it only looks at the image, it estimates the position by eye. When it can also run code, it can locate the tick marks and the center of each symbol in pixels, and then convert these positions into values. A <a href="https://arxiv.org/abs/2612.39387" target="_blank" rel="noopener">related study of thermoelectric plots</a> describes this in Section 3.3. In Section 4, the model also records which pixel each value came from, so that a person can check it.</p>
 <p>Finding a marker is hard when several curves lie on top of each other. Electrical conductivity <var>σ</var> is a typical case: one sample can be 100 times more conductive than another, so on a linear axis the low curves are pressed together at the bottom.</p>
-<div class="card ra-card">
-  <h3 id="axT"></h3>
-  <p class="sub">The same five samples and the same 94 measurements, drawn once on a linear axis and once on a log axis.</p>
-  <div class="ctl"><span>Axis <span class="seg" id="axSeg" role="group" aria-label="Axis"></span></span><label>Model <select id="axSel"></select></label></div>
-  <div id="axPlot" style="margin-top:12px"></div>
-  <div class="legend" id="axLegend"></div>
-  <p class="say" id="axSay" aria-live="polite"></p>
-  <p class="note">High effort, single plot of electrical conductivity. Right means the value is within 5% and the temperature within 5 K. A thin line joins a wrong reading to the measurement it was matched with.<span id="axBreak"> The axis break leaves out an empty range. The model saw an unbroken axis.</span></p>
+<div class="card ra-card" id="axis-comparison">
+  <div class="ax-intro">
+    <div class="ax-tools">
+      <h3 id="axT"></h3>
+      <select id="axSel" aria-label="Model"></select>
+      <span class="seg" id="axSeg" role="group" aria-label="Vertical scale"></span>
+    </div>
+    <p class="sub" id="axDelta"></p>
+    <p id="axSay" aria-live="polite"></p>
+  </div>
+  <div class="demo-score" id="axScores"></div>
+  <div class="ax-figure">
+    <div id="axPlot"></div>
+    <div class="legend" id="axLegend"></div>
+  </div>
+  <div class="ax-compare">
+    <h3 id="axModels">Accuracy by model</h3>
+    <p class="sub">Select a model to see its readings.</p>
+    <div class="rows" id="axRows" role="group" aria-labelledby="axModels"></div>
+  </div>
+  <p class="note">Both scales show the same five samples in a single conductivity plot at <em>high</em> reasoning effort. A reading counts as correct within 5% of the measured value and 5 K of the measured temperature. Thin lines connect errors to their matched measurements.<span id="axBreak"> The axis break omits an empty range. The model saw the full axis.</span></p>
 </div>
 <p>On the linear axis, Claude Opus 5.5 reads 65 of 94 points correctly. On the log axis, it reads all 94. The data are the same. Only the space between the markers has changed.</p>
 <p>Claude Fable 5.1 shows an even larger difference on the same plot. It reads only 24 points correctly on the <em>linear</em> axis, but recovers 83 on the <em>log</em> axis. GPT-6 Astra performs best, with 88 and 94.</p>
@@ -381,7 +416,7 @@ That satisfies verification trivially. Acceptable.</code></pre></div></div>
     <script src="../../assets/language.js?v=20270101read2"></script>
     <script src="../../assets/bench.js?v=20270101read2"></script>
     <script src="../../assets/reading-article-data.js?v=20270101read2"></script>
-    <script src="../../assets/reading-article.js?v=20270101read2"></script>
+    <script src="../../assets/reading-article.js?v=20270101read2-axis1"></script>
     <script src="../../assets/cation.js?v=20270101read2"></script>
   </body>
 </html>

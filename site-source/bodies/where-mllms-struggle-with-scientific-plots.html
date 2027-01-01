@@ -8,14 +8,27 @@
 <h2>1. Separating overlapping markers</h2>
 <p>Before a model can read a value, it has to find the marker. When it only looks at the image, it estimates the position by eye. When it can also run code, it can locate the tick marks and the center of each symbol in pixels, and then convert these positions into values. A <a href="https://arxiv.org/abs/2612.39387" target="_blank" rel="noopener">related study of thermoelectric plots</a> describes this in Section 3.3. In Section 4, the model also records which pixel each value came from, so that a person can check it.</p>
 <p>Finding a marker is hard when several curves lie on top of each other. Electrical conductivity <var>σ</var> is a typical case: one sample can be 100 times more conductive than another, so on a linear axis the low curves are pressed together at the bottom.</p>
-<div class="card ra-card">
-  <h3 id="axT"></h3>
-  <p class="sub">The same five samples and the same 94 measurements, drawn once on a linear axis and once on a log axis.</p>
-  <div class="ctl"><span>Axis <span class="seg" id="axSeg" role="group" aria-label="Axis"></span></span><label>Model <select id="axSel"></select></label></div>
-  <div id="axPlot" style="margin-top:12px"></div>
-  <div class="legend" id="axLegend"></div>
-  <p class="say" id="axSay" aria-live="polite"></p>
-  <p class="note">High effort, single plot of electrical conductivity. Right means the value is within 5% and the temperature within 5 K. A thin line joins a wrong reading to the measurement it was matched with.<span id="axBreak"> The axis break leaves out an empty range. The model saw an unbroken axis.</span></p>
+<div class="card ra-card" id="axis-comparison">
+  <div class="ax-intro">
+    <div class="ax-tools">
+      <h3 id="axT"></h3>
+      <select id="axSel" aria-label="Model"></select>
+      <span class="seg" id="axSeg" role="group" aria-label="Vertical scale"></span>
+    </div>
+    <p class="sub" id="axDelta"></p>
+    <p id="axSay" aria-live="polite"></p>
+  </div>
+  <div class="demo-score" id="axScores"></div>
+  <div class="ax-figure">
+    <div id="axPlot"></div>
+    <div class="legend" id="axLegend"></div>
+  </div>
+  <div class="ax-compare">
+    <h3 id="axModels">Accuracy by model</h3>
+    <p class="sub">Select a model to see its readings.</p>
+    <div class="rows" id="axRows" role="group" aria-labelledby="axModels"></div>
+  </div>
+  <p class="note">Both scales show the same five samples in a single conductivity plot at <em>high</em> reasoning effort. A reading counts as correct within 5% of the measured value and 5 K of the measured temperature. Thin lines connect errors to their matched measurements.<span id="axBreak"> The axis break omits an empty range. The model saw the full axis.</span></p>
 </div>
 <p>On the linear axis, Claude Opus 5.5 reads 65 of 94 points correctly. On the log axis, it reads all 94. The data are the same. Only the space between the markers has changed.</p>
 <p>Claude Fable 5.1 shows an even larger difference on the same plot. It reads only 24 points correctly on the <em>linear</em> axis, but recovers 83 on the <em>log</em> axis. GPT-6 Astra performs best, with 88 and 94.</p>

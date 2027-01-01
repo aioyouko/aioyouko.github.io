@@ -34,12 +34,12 @@
     "articles": {
       "where-mllms-struggle-with-scientific-plots": {
         "title": "多模态大模型读科学图表，难在哪里？",
-        "dek": "四个常见难点，各配一个真实例子：重叠的数据点、样品名称、单位，以及可能根本不是读出来的数值。",
+        "dek": "同一组数据，Claude Opus 5.5 在线性坐标下读对了 94 个点中的 65 个。只把纵轴换成对数刻度，94 个点就全读对了。",
         "sections": {
-          "markers": "重叠的数据点",
-          "names": "样品名称",
-          "units": "单位",
-          "calculated": "读出还是算出",
+          "markers": "数据点重叠",
+          "names": "样品与图例",
+          "units": "单位与换算",
+          "calculated": "读数与计算值",
           "database": "建库建议"
         }
       },

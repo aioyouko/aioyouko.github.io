@@ -18,7 +18,8 @@ SRC = pathlib.Path(__file__).resolve().parent
 REPO = SRC.parent
 PREVIEW = "--out" in sys.argv
 OUT = pathlib.Path(sys.argv[sys.argv.index("--out") + 1]) if PREVIEW else REPO
-V = "20270101read2"  # change after editing css or js, so browsers fetch the new file
+V = "20270101read2"  # shared CSS and JS
+ASSET_V = {"reading-article": V + "-axis1"}  # version article-only assets independently
 
 report = (REPO / "extractbench/index.html").read_text()
 BENCH = json.JSONDecoder().raw_decode(report[report.index("const D=") + 8:])[0]
@@ -212,7 +213,7 @@ def page(a_title, desc, path, current, main, css, js, bench=False, body_class=""
     <link rel="icon" href="{{{{root}}}}favicon.ico?v=2" sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href="{{{{root}}}}assets/profile/favicon-32.png?v=2" />
     <link rel="apple-touch-icon" href="{{{{root}}}}assets/profile/apple-touch-icon.png" />
-    {"    ".join(f'<link rel="stylesheet" href="{{{{root}}}}assets/{c}.css?v={V}" />{chr(10)}' for c in css)}    {boot if bench else ""}
+    {"    ".join(f'<link rel="stylesheet" href="{{{{root}}}}assets/{c}.css?v={ASSET_V.get(c, V)}" />{chr(10)}' for c in css)}    {boot if bench else ""}
   </head>
   <body class="{body_class}">
     {"" if bench else boot}
@@ -233,7 +234,7 @@ def page(a_title, desc, path, current, main, css, js, bench=False, body_class=""
     </main>
     <footer class="blog-footer"><div class="blog-shell"><span>Heyang Chen</span><span><a href="{{{{page:blog/}}}}">{tr("Blog", "博客")}</a><a href="{{{{page:#about}}}}">{tr("About", "关于我")}</a><a href="{{{{page:#contact}}}}">{tr("Contact", "联系")}</a></span></div></footer>
     {'<div class="tip" id="tip" role="status"></div>' if bench else ""}
-    {"    ".join(f'<script src="{{{{root}}}}assets/{j}.js?v={V}"></script>{chr(10)}' for j in js)}  </body>
+    {"    ".join(f'<script src="{{{{root}}}}assets/{j}.js?v={ASSET_V.get(j, V)}"></script>{chr(10)}' for j in js)}  </body>
 </html>
 '''
     write(PREFIX + path + "index.html", finish(re.sub(r"\n\s*\n+", "\n", out), root))
@@ -277,6 +278,36 @@ def cover(item):
 
 
 # ---------- articles ----------
+def reading_nav(sections):
+    """Show the four numbered examples between the introduction and practical advice."""
+    label = tr("Contents", "目录")
+    intro = tr("Introduction", "引言")
+    book = '<svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1c3-2 7-2 10-1V5q-5-2-10 1v14"/></svg>'
+    database = '<svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg>'
+    items = [("main", intro, book)]
+    for i, part in enumerate(sections, 1):
+        items.append((part["id"], part["title"], database if part["id"] == "database" else f"{i:02}"))
+    links = "\n    ".join(f'<a href="#{key}"><span aria-hidden="true">{icon}</span>{name}</a>' for key, name, icon in items)
+    top = tr("Back to top", "回到顶部")
+    return f'''<nav class="ra-nav" aria-label="{tr("On this page", "文章目录")}">
+  <button type="button" class="ra-menu" aria-expanded="false" aria-controls="ra-links">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5"/></svg>
+    <b>{label}</b><span>{intro}</span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+  </button>
+  <div id="ra-links">
+    {links}
+  </div>
+  <a class="ra-top" href="#main" aria-label="{top}" title="{top}">
+    <svg viewBox="0 0 36 36" aria-hidden="true">
+      <circle cx="18" cy="18" r="16" stroke="var(--line)"/>
+      <circle cx="18" cy="18" r="16" pathLength="1" transform="rotate(-90 18 18)" stroke-dasharray="var(--progress, 0) 1"/>
+      <path d="M18 24V12m-5 5 5-5 5 5"/>
+    </svg>
+  </a>
+</nav>'''
+
+
 def article(a):
     s = a["series"]
     bench, ws = "ids" in a or a.get("wrap") == "bench", a.get("wrap") == "ws"
@@ -284,15 +315,18 @@ def article(a):
     i = s["list"].index(a)
     prev, nxt = (s["list"][i - 1] if i else None), (s["list"][i + 1] if i + 1 < len(s["list"]) else None)
     more = "".join(f'<a class="blog-next" href="{{{{page:{x["path"]}}}}}"><span>{w}</span><b>{x["title"]}</b></a>' for w, x in ((tr("Previous", "上一篇"), prev), (tr("Next", "下一篇"), nxt)) if x)
-    jumps = "".join(f'<a href="#{part["id"]}">{part["title"]}</a>' for part in a.get("sections", []))
-    if jumps:
+    jumps = contents = ""
+    if a.get("reading_nav"):
+        contents = "\n" + reading_nav(a["sections"])
+    elif a.get("sections"):
+        jumps = "".join(f'<a href="#{part["id"]}">{part["title"]}</a>' for part in a["sections"])
         jumps = f'<nav class="blog-links blog-jumps" aria-label="{tr("On this page", "文章目录")}">{jumps}</nav>'
     head = f'''<header class="blog-head">
   <p class="blog-crumb"><a href="{{{{page:blog/}}}}">{tr("Blog", "博客")}</a><span aria-hidden="true">/</span><a href="{{{{page:{s["id"]}/}}}}">{s["short"]}</a><span aria-hidden="true">/</span>{a["group"]}</p>
   <h1>{a["title"]}</h1>
   <p class="blog-dek">{a["dek"]}</p>
   <p class="blog-meta">{a["kind"]} · {a["min"]}{tr(" min read · Updated ", " 分钟 · ")}{s["updated"]}</p>
-{cover(a)}{jumps}</header>
+{cover(a)}{jumps}</header>{contents}
 {f'<p class="blog-intro">{a["intro"]}</p>' if a.get("intro") else ""}'''
     foot = f'<nav class="blog-more" aria-label="{tr("More in this series", "本系列其他文章")}">{more}<a class="blog-all" href="{{{{page:{s["id"]}/}}}}">{s["overview"]}</a></nav>'
     if bench:

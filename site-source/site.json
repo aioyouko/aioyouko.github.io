@@ -146,6 +146,7 @@
       {
        "slug": "where-mllms-struggle-with-scientific-plots",
        "wrap": "bench",
+       "reading_nav": true,
        "css": [
         "reading-article"
        ],
@@ -168,15 +169,15 @@
         },
         {
          "id": "units",
-         "title": "Units"
+         "title": "Unit errors"
         },
         {
          "id": "calculated",
-         "title": "Read or calculated"
+         "title": "Read or calculated?"
         },
         {
          "id": "database",
-         "title": "For a database"
+         "title": "Database tips"
         }
        ]
       },

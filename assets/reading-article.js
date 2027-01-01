@@ -1,3 +1,66 @@
+/* Section links work without JavaScript. Track the visible section independently
+ * of the URL so reading never adds history entries or moves keyboard focus. */
+(() => {
+  const nav = document.querySelector('.ra-nav');
+  const header = document.querySelector('.header');
+  const menu = nav.querySelector('.ra-menu');
+  const links = [...nav.querySelectorAll('#ra-links a')];
+  const targets = links.map(a => document.getElementById(a.hash.slice(1)));
+  const language = document.querySelector('.language-switch');
+  const ring = nav.querySelector('.ra-top');
+  const mobile = matchMedia('(max-width: 63em)');
+  const close = () => {
+    if (menu.getAttribute('aria-expanded') === 'true') menu.setAttribute('aria-expanded', 'false');
+  };
+  menu.addEventListener('click', () => {
+    if (menu.getAttribute('aria-expanded') === 'true') return close();
+    menu.setAttribute('aria-expanded', 'true');
+    const list = document.getElementById('ra-links');
+    if (list.getBoundingClientRect().bottom > innerHeight) {
+      window.scrollBy({ top: nav.getBoundingClientRect().top - header.offsetHeight, behavior: 'instant' });
+    }
+  });
+  document.addEventListener('click', e => { if (!menu.contains(e.target)) close(); });
+  document.addEventListener('focusin', e => { if (!nav.contains(e.target)) close(); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+      close();
+      menu.focus();
+    }
+  });
+  mobile.addEventListener('change', close);
+  nav.classList.add('ready');
+
+  let active;
+  function track() {
+    const end = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    const barBottom = header.offsetHeight + nav.offsetHeight;
+    const threshold = Math.max(barBottom + 20, innerHeight * 0.28);
+    let index = 0;
+    while (index + 1 < targets.length && targets[index + 1].getBoundingClientRect().top <= threshold) index++;
+    // The closing section is shorter than a full viewport on large screens.
+    if (scrollY >= end - 2) index = links.length - 1;
+    const link = links[index];
+    if (link !== active) {
+      active?.removeAttribute('aria-current');
+      link.setAttribute('aria-current', 'location');
+      menu.querySelector('span').textContent = link.lastChild.textContent;
+      active = link;
+    }
+    // Keep a direct link to a figure when it is still in view.
+    const anchor = location.hash && document.getElementById(location.hash.slice(1));
+    const bounds = anchor && anchor.closest('.ra-card')?.getBoundingClientRect();
+    const hash = bounds && bounds.top < innerHeight && bounds.bottom > barBottom ? location.hash : index ? link.hash : '';
+    if (language.hash !== hash) language.hash = hash;
+    ring.style.setProperty('--progress', Math.min(1, Math.max(0, scrollY / end)).toFixed(4));
+  }
+  addEventListener('scroll', track, { passive: true });
+  addEventListener('resize', track);
+  addEventListener('hashchange', track);
+  new ResizeObserver(track).observe(document.querySelector('main'));
+  track();
+})();
+
 /* Charts of "Where Do MLLMs Struggle When Reading Scientific Plots?". Uses the helpers that
  * bench.js shares as window.BENCH. */
 (() => {
@@ -5,11 +68,78 @@
   const zh = document.documentElement.lang.startsWith('zh');
   const tr = (en, cn) => (zh ? cn : en);
 
+  /* Link directly to the scale comparison with the same five measured curves. */
+  const preview = H('a', { class: 'ra-preview', href: '#axis-comparison' });
+  const plotKey = S('svg', { viewBox: '0 0 320 172', 'aria-hidden': 'true' });
+  const px = lin(290, 810, 28, 312), py = lin(0, Math.log10(300), 146, 18);
+  for (const v of [1, 10, 100]) {
+    const y = py(Math.log10(v));
+    plotKey.append(S('path', { d: `M28 ${y}H312`, stroke: 'var(--line)' }), S('text', { x: 23, y: y + 4, 'text-anchor': 'end' }, v));
+  }
+  for (let t = 300; t <= 800; t += 100) {
+    plotKey.append(S('path', { d: `M${px(t)} 18V146`, stroke: 'var(--line)', 'stroke-dasharray': '3 4' }), S('text', { x: px(t), y: 163, 'text-anchor': 'middle' }, t));
+  }
+  plotKey.append(S('text', { x: 28, y: 9 }, 'σ (S/cm)'), S('text', { x: 312, y: 9, 'text-anchor': 'end' }, 'T (K)'));
+  D.axis.g.forEach((curve, i) => {
+    const color = ['var(--deep)', 'var(--copper)', 'var(--ra-read)', 'var(--why)', 'var(--teal)'][i];
+    const xy = curve.map(([t, v]) => [px(t).toFixed(1), py(Math.log10(v)).toFixed(1)]);
+    plotKey.append(S('path', { d: 'M' + xy.join('L'), stroke: color, 'stroke-width': 1.6, fill: 'none' }));
+    xy.forEach(([x, y]) => plotKey.append(mark(i, +x, +y, 2.8, color)));
+  });
+  preview.append(plotKey, H('span', {}, tr('Compare linear and log scales', '比较线性与对数坐标') + ' ↘'));
+  document.querySelector('.blog-head').append(preview);
+
   /* ---------- this article writes model versions and effort levels in its own way ---------- */
   D.names = D.names.map((n) => n.replace(/ \((\d+)\)$/, ' $1'));
-  const pick1 = $('axSel');
-  [...pick1.options].forEach((o, i) => { o.textContent = D.names[i]; });
-  pick1.dispatchEvent(new Event('change'));
+  const axisModel = $('axSel');
+  [...axisModel.options].forEach((o, i) => { o.textContent = D.names[i]; });
+
+  /* Compare both scales using drawAxis's scoring flag and the same measured
+   * denominator, even when a model omits points. */
+  const total = D.axis.g.flat().length;
+  const results = D.axis.m.map(pair => pair.map(curves => {
+    const points = curves.flat();
+    return { right: points.filter(p => p[2] === 2).length, returned: points.length };
+  }));
+  const scales = [tr('Linear', '线性'), tr('Log', '对数')];
+  const percent = n => Math.round(n * 100 / total) + '%';
+  const bar = ({ right: n }) => H('span', { class: 'mb' },
+    H('u', { 'aria-hidden': 'true' }, H('i', { style: `width:${n * 100 / total}%` })), percent(n));
+  const buttons = D.names.map((name, i) => {
+    const label = results[i].map(({ right }, j) => scales[j] + ' ' + percent(right)).join(', ');
+    return H('button', { type: 'button', 'aria-label': name + ', ' + label, 'aria-controls': 'axPlot axScores',
+      on: { click: e => {
+        axisModel.value = i;
+        axisModel.dispatchEvent(new Event('change'));
+        // A tap in the stacked layout can leave the updated plot off screen.
+        if (e.detail && $('axScores').getBoundingClientRect().top < document.querySelector('.ra-nav').getBoundingClientRect().bottom) {
+          $('axis-comparison').scrollIntoView({ block: 'start' });
+        }
+      } } }, H('span', {}, name), ...results[i].map(bar));
+  });
+  $('axRows').append(H('div', { class: 'h', 'aria-hidden': 'true' },
+    H('span', {}, tr('Model', '模型')), ...scales.map(scale => H('span', {}, scale))), ...buttons);
+  function updateScores() {
+    const selected = +axisModel.value;
+    buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(selected === i)));
+    const pair = results[selected], [linear, log] = pair;
+    const gain = log.right - linear.right;
+    const change = gain > 0 ? tr('more', '多') : tr('fewer', '少');
+    const summary = gain === 0 ? tr('Both scales give the same accuracy.', '两种刻度下读对的点数相同。')
+      : tr(`The model reads ${Math.abs(gain)} ${change} points correctly on the log scale.`,
+           `换成对数刻度后，读对的点${change}了 ${Math.abs(gain)} 个。`);
+    const incomplete = pair.some(p => p.returned !== total);
+    $('axDelta').textContent = summary + (incomplete
+      ? tr(` It returned ${linear.returned} points on the linear scale and ${log.returned} on the log scale.`,
+           `两种刻度下分别返回了 ${linear.returned} 个和 ${log.returned} 个点。`) : '');
+    $('axScores').replaceChildren(...pair.map(({ right }, j) => H('div', { class: 'tile' },
+      H('span', {}, scales[j] + tr(' scale', '坐标')),
+      H('strong', { class: right > pair[1 - j].right ? 'higher' : '' }, `${right} / ${total}`),
+      H('span', {}, tr(percent(right) + ' correct', '准确率 ' + percent(right))))));
+  }
+  axisModel.addEventListener('change', updateScores);
+  updateScores();
+
   new MutationObserver(() => {
     const walk = document.createTreeWalker($('gameOut'), NodeFilter.SHOW_TEXT);
     for (let n = walk.nextNode(); n; n = walk.nextNode()) {
@@ -44,7 +174,7 @@
 
   /* ---------- y = x: returned values against values calculated from the model's own readings ---------- */
   const COLS = ['var(--ra-read)', 'var(--ra-off)', 'var(--ra-calc)', 'var(--ra-alert)'];
-  const GROUP = zh ? ['读对', '读错', '几乎完全相等且正确：可能是计算值', '几乎完全相等但错误：警报'] : ['Right', 'Wrong', 'Almost exact and right: possibly calculated', 'Almost exact but wrong: alert'];
+  const GROUP = zh ? ['读对', '读错', '与计算值几乎一致，读数正确', '与计算值几乎一致，读数错误'] : ['Right', 'Wrong', 'Almost exact and right: possibly calculated', 'Almost exact but wrong: alert'];
   const KIND = {
     PF: { max: 14, step: 2, d: 2, u: ' μW cm⁻¹ K⁻²', x: tr('S²σ or S²/ρ', 'S²σ 或 S²/ρ'), y: 'PF' },
     zTp: { max: 1.2, step: 0.2, d: 3, u: '', x: 'PF·T/κ', y: 'zT' },
@@ -60,7 +190,7 @@
   function plot(box, key, pts) {
     const k = KIND[key], w = Math.max(250, Math.min(box.clientWidth || 340, 520)), L = 40, T = 26, B = 42, ht = w - L - 8 + T + B;
     const x = lin(0, k.max, L, w - 8), y = lin(0, k.max, ht - B, T), n = pts.filter((q) => q[2] > 1).length;
-    const s = S('svg', { viewBox: `0 0 ${w} ${ht}`, role: 'img', 'aria-label': tr(`Returned ${k.y} against ${k.x}. ${n} of ${pts.length} points are almost exact.`, `模型返回的 ${k.y} 与 ${k.x} 对比。${pts.length} 个点中有 ${n} 个几乎完全相等。`) });
+    const s = S('svg', { viewBox: `0 0 ${w} ${ht}`, role: 'img', 'aria-label': tr(`Returned ${k.y} against ${k.x}. ${n} of ${pts.length} points are almost exact.`, `模型返回的 ${k.y} 与 ${k.x} 对比。${pts.length} 个点中有 ${n} 个与计算值几乎一致。`) });
     for (let i = 0; i * k.step <= k.max + 1e-9; i++) {
       const v = i * k.step, t = k.step < 1 ? v.toFixed(1) : v;
       s.append(S('line', { x1: L, x2: w - 8, y1: y(v), y2: y(v), class: 'grid' }), S('line', { y1: T, y2: ht - B, x1: x(v), x2: x(v), class: 'grid' }), S('text', { x: L - 6, y: y(v) + 4, 'text-anchor': 'end' }, t), S('text', { x: x(v), y: ht - B + 17, 'text-anchor': 'middle' }, t));
@@ -100,8 +230,8 @@
       card.querySelector('.legend').replaceChildren(...[0, 1, 2, 3].map((g) => keyItem(S('path', { d: shape[g](9, 8), ...look(g, 0.85) }), GROUP[g])), keyItem(S('line', { x1: 1, x2: 17, y1: 15, y2: 1, stroke: 'var(--ink)' }), 'y = x'));
       const name = D.names[model], sh = data.map(share);
       rich(card.querySelector('.say'), id === 'raCheck3'
-        ? [[tr(`${name}: ${sh[0]}% of the PF values and ${sh[1]}% of the zT values are almost exact.`, `${name}：${sh[0]}% 的 PF 和 ${sh[1]}% 的 zT 几乎与计算值完全相等。`)], tr(` Of all ${all.length} points, ${count[0] + count[2]} are right. Red alerts: ${count[3]}.`, `全部 ${all.length} 个点中，红色警报有 ${count[3]} 个，读对的有 ${count[0] + count[2]} 个。`)]
-        : [[tr(`${name}: ${sh[0]}% of the PF values are almost exact.`, `${name}：${sh[0]}% 的 PF 几乎与计算值完全相等。`)], tr(` For zT it is ${sh[1]}% with the returned PF, and ${sh[2]}% with S and σ.`, `zT 用模型返回的 PF 计算时为 ${sh[1]}%，用 S 和 σ 计算时为 ${sh[2]}%。`)]);
+        ? [[tr(`${name}: ${sh[0]}% of the PF values and ${sh[1]}% of the zT values are almost exact.`, `${name} 给出的 PF 中有 ${sh[0]}% 与计算值几乎一致，zT 中这一比例为 ${sh[1]}%。`)], tr(` Of all ${all.length} points, ${count[0] + count[2]} are right. Red alerts: ${count[3]}.`, `共 ${all.length} 个点，读对了 ${count[0] + count[2]} 个。图中有 ${count[3]} 个需要复核的红点。`)]
+        : [[tr(`${name}: ${sh[0]}% of the PF values are almost exact.`, `${name} 给出的 PF 中有 ${sh[0]}% 与计算值几乎一致。`)], tr(` For zT it is ${sh[1]}% with the returned PF, and ${sh[2]}% with S and σ.`, `核对 zT 时，用模型给出的 PF 计算，这一比例为 ${sh[1]}%。改用 S 和 σ 计算，则为 ${sh[2]}%。`)]);
       card.querySelector('select').value = model;
     }
   }

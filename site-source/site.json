@@ -144,6 +144,43 @@
      "name": "Background and design",
      "articles": [
       {
+       "slug": "where-mllms-struggle-with-scientific-plots",
+       "wrap": "bench",
+       "css": [
+        "reading-article"
+       ],
+       "js": [
+        "reading-article-data",
+        "reading-article"
+       ],
+       "kind": "Explainer",
+       "title": "Where do MLLMs struggle when reading scientific plots?",
+       "dek": "Four common difficulties, each with a real example: overlapping markers, sample names, units, and values that may not have been read at all.",
+       "img": "thumb",
+       "sections": [
+        {
+         "id": "markers",
+         "title": "Overlapping markers"
+        },
+        {
+         "id": "names",
+         "title": "Sample names"
+        },
+        {
+         "id": "units",
+         "title": "Units"
+        },
+        {
+         "id": "calculated",
+         "title": "Read or calculated"
+        },
+        {
+         "id": "database",
+         "title": "For a database"
+        }
+       ]
+      },
+      {
        "slug": "common-errors-in-figure-reading",
        "ids": [
         "background",

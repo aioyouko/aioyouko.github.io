@@ -7,7 +7,8 @@
 Edit these:
   site.json          sections, overview text, article titles, summaries and order
   home.html          homepage, About and Contact ({{sections}} is filled in)
-  bodies/<slug>.html article text for Plastic TE Materials and Agent Workspace
+  bodies/<slug>.html article text for Plastic TE Materials, Agent Workspace
+                     and Figures to Data articles marked "wrap": "bench"
   zh/                Chinese copy for the same series, pages and interactive charts
 English TE-PlotBench articles and shared charts come from extractbench/index.html.
 """
@@ -17,7 +18,7 @@ SRC = pathlib.Path(__file__).resolve().parent
 REPO = SRC.parent
 PREVIEW = "--out" in sys.argv
 OUT = pathlib.Path(sys.argv[sys.argv.index("--out") + 1]) if PREVIEW else REPO
-V = "20261231bench2"  # change after editing css or js, so browsers fetch the new file
+V = "20270101read2"  # change after editing css or js, so browsers fetch the new file
 
 report = (REPO / "extractbench/index.html").read_text()
 BENCH = json.JSONDecoder().raw_decode(report[report.index("const D=") + 8:])[0]
@@ -278,7 +279,7 @@ def cover(item):
 # ---------- articles ----------
 def article(a):
     s = a["series"]
-    bench, ws = "ids" in a, a.get("wrap") == "ws"
+    bench, ws = "ids" in a or a.get("wrap") == "bench", a.get("wrap") == "ws"
     body = bench_links(a["body"], s) if bench else a["body"]
     i = s["list"].index(a)
     prev, nxt = (s["list"][i - 1] if i else None), (s["list"][i + 1] if i + 1 < len(s["list"]) else None)
@@ -296,7 +297,7 @@ def article(a):
     foot = f'<nav class="blog-more" aria-label="{tr("More in this series", "本系列其他文章")}">{more}<a class="blog-all" href="{{{{page:{s["id"]}/}}}}">{s["overview"]}</a></nav>'
     if bench:
         main = f'<div class="shell blog-article">\n{head}\n{body}\n{foot}\n</div>'
-        return page(a["title"], a["dek"], a["path"], "blog", main, ["bench", "cation", "blog"], [tr("bench", "bench-zh"), "cation"], bench=True, body_class="blog-bench")
+        return page(a["title"], a["dek"], a["path"], "blog", main, ["bench", "cation", "blog", *a.get("css", [])], [tr("bench", "bench-zh"), *a.get("js", []), "cation"], bench=True, body_class="blog-bench")
     js = ["blog"]
     if "data-flex-demo" in body: js.append("mechanics")
     if "data-ductility-map" in body: js += ["research/ductility-map-data", "ductility-map"]
@@ -505,6 +506,8 @@ def bench_assets():
     main = report[report.index('<main id="main">'):report.index("</main>") + 7] + '<div id="tip"></div>'
     main = re.sub(r"<svg\b.*?</svg>|<!--.*?-->", "", main, flags=re.S)
     bones = "".join(re.sub(r' (?:src|srcset|style|alt|aria-label|title|loading|width|height)="[^"]*"', "", t) for t in re.findall(r"<[^>]+>", main))
+    # assets/reading-article.js draws with the same helpers and the same model list.
+    js = js.replace("\n})();", "\nwindow.BENCH={$,D,S,H,lin,mark,keyItem,width,rich,showTip,hideTip,reg};\n})();", 1)
     js = js.replace("document.getElementById(", "byId(").replace("document.querySelector(", "one(")
     js = ("/* Built by site-source/build.py from extractbench/index.html. */\n"
           "const bones = document.createElement('template'); bones.innerHTML = " + json.dumps(bones) + ";\n"

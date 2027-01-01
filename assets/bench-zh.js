@@ -672,6 +672,7 @@ oa.addEventListener('click',()=>{const to=!deep.every(d=>d.open);deep.forEach(d=
 const openHash=()=>{const t=location.hash.length>1&&byId(location.hash.slice(1)),d=t&&t.closest('details.deep');if(d){d.open=true;t.scrollIntoView();}}; addEventListener('hashchange',openHash); openHash();
 
 let rw=innerWidth,rt; addEventListener('resize',()=>{if(innerWidth===rw)return;rw=innerWidth;clearTimeout(rt);rt=setTimeout(()=>draws.forEach(f=>f()),120);});
+window.BENCH={$,D,S,H,lin,mark,keyItem,width,rich,showTip,hideTip,reg};
 })();
 
 

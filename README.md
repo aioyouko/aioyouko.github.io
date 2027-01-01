@@ -35,7 +35,7 @@ If a merge conflicts, resolve and commit it before continuing. Preserve the Extr
 
 ## Homepage and articles
 
-`blog/` lists 18 articles across three series. Plastic TE Materials has eight articles, Figures to Data has six and Agent Workspace has four. Each series has an overview page. Edit the sources in `site-source/` and then run the build.
+`blog/` lists 19 articles across three series. Plastic TE Materials has eight articles, Figures to Data has seven and Agent Workspace has four. Each series has an overview page. Edit the sources in `site-source/` and then run the build.
 
 ```sh
 python3 site-source/build.py                 # writes index.html, the blog page, the overview pages and the articles
@@ -46,7 +46,8 @@ python3 site-source/build.py --out /tmp/site # preview that opens from a folder
 - A merged article's `sections` list supplies the jump links under its title. Each `id` must exist in the body. Use `old_slug` to send a former article URL to that section and preserve existing bookmarks.
 - `site-source/home.html`: homepage, About and Contact.
 - `site-source/bodies/<slug>.html`: text of the Plastic TE Materials and Agent Workspace articles.
-- TE-PlotBench articles, `assets/bench.css` and `assets/bench.js` are cut from `extractbench/index.html`. Edit that report, then build.
+- `"wrap": "bench"` in `site.json` marks a Figures to Data article that has its own text in `bodies/<slug>.html` and uses the TE-PlotBench look and chart helpers. Its `css` and `js` lists name extra files. `where-mllms-struggle-with-scientific-plots` uses `assets/reading-article.css`, `assets/reading-article.js` and the points in `assets/reading-article-data.js`.
+- The other TE-PlotBench articles, `assets/bench.css` and `assets/bench.js` are cut from `extractbench/index.html`. Edit that report, then build.
 - The build also extracts the report’s Catppuccin Latte and Macchiato colours into `assets/workspace-colors.css`. Style Agent Workspace code blocks in `assets/workspace.css` and use `dark_img` in `site.json` for an optional dark thumbnail.
 - `assets/blog.css`: homepage, overview pages and the frame around each article. Change `V` in `build.py` after editing CSS or JavaScript.
 

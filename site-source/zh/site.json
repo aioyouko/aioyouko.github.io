@@ -32,6 +32,17 @@
       }
     },
     "articles": {
+      "where-mllms-struggle-with-scientific-plots": {
+        "title": "多模态大模型读科学图表，难在哪里？",
+        "dek": "四个常见难点，各配一个真实例子：重叠的数据点、样品名称、单位，以及可能根本不是读出来的数值。",
+        "sections": {
+          "markers": "重叠的数据点",
+          "names": "样品名称",
+          "units": "单位",
+          "calculated": "读出还是算出",
+          "database": "建库建议"
+        }
+      },
       "common-errors-in-figure-reading": {
         "title": "从论文图表到材料数据库",
         "dek": "从一条样品记录，看模型读图的三类常见错误。",

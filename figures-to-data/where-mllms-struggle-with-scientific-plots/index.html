@@ -12,10 +12,10 @@
     <link rel="icon" href="../../favicon.ico?v=2" sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href="../../assets/profile/favicon-32.png?v=2" />
     <link rel="apple-touch-icon" href="../../assets/profile/apple-touch-icon.png" />
-    <link rel="stylesheet" href="../../assets/bench.css?v=20270101read2" />
-    <link rel="stylesheet" href="../../assets/cation.css?v=20270101read2" />
-    <link rel="stylesheet" href="../../assets/blog.css?v=20270101read2" />
-    <link rel="stylesheet" href="../../assets/reading-article.css?v=20270101read2-axis1" />
+    <link rel="stylesheet" href="../../assets/bench.css?v=20270101covers1" />
+    <link rel="stylesheet" href="../../assets/cation.css?v=20270101covers1" />
+    <link rel="stylesheet" href="../../assets/blog.css?v=20270101covers1" />
+    <link rel="stylesheet" href="../../assets/reading-article.css?v=20270101covers1-axis1" />
     <script>try{var t=localStorage.getItem("te-theme")||localStorage.getItem("tepb-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
   </head>
   <body class="blog-bench">
@@ -37,10 +37,11 @@
     <main id="main">
 <div class="shell blog-article">
 <header class="blog-head">
-  <p class="blog-crumb"><a href="../../blog/">Blog</a><span aria-hidden="true">/</span><a href="../../figures-to-data/">Figures to Data</a><span aria-hidden="true">/</span>Background and design</p>
+  <p class="blog-crumb"><a href="../../blog/">Blog</a><span aria-hidden="true">/</span><a href="../../figures-to-data/">Database Construction with MLLMs</a><span aria-hidden="true">/</span>From figures to a database</p>
   <h1>Where do MLLMs struggle when reading scientific plots?</h1>
   <p class="blog-dek">Four common difficulties, each with a real example: overlapping markers, sample names, units, and values that may not have been read at all.</p>
   <p class="blog-meta">Explainer · 28 min read · Updated December 2026</p>
+  <p class="blog-keywords"><span class="blog-tags"><a class="k-original-research" href="../../blog/#keyword-original-research">Original research</a><a class="k-benchmark" href="../../blog/#keyword-benchmark">Benchmark</a><a class="k-database" href="../../blog/#keyword-database">Database construction</a><a class="k-units" href="../../blog/#keyword-units">Unit errors</a></span></p>
 </header>
 <nav class="ra-nav" aria-label="On this page">
   <button type="button" class="ra-menu" aria-expanded="false" aria-controls="ra-links">
@@ -405,18 +406,18 @@ That satisfies verification trivially. Acceptable.</code></pre></div></div>
 <section class="ra-sec" id="database">
 <h2>What this means for a database</h2>
 <ul><li><b>Keep read values and calculated values apart.</b> Store them in separate fields, so that nobody mistakes one for the other.</li><li><b>Do the physics check yourself, in code.</b> It only helps when both sides were read separately.</li><li><b>Flag a mismatch before fixing it.</b> With three panels, there can be two possible explanations.</li><li><b>Compare sample names with the text of the paper.</b> One wrong digit moves a whole curve to another material.</li></ul>
-<p>The full results are in <a href="../../figures-to-data/">Figures to Data</a>, and you can replay the reasoning in <a href="../../figures-to-data/reasoning-traces/">Reasoning traces from three models</a>.</p>
+<p>The full results are in <a href="../../figures-to-data/">Database Construction with MLLMs</a>, and you can replay the reasoning in <a href="../../figures-to-data/reasoning-traces/">Reasoning traces from three models</a>.</p>
 </section>
 </div>
-<nav class="blog-more" aria-label="More in this series"><a class="blog-next" href="../../figures-to-data/common-errors-in-figure-reading/"><span>Next</span><b>Reading figures for a materials database</b></a><a class="blog-all" href="../../figures-to-data/">Overview of the benchmark</a></nav>
+<nav class="blog-more" aria-label="More in this series"><a class="blog-next" href="../../figures-to-data/building-a-materials-database-with-mllms/"><span>Next</span><b>Building a materials database with MLLMs</b></a><a class="blog-all" href="../../figures-to-data/">Overview of database construction with MLLMs</a></nav>
 </div>
     </main>
     <footer class="blog-footer"><div class="blog-shell"><span>Heyang Chen</span><span><a href="../../blog/">Blog</a><a href="../../#about">About</a><a href="../../#contact">Contact</a></span></div></footer>
     <div class="tip" id="tip" role="status"></div>
-    <script src="../../assets/language.js?v=20270101read2"></script>
-    <script src="../../assets/bench.js?v=20270101read2"></script>
-    <script src="../../assets/reading-article-data.js?v=20270101read2"></script>
-    <script src="../../assets/reading-article.js?v=20270101read2-axis1"></script>
-    <script src="../../assets/cation.js?v=20270101read2"></script>
+    <script src="../../assets/language.js?v=20270101covers1"></script>
+    <script src="../../assets/bench.js?v=20270101covers1"></script>
+    <script src="../../assets/reading-article-data.js?v=20270101covers1"></script>
+    <script src="../../assets/reading-article.js?v=20270101covers1-axis1"></script>
+    <script src="../../assets/cation.js?v=20270101covers1"></script>
   </body>
 </html>

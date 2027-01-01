@@ -1,0 +1,30 @@
+<svg id="still" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="title desc">
+  <title id="title">Research notes</title>
+  <desc id="desc">An open paper with a plotted curve. One passage is highlighted, and a note card beside it repeats the marked point.</desc>
+  <style>
+    :root{--paper:#F1F5F8;--ink:#203951;--muted:#536C82;--blue:#477DBD;--red:#DC655D;--teal:#18847E;--gold:#EDAE4B;--pale:#CEE0F3;--sheet:#FFFFFF;--line:#B9CADA;--mark:#F9DFA9}
+    @media (prefers-color-scheme:dark){:root{--paper:#1E273D;--ink:#DFE9FB;--muted:#A9BBD7;--blue:#8AB8F3;--red:#F58C88;--teal:#74CFBF;--gold:#F5C67B;--pale:#31496D;--sheet:#2A3654;--line:#51668B;--mark:#6B5836}}
+  </style>
+  <rect width="640" height="360" fill="var(--paper)"/>
+  <!-- paper: two pages meeting at the spine -->
+  <path d="M68 78Q160 54 252 82V300Q160 272 68 296Z" fill="var(--sheet)" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M252 82Q344 54 436 78V296Q344 272 252 300Z" fill="var(--sheet)" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/>
+  <!-- left page: text with one highlighted passage -->
+  <path d="M92 105Q150 92 206 101" fill="none" stroke="var(--ink)" stroke-width="8" stroke-linecap="round"/>
+  <path d="M92 176Q160 161 228 176V212Q160 197 92 212Z" fill="var(--mark)"/>
+  <path d="M92 133Q160 118 228 133M92 155Q160 140 228 155M100 187Q160 174 220 187M100 205Q150 193 190 198M92 235Q160 220 228 235M92 257Q142 245 190 250" fill="none" stroke="var(--muted)" stroke-width="5" stroke-linecap="round"/>
+  <!-- right page: figure -->
+  <path d="M284 104V226Q346 207 412 218" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M296 203C322 196 328 160 350 142S388 118 404 116" fill="none" stroke="var(--blue)" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="303" cy="199" r="6" fill="var(--blue)"/><circle cx="327" cy="172" r="6" fill="var(--blue)"/><circle cx="404" cy="116" r="6" fill="var(--blue)"/>
+  <circle cx="358" cy="136" r="10" fill="var(--red)"/>
+  <path d="M276 254Q344 234 412 247M276 274Q320 260 364 261" fill="none" stroke="var(--muted)" stroke-width="5" stroke-linecap="round"/>
+  <!-- link from the point to the note -->
+  <path d="M372 131C420 104 446 108 474 124" fill="none" stroke="var(--red)" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 10"/>
+  <!-- note card -->
+  <g transform="rotate(5 530 176)">
+    <rect x="474" y="98" width="116" height="150" rx="8" fill="var(--gold)"/>
+    <circle cx="496" cy="126" r="9" fill="var(--red)" stroke="#FFFFFF" stroke-width="3"/>
+    <path d="M516 126H568M492 156H570M492 178H570M492 200H544" fill="none" stroke="#203951" stroke-width="5" stroke-linecap="round"/>
+  </g>
+</svg>

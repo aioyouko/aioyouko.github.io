@@ -1,0 +1,12 @@
+<section class="block" id="bottleneck" aria-labelledby="bnT">
+    <div class="part-head">
+      <h2 id="bnT">Where figure reading goes wrong</h2>
+      <p>For every point, a model has to find the marker, match it to a sample, read both axes and convert the units. A mistake in any step can still give a smooth, believable curve. <a href="{{page:figures-to-data/where-mllms-struggle-with-scientific-plots/}}">Where do MLLMs struggle when reading scientific plots?</a> covers each problem with charts you can try.</p>
+    </div>
+    <div class="tips">
+      <div><h3><a href="{{page:figures-to-data/where-mllms-struggle-with-scientific-plots/#markers}}">Overlapping markers</a></h3><p>Low curves crowd together on a linear axis. In one plot, Claude Opus 5.5 read 65 of 94 points correctly. On a log axis it read all 94.</p></div>
+      <div><h3><a href="{{page:figures-to-data/where-mllms-struggle-with-scientific-plots/#names}}">Sample names</a></h3><p>Sample names often differ by a few digits. One wrong digit moves a whole curve to another material.</p></div>
+      <div><h3><a href="{{page:figures-to-data/where-mllms-struggle-with-scientific-plots/#units}}">Unit errors</a></h3><p>We printed wrong units on purpose. The models noticed 67% of them, but recovered only 41% of the points.</p></div>
+      <div><h3><a href="{{page:figures-to-data/where-mllms-struggle-with-scientific-plots/#calculated}}">Read or calculated?</a></h3><p>Values can fit an equation because the model calculated them. In one answer from Qwen 4 Max, every power factor fit, but only 9 of 94 points were right.</p></div>
+    </div>
+  </section>

@@ -33,13 +33,13 @@
     <link rel="icon" type="image/png" sizes="32x32" href="assets/profile/favicon-32.png?v=2" />
     <link rel="icon" type="image/png" sizes="64x64" href="assets/profile/favicon-64.png?v=2" />
     <link rel="apple-touch-icon" href="assets/profile/apple-touch-icon.png" />
-    <link rel="stylesheet" href="assets/styles.css?v=20270101read2" />
-    <link rel="stylesheet" href="assets/plastic-te.css?v=20270101read2" />
-    <link rel="stylesheet" href="assets/te-system.css?v=20270101read2" />
-    <link rel="stylesheet" href="assets/te-dark.css?v=20270101read2" />
-    <link rel="stylesheet" href="assets/site-theme.css?v=20270101read2" />
-    <link rel="stylesheet" href="assets/cation.css?v=20270101read2" />
-    <link rel="stylesheet" href="assets/blog.css?v=20270101read2" />
+    <link rel="stylesheet" href="assets/styles.css?v=20270101covers1" />
+    <link rel="stylesheet" href="assets/plastic-te.css?v=20270101covers1" />
+    <link rel="stylesheet" href="assets/te-system.css?v=20270101covers1" />
+    <link rel="stylesheet" href="assets/te-dark.css?v=20270101covers1" />
+    <link rel="stylesheet" href="assets/site-theme.css?v=20270101covers1" />
+    <link rel="stylesheet" href="assets/cation.css?v=20270101covers1" />
+    <link rel="stylesheet" href="assets/blog.css?v=20270101covers1" />
   </head>
   <body>
     <script>try{var t=localStorage.getItem("te-theme")||localStorage.getItem("tepb-theme");if(t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches)document.body.classList.add("te-dark")}catch(e){}</script>
@@ -83,13 +83,24 @@
           </header>
 
           <section class="blog-block blog-home" aria-labelledby="blog-h">
-            <header><h2 id="blog-h">Blog</h2><p>Three topics, each with an overview and several short articles.</p><a class="blog-all" href="blog/">All articles</a></header>
-            <div class="blog-cols"><div class="blog-col"><a class="blog-card" href="plastic-te/"><img src="assets/flat/covers/overview.svg" width="640" height="360" alt="" /><b>Plastic TE Materials</b><span>Ductile inorganic semiconductors for thermoelectric cooling and power.</span></a>
-<ul><li><a href="plastic-te/ductile-ag2ssete-thermoelectrics/">Ductile Ag₂(S,Se,Te) thermoelectrics</a></li><li><a href="plastic-te/ag2se-fracture-toughness/">Fracture toughness of Ag₂Se-based thermoelectrics</a></li><li><a href="plastic-te/ductility-map-of-semiconductors/">Ductility map of semiconductors</a></li></ul><a class="blog-all" href="blog/#plastic-te">All 8 articles</a></div>
-<div class="blog-col"><a class="blog-card" href="figures-to-data/"><img src="assets/home/figures-to-data.webp" width="640" height="360" alt="" /><b>Can MLLMs Reliably Recover Data from Interrelated Figures?</b><span>Results from TE-PlotBench, our benchmark of how accurately multimodal large language models (MLLMs) read scientific figures.</span></a>
-<ul><li><a href="figures-to-data/common-errors-in-figure-reading/">Reading figures for a materials database</a></li><li><a href="figures-to-data/single-plots-and-multi-panel-figures/">Single plots and multi-panel figures</a></li><li><a href="figures-to-data/cost-and-accuracy/">Cost and accuracy</a></li></ul><a class="blog-all" href="blog/#figures-to-data">All 7 articles</a></div>
-<div class="blog-col"><a class="blog-card" href="agent-workspace/"><img src="assets/home/agent-workspace.webp" width="640" height="360" alt="" /><b>Agent Workspace</b><span>A command line and five agent skills for thermoelectric data.</span></a>
-<ul><li><a href="agent-workspace/live-console/">Getting started with TEDEX</a></li><li><a href="agent-workspace/five-agent-skills/">The five agent skills</a></li><li><a href="agent-workspace/eight-worked-cases/">Eight cases and a figure gallery</a></li></ul><a class="blog-all" href="blog/#agent-workspace">All 4 articles</a></div></div>
+            <header><h2 id="blog-h">Blog</h2><p>Four sections, 16 articles.</p><a class="blog-all" href="blog/">All articles</a></header>
+            <section class="blog-topic" id="research-notes" aria-labelledby="research-notes-h">
+  <div class="blog-about"><a href="research-notes/" tabindex="-1" aria-hidden="true"><img src="assets/flat/covers/research-notes.svg" width="640" height="360" alt="" /></a>
+  <h3 id="research-notes-h" tabindex="-1">Research Notes</h3><p>Short posts on my papers, my reading and my projects.</p><p class="blog-links"><a href="blog/#research-notes">All 5 articles</a></p></div>
+  <ol class="blog-rows"><li data-keywords="original-research benchmark database units"><img src="assets/flat/covers/where-mllms-struggle-with-scientific-plots.svg" width="640" height="360" alt="" loading="lazy" /><div><p class="blog-title"><a href="figures-to-data/where-mllms-struggle-with-scientific-plots/">Where do MLLMs struggle when reading scientific plots?</a><span class="blog-pin"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 1.5h6l-.8 4.7 2.3 2.6v1.4H8.7V15h-1.4v-4.8H3.5V8.8l2.3-2.6z"/></svg>Pinned</span><span class="blog-tags"><a class="k-original-research" href="blog/#keyword-original-research">Original research</a><a class="k-benchmark" href="blog/#keyword-benchmark">Benchmark</a><a class="k-database" href="blog/#keyword-database">Database construction</a><a class="k-units" href="blog/#keyword-units">Unit errors</a></span></p><p>Four common difficulties, each with a real example: overlapping markers, sample names, units, and values that may not have been read at all. <span class="blog-meta">28 min</span></p></div></li><li data-keywords="reading-note silver ductility flexible"><img src="assets/flat/covers/ductile-silver-chalcogenide-timeline.svg" width="640" height="360" alt="" loading="lazy" /><div><p class="blog-title"><a href="plastic-te/ductile-silver-chalcogenide-timeline/">Timeline of ductile silver chalcogenides</a><span class="blog-tags"><a class="k-reading-note" href="blog/#keyword-reading-note">Reading note</a><a class="k-silver" href="blog/#keyword-silver">Silver chalcogenides</a><a class="k-ductility" href="blog/#keyword-ductility">Ductility</a><a class="k-flexible" href="blog/#keyword-flexible">Flexible devices</a></span></p><p>Selected milestones from the 2018 report of ductile Ag₂S to wearable generators in 2026. <span class="blog-meta">2 min</span></p></div></li><li data-keywords="reading-note cooling"><img src="assets/flat/covers/thermoelectric-cooling-for-chips.svg" width="640" height="360" alt="" loading="lazy" /><div><p class="blog-title"><a href="plastic-te/thermoelectric-cooling-for-chips/">Thermoelectric cooling for chips</a><span class="blog-tags"><a class="k-reading-note" href="blog/#keyword-reading-note">Reading note</a><a class="k-cooling" href="blog/#keyword-cooling">Thermoelectric cooling</a></span></p><p>How Peltier coolers remove heat from hotspots, and how they compare with cooling the whole package. <span class="blog-meta">3 min</span></p></div></li></ol>
+</section><section class="blog-topic" id="figures-to-data" aria-labelledby="figures-to-data-h">
+  <div class="blog-about"><a href="figures-to-data/" tabindex="-1" aria-hidden="true"><img src="assets/flat/covers/database-construction.svg" width="640" height="360" alt="" /></a>
+  <h3 id="figures-to-data-h" tabindex="-1">Database Construction with MLLMs</h3><p>Reading data from scientific figures with multimodal large language models, tested with TE-PlotBench.</p><p class="blog-links"><a href="blog/#figures-to-data">All 4 articles</a></p></div>
+  <ol class="blog-rows"><li data-keywords="original-research benchmark database units"><img src="assets/flat/covers/where-mllms-struggle-with-scientific-plots.svg" width="640" height="360" alt="" loading="lazy" /><div><p class="blog-title"><a href="figures-to-data/where-mllms-struggle-with-scientific-plots/">Where do MLLMs struggle when reading scientific plots?</a><span class="blog-pin"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 1.5h6l-.8 4.7 2.3 2.6v1.4H8.7V15h-1.4v-4.8H3.5V8.8l2.3-2.6z"/></svg>Pinned</span><span class="blog-tags"><a class="k-original-research" href="blog/#keyword-original-research">Original research</a><a class="k-benchmark" href="blog/#keyword-benchmark">Benchmark</a><a class="k-database" href="blog/#keyword-database">Database construction</a><a class="k-units" href="blog/#keyword-units">Unit errors</a></span></p><p>Four common difficulties, each with a real example: overlapping markers, sample names, units, and values that may not have been read at all. <span class="blog-meta">28 min</span></p></div></li><li data-keywords="original-research database units"><img src="assets/flat/covers/building-a-materials-database-with-mllms.svg" width="640" height="360" alt="" loading="lazy" /><div><p class="blog-title"><a href="figures-to-data/building-a-materials-database-with-mllms/">Building a materials database with MLLMs</a><span class="blog-tags"><a class="k-original-research" href="blog/#keyword-original-research">Original research</a><a class="k-database" href="blog/#keyword-database">Database construction</a><a class="k-units" href="blog/#keyword-units">Unit errors</a></span></p><p>What a sample record needs, where figure reading goes wrong, what accurate data costs, and six pieces of practical advice. <span class="blog-meta">6 min</span></p></div></li><li data-keywords="original-research benchmark units"><img src="assets/flat/covers/te-plotbench-design-and-results.svg" width="640" height="360" alt="" loading="lazy" /><div><p class="blog-title"><a href="figures-to-data/te-plotbench-design-and-results/">TE-PlotBench: design and results</a><span class="blog-tags"><a class="k-original-research" href="blog/#keyword-original-research">Original research</a><a class="k-benchmark" href="blog/#keyword-benchmark">Benchmark</a><a class="k-units" href="blog/#keyword-units">Unit errors</a></span></p><p>How we test models on 90 figures with known measurements, and how well they read single plots, multi-panel figures and figures with a wrong unit. <span class="blog-meta">9 min</span></p></div></li></ol>
+</section><section class="blog-topic" id="agent-workspace" aria-labelledby="agent-workspace-h">
+  <div class="blog-about"><a href="agent-workspace/" tabindex="-1" aria-hidden="true"><img src="assets/flat/covers/agent-te-workspace.svg" width="640" height="360" alt="" /></a>
+  <h3 id="agent-workspace-h" tabindex="-1">Agent TE Workspace</h3><p>TEDEX, a command line with five agent skills for thermoelectric data.</p><p class="blog-links"><a href="blog/#agent-workspace">All 4 articles</a></p></div>
+  <ol class="blog-rows"><li data-keywords="software agents analysis"><img src="assets/flat/covers/live-console.svg" width="640" height="360" alt="" loading="lazy" /><div><p class="blog-title"><a href="agent-workspace/live-console/">Getting started with TEDEX</a><span class="blog-tags"><a class="k-software" href="blog/#keyword-software">Research software</a><a class="k-agents" href="blog/#keyword-agents">AI agents</a><a class="k-analysis" href="blog/#keyword-analysis">Data analysis</a></span></p><p>Replay a command or an agent request in the live console, then set up your own project folder. <span class="blog-meta">3 min</span></p></div></li><li data-keywords="software agents"><img src="assets/flat/covers/five-agent-skills.svg" width="640" height="360" alt="" loading="lazy" /><div><p class="blog-title"><a href="agent-workspace/five-agent-skills/">The five agent skills</a><span class="blog-tags"><a class="k-software" href="blog/#keyword-software">Research software</a><a class="k-agents" href="blog/#keyword-agents">AI agents</a></span></p><p>What each skill covers, the order they run in, and when the agent asks for input. <span class="blog-meta">3 min</span></p></div></li><li data-keywords="software agents analysis"><img src="assets/flat/covers/eight-worked-cases.svg" width="640" height="360" alt="" loading="lazy" /><div><p class="blog-title"><a href="agent-workspace/eight-worked-cases/">Eight cases and a figure gallery</a><span class="blog-tags"><a class="k-software" href="blog/#keyword-software">Research software</a><a class="k-agents" href="blog/#keyword-agents">AI agents</a><a class="k-analysis" href="blog/#keyword-analysis">Data analysis</a></span></p><p>Follow a request from prompt to plot, or replay the command behind any figure in the gallery. <span class="blog-meta">2 min</span></p></div></li></ol>
+</section><section class="blog-topic" id="plastic-te" aria-labelledby="plastic-te-h">
+  <div class="blog-about"><a href="plastic-te/" tabindex="-1" aria-hidden="true"><img src="assets/flat/covers/overview.svg" width="640" height="360" alt="" /></a>
+  <h3 id="plastic-te-h" tabindex="-1">Thermoelectric Materials</h3><p>Ductile inorganic semiconductors for thermoelectric cooling and power.</p><p class="blog-links"><a href="blog/#plastic-te">All 6 articles</a></p></div>
+  <ol class="blog-rows"><li data-keywords="original-research silver ductility flexible"><img src="assets/flat/covers/ductile-ag2ssete-thermoelectrics.svg" width="640" height="360" alt="" loading="lazy" /><div><p class="blog-title"><a href="plastic-te/ductile-ag2ssete-thermoelectrics/">Ductile Ag₂(S,Se,Te) thermoelectrics</a><span class="blog-tags"><a class="k-original-research" href="blog/#keyword-original-research">Original research</a><a class="k-silver" href="blog/#keyword-silver">Silver chalcogenides</a><a class="k-ductility" href="blog/#keyword-ductility">Ductility</a><a class="k-flexible" href="blog/#keyword-flexible">Flexible devices</a></span></p><p>Cubic alloys with up to 97% tensile elongation, 30 μm rolled foils and a flexible in-plane device. <span class="blog-meta">3 min</span></p></div></li><li data-keywords="original-research silver mechanics"><img src="assets/flat/covers/ag2se-fracture-toughness.svg" width="640" height="360" alt="" loading="lazy" /><div><p class="blog-title"><a href="plastic-te/ag2se-fracture-toughness/">Fracture toughness of Ag₂Se-based thermoelectrics</a><span class="blog-tags"><a class="k-original-research" href="blog/#keyword-original-research">Original research</a><a class="k-silver" href="blog/#keyword-silver">Silver chalcogenides</a><a class="k-mechanics" href="blog/#keyword-mechanics">Mechanical properties</a></span></p><p>Compressive plasticity, strength and crack resistance of Ag₂Se₁₋ₓTeₓ, with a <i>zT</i> of 1.1 at 380 K. <span class="blog-meta">2 min</span></p></div></li><li data-keywords="explainer ductility"><img src="assets/flat/covers/ductility-map-of-semiconductors.svg" width="640" height="360" alt="" loading="lazy" /><div><p class="blog-title"><a href="plastic-te/ductility-map-of-semiconductors/">Ductility map of semiconductors</a><span class="blog-tags"><a class="k-explainer" href="blog/#keyword-explainer">Explainer</a><a class="k-ductility" href="blog/#keyword-ductility">Ductility</a></span></p><p>Band gap and elongation for semiconductors and ceramics, with metals as a reference. <span class="blog-meta">2 min</span></p></div></li></ol>
+</section>
           </section>
 
           <section class="blog-block blog-else" aria-labelledby="else-h">
@@ -147,7 +158,7 @@
                       conductivity, alongside TEDEX workflows for data analysis and AI-assisted materials screening.
                     </p>
                     <div class="career-links" aria-label="Research at Northwestern">
-                      <a href="agent-workspace/">Agent Workspace <span aria-hidden="true">&rarr;</span></a>
+                      <a href="agent-workspace/">Agent TE Workspace <span aria-hidden="true">&rarr;</span></a>
                     </div>
                   </div>
                 </li>
@@ -183,7 +194,7 @@
                       wearable electronics, and sensors.
                     </p>
                     <div class="career-links" aria-label="Doctoral research themes">
-                      <a href="plastic-te/">Plastic TE Materials <span aria-hidden="true">&rarr;</span></a>
+                      <a href="plastic-te/">Thermoelectric Materials <span aria-hidden="true">&rarr;</span></a>
                     </div>
                   </div>
                 </li>
@@ -661,11 +672,11 @@
 
     <footer class="blog-footer"><div class="blog-shell"><span>Heyang Chen</span><span><a href="blog/">Blog</a><a href="#about" data-view-link="about">About</a><a href="#contact" data-view-link="contact">Contact</a></span></div></footer>
 
-    <script src="assets/language.js?v=20270101read2"></script>
-    <script src="assets/main.js?v=20270101read2"></script>
-    <script src="assets/te-materials.js?v=20270101read2"></script>
-    <script src="assets/te-theme.js?v=20270101read2"></script>
-    <script src="assets/te-illustrations.js?v=20270101read2"></script>
-    <script src="assets/cation.js?v=20270101read2"></script>
+    <script src="assets/language.js?v=20270101covers1"></script>
+    <script src="assets/main.js?v=20270101covers1"></script>
+    <script src="assets/te-materials.js?v=20270101covers1"></script>
+    <script src="assets/te-theme.js?v=20270101covers1"></script>
+    <script src="assets/te-illustrations.js?v=20270101covers1"></script>
+    <script src="assets/cation.js?v=20270101covers1"></script>
   </body>
 </html>

@@ -1,0 +1,208 @@
+<!doctype html>
+<!-- Built by site-source/build.py. Edit the files in site-source/ instead of this page. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="What a sample record needs, where figure reading goes wrong, what accurate data costs, and six pieces of practical advice." />
+    <title>Building a materials database with MLLMs | Heyang Chen</title>
+    <link rel="canonical" href="https://aioyouko.github.io/figures-to-data/building-a-materials-database-with-mllms/" />
+    <link rel="alternate" hreflang="en" href="https://aioyouko.github.io/figures-to-data/building-a-materials-database-with-mllms/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://aioyouko.github.io/zh/figures-to-data/building-a-materials-database-with-mllms/" />
+    <link rel="icon" href="../../favicon.ico?v=2" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../../assets/profile/favicon-32.png?v=2" />
+    <link rel="apple-touch-icon" href="../../assets/profile/apple-touch-icon.png" />
+    <link rel="stylesheet" href="../../assets/bench.css?v=20270101covers1" />
+    <link rel="stylesheet" href="../../assets/cation.css?v=20270101covers1" />
+    <link rel="stylesheet" href="../../assets/blog.css?v=20270101covers1" />
+    <script>try{var t=localStorage.getItem("te-theme")||localStorage.getItem("tepb-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  </head>
+  <body class="blog-bench">
+    <a class="blog-skip" href="#main">Skip to content</a>
+    <header class="header" data-header>
+      <a class="brand" href="../../" aria-label="Heyang Chen homepage"><span class="brand-mark" aria-hidden="true"><img src="../../assets/profile/cat-avatar-popout.png" alt="" width="36" height="48" decoding="async" /></span><span>Heyang Chen</span></a>
+      <nav class="site-nav" aria-label="Primary navigation" id="siteNav">
+        <a href="../../">Home</a>
+        <a href="../../blog/" aria-current=page class=is-active>Blog</a>
+        <a href="../../#about">About</a>
+        <a href="../../#contact">Contact</a>
+      </nav>
+      <div class="header-tools">
+        <a class="language-switch" href="../../zh/figures-to-data/building-a-materials-database-with-mllms/" lang="zh-CN" hreflang="zh-CN">中文</a>
+        <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode" id="themeBtn"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.75a7.25 7.25 0 0 0 0 14.5z" fill="currentColor"/></svg></button>
+        <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" id="navToggle" aria-controls="siteNav"><span></span><span></span></button>
+      </div>
+    </header>
+    <main id="main">
+<div class="shell blog-article">
+<header class="blog-head">
+  <p class="blog-crumb"><a href="../../blog/">Blog</a><span aria-hidden="true">/</span><a href="../../figures-to-data/">Database Construction with MLLMs</a><span aria-hidden="true">/</span>From figures to a database</p>
+  <h1>Building a materials database with MLLMs</h1>
+  <p class="blog-dek">What a sample record needs, where figure reading goes wrong, what accurate data costs, and six pieces of practical advice.</p>
+  <p class="blog-meta">Interactive · 6 min read · Updated January 2027</p>
+  <p class="blog-keywords"><span class="blog-tags"><a class="k-original-research" href="../../blog/#keyword-original-research">Original research</a><a class="k-database" href="../../blog/#keyword-database">Database construction</a><a class="k-units" href="../../blog/#keyword-units">Unit errors</a></span></p>
+<img class="blog-cover" src="../../assets/flat/covers/building-a-materials-database-with-mllms.svg" width="640" height="360" alt="Three sample records in an open file drawer: notes, a plotted curve and a crystal structure." /><nav class="blog-links blog-jumps" aria-label="On this page"><a href="#background">Sample record</a><a href="#bottleneck">Reading errors</a><a href="#cost">Cost and accuracy</a><a href="#practice">Practical advice</a></nav></header>
+<section class="block" id="background">
+    <div class="bg">
+      <div class="part-head">
+        <p>One paper reports what a material is made of, how it was made and how it performs, spread over text, tables and figures. Many properties exist only as plotted curves. A useful database needs all of it in one record.</p>
+        <ul class="needs">
+          <li><b>Identity.</b> The exact formula, doping level and sample form.</li>
+          <li><b>Synthesis.</b> The method, temperatures, times and pressures.</li>
+          <li><b>Structure and physics.</b> Crystal structure, bonding, bands and phonons.</li>
+          <li><b>Properties.</b> Every measured curve, in SI units, tied to the right sample.</li>
+          <li><b>Checks and source.</b> Linked properties agree, and every value traces back to its figure.</li>
+        </ul>
+      </div>
+      <div class="oc"><div class="code-win" aria-label="Illustrative structured materials record in JSON">
+      <div class="code-bar">
+        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="fname">material_record.json</span>
+        <button type="button" class="hl-btn" id="hlBtn" aria-pressed="false">Show what TE-PlotBench tests</button>
+      </div>
+      <pre class="code" id="codeBlock"><code><span class="blk" data-k="id"><span class="p">{</span>
+  <span class="k">"record_id"</span>: <span class="s">"demo-0001"</span>,
+  <span class="k">"material"</span>: {
+    <span class="k">"formula"</span>: <span class="s">"Ag2Se0.9Te0.1"</span>,
+    <span class="k">"doping"</span>: { <span class="k">"element"</span>: <span class="s">"Te"</span>, <span class="k">"x"</span>: <span class="n">0.10</span> },
+    <span class="k">"form"</span>: <span class="s">"polycrystalline bulk"</span>
+  },</span>
+<span class="blk" data-k="syn">  <span class="k">"synthesis"</span>: {
+    <span class="k">"method"</span>: <span class="s">"melting + spark plasma sintering"</span>,
+    <span class="k">"steps"</span>: [
+      { <span class="k">"step"</span>: <span class="s">"melt"</span>, <span class="k">"T_K"</span>: <span class="n">1273</span>, <span class="k">"time_h"</span>: <span class="n">12</span> },
+      { <span class="k">"step"</span>: <span class="s">"SPS"</span>,  <span class="k">"T_K"</span>: <span class="n">723</span>,  <span class="k">"pressure_MPa"</span>: <span class="n">50</span> }
+    ],
+    <span class="k">"relative_density"</span>: <span class="n">0.975</span>
+  },</span>
+<span class="blk" data-k="phys">  <span class="k">"crystal_structure"</span>: {
+    <span class="k">"system"</span>: <span class="s">"orthorhombic"</span>, <span class="k">"space_group"</span>: <span class="s">"P2_12_12_1"</span>,
+    <span class="k">"lattice_A"</span>: { <span class="k">"a"</span>: <span class="n">4.33</span>, <span class="k">"b"</span>: <span class="n">7.06</span>, <span class="k">"c"</span>: <span class="n">7.76</span> },
+    <span class="k">"coordination"</span>: [
+      { <span class="k">"site"</span>: <span class="s">"Ag1"</span>, <span class="k">"polyhedron"</span>: <span class="s">"AgSe4 tetrahedron"</span>, <span class="k">"CN"</span>: <span class="n">4</span> },
+      { <span class="k">"site"</span>: <span class="s">"Ag2"</span>, <span class="k">"polyhedron"</span>: <span class="s">"AgSe3 triangle"</span>,    <span class="k">"CN"</span>: <span class="n">3</span> }
+    ],
+    <span class="k">"bonding"</span>: <span class="s">"mixed ionic-covalent Ag-Se; weak, anharmonic Ag bonds"</span>
+  },
+  <span class="k">"electronic_structure"</span>: {
+    <span class="k">"band_gap_eV"</span>: <span class="n">0.12</span>, <span class="k">"gap_type"</span>: <span class="s">"direct"</span>, <span class="k">"carrier_type"</span>: <span class="s">"n"</span>,
+    <span class="k">"cb_valley_degeneracy"</span>: <span class="n">1</span>, <span class="k">"m_eff_me"</span>: <span class="n">0.21</span>
+  },
+  <span class="k">"phonons"</span>: {
+    <span class="k">"debye_temperature_K"</span>: <span class="n">165</span>, <span class="k">"sound_velocity_m_s"</span>: <span class="n">1510</span>, <span class="k">"gruneisen"</span>: <span class="n">2.1</span>,
+    <span class="k">"low_lying_optical_THz"</span>: <span class="n">1.0</span>,
+    <span class="k">"key_feature"</span>: <span class="s">"soft Ag modes scatter heat-carrying acoustic phonons"</span>
+  },</span>
+<span class="blk test" data-k="prop">  <span class="k">"plot_records"</span>: [
+    { <span class="k">"quantity_id"</span>: <span class="s">"seebeck_coefficient"</span>, <span class="k">"y_unit"</span>: <span class="s">"V/K"</span>,
+      <span class="k">"x_values"</span>: [<span class="n">300</span>, <span class="n">350</span>, <span class="n">400</span>], <span class="k">"y_values"</span>: [<span class="n">-1.20e-4</span>, <span class="n">-1.31e-4</span>, <span class="n">-1.40e-4</span>] },
+    { <span class="k">"quantity_id"</span>: <span class="s">"electrical_conductivity"</span>, <span class="k">"y_unit"</span>: <span class="s">"S/m"</span>,
+      <span class="k">"x_values"</span>: [<span class="n">300</span>, <span class="n">350</span>, <span class="n">400</span>], <span class="k">"y_values"</span>: [<span class="n">1.00e5</span>, <span class="n">0.92e5</span>, <span class="n">0.85e5</span>] },
+    { <span class="k">"quantity_id"</span>: <span class="s">"thermal_conductivity"</span>, <span class="k">"y_unit"</span>: <span class="s">"W/(m K)"</span>,
+      <span class="k">"x_values"</span>: [<span class="n">300</span>, <span class="n">350</span>, <span class="n">400</span>], <span class="k">"y_values"</span>: [<span class="n">0.80</span>, <span class="n">0.78</span>, <span class="n">0.76</span>] },
+    { <span class="k">"quantity_id"</span>: <span class="s">"dimensionless_figure_of_merit"</span>, <span class="k">"y_unit"</span>: <span class="s">"1"</span>,
+      <span class="k">"x_values"</span>: [<span class="n">300</span>, <span class="n">350</span>, <span class="n">400</span>], <span class="k">"y_values"</span>: [<span class="n">0.54</span>, <span class="n">0.71</span>, <span class="n">0.88</span>] }
+  ],</span>
+<span class="blk test" data-k="ver">  <span class="k">"verification"</span>: [
+    { <span class="k">"relation_id"</span>: <span class="s">"zt_from_s_sigma_kappa"</span>, <span class="k">"shared_point_count"</span>: <span class="n">3</span>,
+      <span class="k">"max_relative_deviation"</span>: <span class="n">0.004</span>, <span class="k">"verdict"</span>: <span class="s">"consistent"</span> }
+  ],</span>
+<span class="blk" data-k="src">  <span class="k">"provenance"</span>: {
+    <span class="k">"doi"</span>: <span class="s">"10.0000/demo"</span>, <span class="k">"figure"</span>: <span class="s">"Fig. 3"</span>, <span class="k">"panels"</span>: [<span class="s">"a"</span>, <span class="s">"b"</span>, <span class="s">"c"</span>, <span class="s">"d"</span>]
+  }
+<span class="p">}</span></span></code></pre>
+      <div class="code-legend">
+        <span><i class="sw id"></i>Composition &amp; synthesis</span>
+        <span><i class="sw phys"></i>Structure, bands &amp; phonons</span>
+        <span><i class="sw prop"></i>Transport curves (from figures)</span>
+        <span><i class="sw ver"></i>Physics check</span>
+        <span><i class="sw src"></i>Provenance</span>
+      </div>
+      <p class="code-note">Scroll inside the record to see every block. Illustrative record, not real data. The <code>plot_records</code> and <code>verification</code> blocks follow the TE-PlotBench output schema.</p>
+    </div></div>
+    </div>
+    <div class="oc"><div class="pipe" aria-label="From paper to database">
+    <div class="pipe-step"><span class="pk">Paper</span><b>Text, tables, figures</b></div>
+    <span class="pipe-arrow" aria-hidden="true">→</span>
+    <div class="pipe-step hot"><span class="pk">The bottleneck</span><b>Figures → numbers</b><small>tested by TE-PlotBench</small></div>
+    <span class="pipe-arrow" aria-hidden="true">→</span>
+    <div class="pipe-step"><span class="pk">Record</span><b>Sample, units, values</b></div>
+    <span class="pipe-arrow" aria-hidden="true">→</span>
+    <div class="pipe-step hot"><span class="pk">Checks</span><b><var>PF</var> = <var>S</var>²<var>σ</var>, <var>zT</var> = <var>PF</var>·<var>T</var>/<var>κ</var></b><small>tested by TE-PlotBench</small></div>
+    <span class="pipe-arrow" aria-hidden="true">→</span>
+    <div class="pipe-step"><span class="pk">Database</span><b>Screening, discovery, training</b></div>
+  </div></div>
+    <div class="oc whybox"><div class="panel">
+        <h3>Why thermoelectrics?</h3>
+        <p>The same samples appear in several panels, and their properties are linked by equations. A correct record must satisfy them, so an extraction error can be caught by checking the panels against each other.</p>
+        <div class="eq"><span><var>PF</var> = <var>S</var>²<var>σ</var></span><span><var>zT</var> = <var>PF</var>·<var>T</var> / <var>κ</var><sub>tot</sub></span></div>
+        <div class="unit-demo" aria-label="Example: a Seebeck unit slip">
+          <div class="box"><span>Axis printed in mV/K, read as μV/K</span><b class="num"><var>S</var> is 1,000× too small</b></div>
+          <span class="arrow" aria-hidden="true">→</span>
+          <div class="box bad"><span>Squared in <var>PF</var> and <var>zT</var></span><b class="num">10⁶× too small</b></div>
+        </div>
+      </div></div>
+  </section>
+<section class="block" id="bottleneck" aria-labelledby="bnT">
+    <div class="part-head">
+      <h2 id="bnT">Where figure reading goes wrong</h2>
+      <p>For every point, a model has to find the marker, match it to a sample, read both axes and convert the units. A mistake in any step can still give a smooth, believable curve. <a href="../../figures-to-data/where-mllms-struggle-with-scientific-plots/">Where do MLLMs struggle when reading scientific plots?</a> covers each problem with charts you can try.</p>
+    </div>
+    <div class="tips">
+      <div><h3><a href="../../figures-to-data/where-mllms-struggle-with-scientific-plots/#markers">Overlapping markers</a></h3><p>Low curves crowd together on a linear axis. In one plot, Claude Opus 5.5 read 65 of 94 points correctly. On a log axis it read all 94.</p></div>
+      <div><h3><a href="../../figures-to-data/where-mllms-struggle-with-scientific-plots/#names">Sample names</a></h3><p>Sample names often differ by a few digits. One wrong digit moves a whole curve to another material.</p></div>
+      <div><h3><a href="../../figures-to-data/where-mllms-struggle-with-scientific-plots/#units">Unit errors</a></h3><p>We printed wrong units on purpose. The models noticed 67% of them, but recovered only 41% of the points.</p></div>
+      <div><h3><a href="../../figures-to-data/where-mllms-struggle-with-scientific-plots/#calculated">Read or calculated?</a></h3><p>Values can fit an equation because the model calculated them. In one answer from Qwen 4 Max, every power factor fit, but only 9 of 94 points were right.</p></div>
+    </div>
+  </section>
+<section class="part" id="cost" aria-labelledby="costT">
+      <div class="part-head"><h2 id="costT">What does good data cost?</h2><p>Set the accuracy you need and the number of figures you have. The cheapest setting that reached it is marked.</p></div>
+      <div class="keys"><div><strong>$0.03</strong><p>per single plot for 95% of points right, with GPT-6.1 Sol at low effort</p></div><div><strong>$0.16</strong><p>per published figure, with GPT-6.1 Sol at high effort</p></div><div><strong>$0.32</strong><p>per figure with several panels, with GPT-6.1 Sol at max effort</p></div></div>
+      <div class="card">
+      <div class="ctl" style="margin-top:0">
+        <span>Figures <span class="seg" id="taskSeg" role="group" aria-label="Type of figure"></span></span>
+        <label>At least <input type="range" id="need" min="50" max="99" value="95" aria-label="Points correct, percent"> <b class="num" id="needV" style="color:var(--ink);min-width:36px">95%</b></label>
+        <label>Number of figures <input type="number" id="count" min="1" max="1000000" value="1000" style="width:104px"></label>
+      </div>
+      <p class="say" id="costSay" aria-live="polite"></p>
+      <div id="costPlot" style="margin-top:14px"></div>
+      <div class="legend" id="costLegend"></div>
+      <p class="note">Each mark is one model at one effort level. Correct means the value is within 5% and the temperature within 5 K. Costs are estimates from public list prices in November and December 2026, including reasoning tokens.<span id="costCut"></span></p>
+      <details class="tbl"><summary>Show as a table</summary><div class="scroll" id="costTbl"></div></details>
+    </div>
+      <details class="deep" id="d-cost"><summary><b>What one figure costs in each test</b><span>Every model and effort level</span></summary>
+<div class="oc"><div class="chart-card" id="chart-cost">
+        <h3>What one figure costs in each test</h3>
+        <p class="sub">One row per model. The dots are its effort levels, and the dashed line is the median setting.</p>
+        <div class="controls cost-pick"><div class="seg" role="group" aria-label="Test set"><button type="button" data-cs="s" aria-pressed="true">Single plots</button><button type="button" data-cs="m" aria-pressed="false">Several panels</button><button type="button" data-cs="p" aria-pressed="false">Published</button></div></div>
+        <div class="legend cost-legend"></div>
+        <div id="oCostPlot"></div>
+        <p class="fnote">Estimates from public list prices in November and December 2026, including reasoning tokens. Several panels: the 22 figures without a fault, plain prompt.</p>
+        <details class="table-view"><summary>Show as a table</summary><div class="scroll"><table id="oCostTable"></table></div></details>
+        <div class="tooltip" id="oCostTip" role="status"></div>
+      </div></div>
+</details>
+    </section>
+<section class="part" id="practice" aria-labelledby="tipsT">
+    <div class="part-head"><h2 id="tipsT">If you are building a database this way</h2></div>
+    <div class="tips">
+      <div><h3>Keep the original readings</h3><p>Store what was read from each panel, with its panel and unit. Keep corrected or calculated values in separate fields, so anyone can tell them apart.</p></div>
+      <div><h3>Check with values the model could not reuse</h3><p>Repeat the physics checks in code. They only help when both sides were read separately, so read panels in separate requests or compare with the paper’s text and tables.</p></div>
+      <div><h3>Flag a mismatch before you fix it</h3><p>With three panels, a mismatch by ten can point to the wrong label. In our tests, 19 of 20 scaling mistakes changed a panel that was labelled correctly.</p></div>
+      <div><h3>Test on your own type of figure</h3><p>GPT-6.1 Sol at low effort read 98.6% of points in single plots and only 50.7% in figures with several panels.</p></div>
+      <div><h3>Choose the effort by test, not by name</h3><p>Low effort is enough for single plots with the best models. Figures with several panels need more, and the highest level can fail completely.</p></div>
+      <div><h3>Leave room for long answers</h3><p>A six-panel figure means writing out 30 curves. Treat cut-off or empty answers as failures to run again, never as results.</p></div>
+    </div>
+    <div class="go"><a href="../../extractbench/explorer/">Open the Curve Explorer</a><a href="../../extractbench/explorer/methods.html">Methods and downloads</a></div>
+  </section>
+<nav class="blog-more" aria-label="More in this series"><a class="blog-next" href="../../figures-to-data/where-mllms-struggle-with-scientific-plots/"><span>Previous</span><b>Where do MLLMs struggle when reading scientific plots?</b></a><a class="blog-next" href="../../figures-to-data/te-plotbench-design-and-results/"><span>Next</span><b>TE-PlotBench: design and results</b></a><a class="blog-all" href="../../figures-to-data/">Overview of database construction with MLLMs</a></nav>
+</div>
+    </main>
+    <footer class="blog-footer"><div class="blog-shell"><span>Heyang Chen</span><span><a href="../../blog/">Blog</a><a href="../../#about">About</a><a href="../../#contact">Contact</a></span></div></footer>
+    <div class="tip" id="tip" role="status"></div>
+    <script src="../../assets/language.js?v=20270101covers1"></script>
+    <script src="../../assets/bench.js?v=20270101covers1"></script>
+    <script src="../../assets/cation.js?v=20270101covers1"></script>
+    <script src="../../assets/te-illustrations.js?v=20270101covers1"></script>
+  </body>
+</html>

@@ -1,113 +1,61 @@
 {
+ "keywords": {
+  "original-research": "Original research",
+  "reading-note": "Reading note",
+  "software": "Research software",
+  "explainer": "Explainer",
+  "benchmark": "Benchmark",
+  "database": "Database construction",
+  "units": "Unit errors",
+  "reasoning": "Model reasoning",
+  "agents": "AI agents",
+  "analysis": "Data analysis",
+  "silver": "Silver chalcogenides",
+  "ductility": "Ductility",
+  "mechanics": "Mechanical properties",
+  "flexible": "Flexible devices",
+  "cooling": "Thermoelectric cooling"
+ },
  "series": [
   {
-   "id": "plastic-te",
-   "name": "Plastic TE Materials",
+   "id": "research-notes",
+   "name": "Research Notes",
    "report": null,
-   "line": "Ductile inorganic semiconductors for thermoelectric cooling and power.",
-   "lede": "Inorganic semiconductors that <em>deform like metals</em> (not polymers) for thermoelectric cooling and power.",
-   "intro": "From solid-state cooling to heat-powered flexible electronics, I study how thermoelectric performance and mechanical behavior can be designed together.",
-   "updated": "November 2026",
+   "line": "Short posts on my papers, my reading and my projects.",
+   "lede": "Short posts on the papers I write, <em>the papers I read and the projects I build.</em>",
+   "intro": "The posts on my own papers and projects also appear in their topic sections.",
+   "updated": "December 2026",
    "groups": [
     {
-     "name": "My studies",
+     "name": "Project introductions",
      "articles": [
       {
-       "slug": "ductile-ag2ssete-thermoelectrics",
-       "view": "plastic-te-ag2ssete",
-       "wrap": "pt",
-       "kind": "Study",
-       "title": "Ductile Ag₂(S,Se,Te) thermoelectrics",
-       "dek": "Cubic alloys with up to 97% tensile elongation, 30 μm rolled foils and a flexible in-plane device.",
-       "intro": "High-entropy design in the pseudo-ternary Ag₂S–Ag₂Se–Ag₂Te system connects cubic crystal structure, tensile ductility and thermoelectric transport. The study appeared in <i>Advanced Energy Materials</i> in 2024.",
-       "img": "assets/flat/covers/ductile-ag2ssete-thermoelectrics.svg",
-       "alt": "Two dog-bone specimens before and after extension. The longer gauge section narrows under tension."
-      },
-      {
-       "slug": "ag2se-fracture-toughness",
-       "view": "plastic-te-ag2se",
-       "wrap": "pt",
-       "kind": "Study",
-       "title": "Fracture toughness of Ag₂Se-based thermoelectrics",
-       "dek": "Compressive plasticity, strength and crack resistance of Ag₂Se₁₋ₓTeₓ, with a <i>zT</i> of 1.1 at 380 K.",
-       "intro": "Our Ag₂Se₁₋ₓTeₓ study connects near-room-temperature thermoelectric performance with compressibility, strength and resistance to crack propagation. It appeared in <i>National Science Open</i> in 2025.",
-       "img": "assets/flat/covers/ag2se-fracture-toughness.svg",
-       "alt": "Two lower rollers support a beam with a central V-notch on the tensile face. A third roller applies load above the notch."
+       "ref": "where-mllms-struggle-with-scientific-plots"
       }
      ],
-     "heading": "My studies on Ag<sub>2</sub>(S,Se,Te)",
+     "heading": "Project introductions",
      "text": [
-      "My work examines thermoelectric transport and mechanical properties in the Ag<sub>2</sub>(S,Se,Te) family, focusing on compressive plasticity and fracture toughness in Ag<sub>2</sub>Se-based alloys and tensile ductility in cubic Ag<sub>2</sub>(S,Se,Te).",
-      "The two routes are complementary: the Ag<sub>2</sub>Se-based alloys deform in compression and resist cracking but stay brittle in bending, while the cubic Ag<sub>2</sub>(S,Se,Te) alloys stretch in tension and roll into foils."
+      "Where a project came from and what I learned from it. The first post comes from TE-PlotBench, our benchmark of how well AI models read scientific figures."
      ]
     },
     {
-     "name": "Heat and electricity",
+     "name": "Research papers",
      "articles": [
       {
-       "slug": "thermoelectric-cooling-for-chips",
-       "view": "plastic-te-applications",
-       "wrap": "pt te-lab",
-       "kind": "Explainer",
-       "title": "Thermoelectric cooling for chips",
-       "dek": "How Peltier coolers remove heat from hotspots, and how they compare with cooling the whole package.",
-       "img": "assets/flat/covers/thermoelectric-cooling-for-chips.svg",
-       "alt": "A top view of a processor. Concentric orange rings locate one active core among cooler blue blocks.",
-       "intro": "A modern system-on-chip packs CPU, GPU and AI cores into a few square centimetres, and its power is not spread evenly. A core at full load forms a hotspot whose local heat flux is far above the die average, and the whole chip throttles once that spot reaches its temperature limit. Fans, heat pipes and liquid loops cool the package as a whole; a thermoelectric cooler can pump heat away from one spot, on demand.<a class=\"pt-cite\" href=\"#ref-1\" data-te-jump=\"ref-1\" aria-label=\"Reference 1\">[1]</a><a class=\"pt-cite\" href=\"#ref-2\" data-te-jump=\"ref-2\" aria-label=\"Reference 2\">[2]</a>"
+       "ref": "ductile-ag2ssete-thermoelectrics"
       },
       {
-       "slug": "thermoelectric-device-calculators",
-       "view": "plastic-te-applications",
-       "wrap": "pt te-lab",
-       "kind": "Interactive",
-       "title": "Thermoelectric device calculators",
-       "dek": "Cooling efficiency, module cooling power and power generation, with adjustable material and device values.",
-       "intro": "Three calculators built on one simple device model. The assumptions are listed at the end.",
-       "img": "assets/flat/covers/thermoelectric-device-calculators.svg",
-       "alt": "Holes h⁺ move through the red p-type leg and electrons e⁻ through the blue n-type leg. During cooling the DC source drives both carriers down from the cold plate, where heat is absorbed. During generation both carriers move up from the hot plate, and current through the external wire lights a bulb."
+       "ref": "ag2se-fracture-toughness"
       }
      ],
-     "heading": "Heat and electricity",
+     "heading": "Research papers",
      "text": [
-      "Harvesting a temperature difference offers a potential route to battery-free power supplies, while electrically driven thermoelectric devices provide solid-state cooling. Cooling uses electrical power; generation requires a temperature difference."
+      "Short introductions to two of my studies on silver chalcogenides: one on alloys that stretch and roll into foils, and one on resistance to cracking."
      ]
     },
     {
-     "name": "Mechanics",
+     "name": "Reading notes",
      "articles": [
-      {
-       "slug": "ductility-map-of-semiconductors",
-       "view": "plastic-te",
-       "wrap": "pt",
-       "kind": "Interactive",
-       "title": "Ductility map of semiconductors",
-       "dek": "Band gap and elongation for semiconductors and ceramics, with metals as a reference.",
-       "img": "assets/flat/covers/ductility-map-of-semiconductors.svg",
-       "alt": "Selected points from the article's approximate log–log map. Tensile elongation increases upward and band gap to the right. The equimolar Ag₂(S,Se,Te) alloy reaches about 97% elongation. Silicon is shown near 0.1%. Near-zero-gap references are omitted.",
-       "intro": "Strength, toughness, and plasticity help determine fabrication yield, device reliability, and where a semiconductor can be used. Thin geometries enable elastic bending; intrinsically plastic materials also allow permanent shaping.<a class=\"pt-cite\" href=\"#ref-1\" data-te-jump=\"ref-1\" aria-label=\"Reference 1\">[1]</a><a class=\"pt-cite\" href=\"#ref-2\" data-te-jump=\"ref-2\" aria-label=\"Reference 2\">[2]</a><a class=\"pt-cite\" href=\"#ref-3\" data-te-jump=\"ref-3\" aria-label=\"Reference 3\">[3]</a>"
-      },
-      {
-       "slug": "stress-strain-curves",
-       "view": "plastic-te-mechanics",
-       "wrap": "pt",
-       "kind": "Explainer",
-       "title": "Stress–strain curves of semiconductors",
-       "dek": "Strength, elasticity, plasticity and toughness, and what each one means for a device.",
-       "img": "assets/flat/covers/stress-strain-curves.svg",
-       "alt": "Two schematic responses. The steep blue curve ends in brittle fracture at low strain. A ductile specimen stretches along the light red curve, necks after peak stress and then fractures. The curves and specimen dimensions are illustrative.",
-       "intro": "Strength, elastic limits, plastic deformation, and resistance to fracture matter at different stages of a device’s life. No single mechanical metric describes them all.<a class=\"pt-cite\" href=\"#ref-1\" data-te-jump=\"ref-1\" aria-label=\"Reference 1\">[1]</a>"
-      },
-      {
-       "slug": "flexibility-and-thickness",
-       "view": "plastic-te-mechanics",
-       "wrap": "pt",
-       "kind": "Interactive",
-       "title": "Flexibility and thickness in semiconductors",
-       "dek": "How thickness and bend radius set the strain in a sheet, with an interactive bending model.",
-       "img": "assets/flat/covers/flexibility-and-thickness.svg",
-       "alt": "Three conducting tracks on a thin sheet bend together. The sheet flexes between two rows of contact pads, following the same profile as the tracks.",
-       "intro": "Flexibility connects mechanical properties to the shape and motion of an application. Start with the required deformation, then choose the material and architecture."
-      },
       {
        "slug": "ductile-silver-chalcogenide-timeline",
        "view": "plastic-te-mechanics",
@@ -117,31 +65,56 @@
        "dek": "Selected milestones from the 2018 report of ductile Ag₂S to wearable generators in 2026.",
        "img": "assets/flat/covers/ductile-silver-chalcogenide-timeline.svg",
        "alt": "Three milestones shown at equal intervals. A bulk silver sulfide pellet in 2018, rolled cubic Ag₂(S,Se,Te) foil in 2024 and a watch powered by body heat in 2026.",
-       "intro": "A timeline of Ag<sub>2</sub>S and its S/Se/Te alloys: from bulk plasticity to shapeable thermoelectrics, rolled foils, and wearable devices."
+       "intro": "A timeline of Ag<sub>2</sub>S and its S/Se/Te alloys: from bulk plasticity to shapeable thermoelectrics, rolled foils, and wearable devices.",
+       "path": "plastic-te/ductile-silver-chalcogenide-timeline/",
+       "updated": "November 2026",
+       "keywords": [
+        "reading-note",
+        "silver",
+        "ductility",
+        "flexible"
+       ]
+      },
+      {
+       "slug": "thermoelectric-cooling-for-chips",
+       "view": "plastic-te-applications",
+       "wrap": "pt te-lab",
+       "kind": "Explainer",
+       "title": "Thermoelectric cooling for chips",
+       "dek": "How Peltier coolers remove heat from hotspots, and how they compare with cooling the whole package.",
+       "img": "assets/flat/covers/thermoelectric-cooling-for-chips.svg",
+       "alt": "A top view of a processor. Concentric orange rings locate one active core among cooler blue blocks.",
+       "intro": "A modern system-on-chip packs CPU, GPU and AI cores into a few square centimetres, and its power is not spread evenly. A core at full load forms a hotspot whose local heat flux is far above the die average, and the whole chip throttles once that spot reaches its temperature limit. Fans, heat pipes and liquid loops cool the package as a whole; a thermoelectric cooler can pump heat away from one spot, on demand.<a class=\"pt-cite\" href=\"#ref-1\" data-te-jump=\"ref-1\" aria-label=\"Reference 1\">[1]</a><a class=\"pt-cite\" href=\"#ref-2\" data-te-jump=\"ref-2\" aria-label=\"Reference 2\">[2]</a>",
+       "path": "plastic-te/thermoelectric-cooling-for-chips/",
+       "updated": "November 2026",
+       "keywords": [
+        "reading-note",
+        "cooling"
+       ]
       }
      ],
-     "heading": "Mechanics and flexibility",
+     "heading": "Reading notes",
      "text": [
-      "Strength, toughness, and plasticity help determine fabrication yield, device reliability, and where a semiconductor can be used. Thin geometries enable elastic bending; intrinsically plastic materials also allow permanent shaping."
+      "Notes that bring several papers on one question together and list their sources. The first two follow ductile silver chalcogenides since 2018 and look at cooling hotspots on processors."
      ]
     }
    ],
-   "overview": "Overview of plastic TE materials",
-   "summary": "What plastic thermoelectric materials are, how they convert heat and electricity, why their mechanical behavior matters, and my work on silver chalcogenides.",
-   "img": "assets/flat/covers/overview.svg",
-   "alt": "A broad semiconductor ribbon loops through a half twist. The two colours distinguish the overlapping folds, and a fine line follows the foil around the loop."
+   "overview": "Overview of the research notes",
+   "summary": "Short introductions to my published studies and the TE-PlotBench project, with reading notes on ductile silver chalcogenides and thermoelectric cooling for chips.",
+   "img": "assets/flat/covers/research-notes.svg",
+   "alt": "An open paper with a plotted curve. One passage is highlighted, and a note card beside it repeats the marked point."
   },
   {
    "id": "figures-to-data",
    "name": "Can MLLMs Reliably Recover Data from Interrelated Figures?",
    "report": "extractbench/",
-   "line": "Results from TE-PlotBench, our benchmark of how accurately multimodal large language models (MLLMs) read scientific figures.",
+   "line": "Reading data from scientific figures with multimodal large language models, tested with TE-PlotBench.",
    "lede": "At high reasoning effort, the two best models get more than 99% of points right in single plots, <em>but eight of the nine main models do worse</em> when the same measurements appear in figures with several panels.",
    "intro": "TE-PlotBench is our benchmark for multimodal large language models (MLLMs). We gave the models figures of thermoelectric materials and compared every point they returned with the measurements behind the figures.",
-   "updated": "December 2026",
+   "updated": "January 2027",
    "groups": [
     {
-     "name": "Background and design",
+     "name": "From figures to a database",
      "articles": [
       {
        "slug": "where-mllms-struggle-with-scientific-plots",
@@ -157,7 +130,7 @@
        "kind": "Explainer",
        "title": "Where do MLLMs struggle when reading scientific plots?",
        "dek": "Four common difficulties, each with a real example: overlapping markers, sample names, units, and values that may not have been read at all.",
-       "img": "thumb",
+       "img": "assets/flat/covers/where-mllms-struggle-with-scientific-plots.svg",
        "sections": [
         {
          "id": "markers",
@@ -179,82 +152,111 @@
          "id": "database",
          "title": "Database tips"
         }
-       ]
+       ],
+       "keywords": [
+        "original-research",
+        "benchmark",
+        "database",
+        "units"
+       ],
+       "pinned": true,
+       "updated": "December 2026"
       },
       {
-       "slug": "common-errors-in-figure-reading",
+       "slug": "building-a-materials-database-with-mllms",
        "ids": [
         "background",
-        "bottleneck"
+        "bottleneck",
+        "cost",
+        "practice"
        ],
        "kind": "Interactive",
-       "title": "Reading figures for a materials database",
-       "dek": "See how a plotted point becomes part of a sample record and where a model can misread the figure.",
-       "img": "thumb",
+       "title": "Building a materials database with MLLMs",
+       "dek": "What a sample record needs, where figure reading goes wrong, what accurate data costs, and six pieces of practical advice.",
+       "img": "assets/flat/covers/building-a-materials-database-with-mllms.svg",
        "sections": [
         {
          "id": "background",
          "title": "Sample record",
-         "old_slug": "materials-databases-and-records"
+         "old_slug": [
+          "common-errors-in-figure-reading",
+          "materials-databases-and-records"
+         ]
         },
         {
          "id": "bottleneck",
-         "title": "Three reading errors"
+         "title": "Reading errors"
+        },
+        {
+         "id": "cost",
+         "title": "Cost and accuracy",
+         "old_slug": "cost-and-accuracy"
+        },
+        {
+         "id": "practice",
+         "title": "Practical advice"
         }
-       ]
-      },
-      {
-       "slug": "how-the-benchmark-is-built",
-       "ids": [
-        "design"
        ],
-       "kind": "Method",
-       "title": "How the benchmark is built",
-       "dek": "36 single plots, 39 figures with several panels and 15 published figures, all with known measurements.",
-       "img": "thumb"
+       "keywords": [
+        "original-research",
+        "database",
+        "units"
+       ],
+       "swap": {
+        "bottleneck": "figure-reading-errors.html"
+       },
+       "alt": "Three sample records in an open file drawer: notes, a plotted curve and a crystal structure."
       }
      ],
-     "heading": "Background and design",
+     "heading": "From figures to a database",
      "text": [
-      "A materials database needs measurements that papers often report only as curves. To recover a point, a model has to match the marker to the right sample and read both axes in the right units.",
-      "We start with known measurements and vary the layout, axes, units or prompt. We also test published figures against source data from the authors."
+      "A materials database needs measurements that papers often report only as curves. To recover a point, a model has to match the marker to the right sample and read both axes in the right units."
      ]
     },
     {
-     "name": "Results",
+     "name": "Benchmark",
      "articles": [
       {
-       "slug": "single-plots-and-multi-panel-figures",
+       "slug": "te-plotbench-design-and-results",
        "ids": [
-        "reading"
-       ],
-       "kind": "Results",
-       "title": "Single plots and multi-panel figures",
-       "dek": "Accuracy of every model and effort level on single plots, on figures with several panels and on published figures.",
-       "img": "thumb"
-      },
-      {
-       "slug": "wrong-units-in-figures",
-       "ids": [
+        "design",
+        "reading",
         "faults",
         "repeat"
        ],
        "kind": "Results",
-       "title": "Wrong units and repeated readings",
-       "dek": "Can a model correct a mislabeled axis? Does it read the same point consistently across different figures?",
-       "img": "thumb",
-       "intro": "We changed one unit in each of 17 figures and checked whether models could locate the error and recover the data. We tested consistency separately on 56 figures with correct labels.",
+       "title": "TE-PlotBench: design and results",
+       "dek": "How we test models on 90 figures with known measurements, and how well they read single plots, multi-panel figures and figures with a wrong unit.",
+       "img": "assets/flat/covers/te-plotbench-design-and-results.svg",
+       "intro": "We draw figures from laboratory measurements and keep the numbers, so every returned point can be scored. Then we change the layout, the axis, the units or the prompt. A last set uses published figures with source data from the authors. We test consistency separately on 56 figures with correct labels.",
        "sections": [
         {
+         "id": "design",
+         "title": "Design",
+         "old_slug": "how-the-benchmark-is-built"
+        },
+        {
+         "id": "reading",
+         "title": "Single plots and multi-panel figures",
+         "old_slug": "single-plots-and-multi-panel-figures"
+        },
+        {
          "id": "faults",
-         "title": "Wrong units"
+         "title": "Wrong units",
+         "old_slug": "wrong-units-in-figures"
         },
         {
          "id": "repeat",
          "title": "Repeated readings",
          "old_slug": "repeated-readings"
         }
-       ]
+       ],
+       "keywords": [
+        "original-research",
+        "benchmark",
+        "units"
+       ],
+       "alt": "A clipboard with three figure tests. Two are marked right, and the one with a wrong panel is marked wrong."
       },
       {
        "slug": "reasoning-traces",
@@ -264,39 +266,35 @@
        "kind": "Interactive",
        "title": "Reasoning traces from three models",
        "dek": "Ten sessions from Qwen 4 Max, Kimi K3 and DeepSeek V4.1 Flash (1214), with replay.",
-       "img": "thumb"
-      },
-      {
-       "slug": "cost-and-accuracy",
-       "ids": [
-        "cost",
-        "practice"
+       "img": "assets/flat/covers/reasoning-traces.svg",
+       "keywords": [
+        "original-research",
+        "benchmark",
+        "reasoning"
        ],
-       "kind": "Interactive",
-       "title": "Cost and accuracy",
-       "dek": "The cheapest setting for a chosen accuracy, and practical advice for building a database.",
-       "img": "thumb",
-       "intro": ""
+       "updated": "December 2026",
+       "alt": "A player replays a model tracing a curve point by point, with a thought bubble above it."
       }
      ],
-     "heading": "Results",
+     "heading": "TE-PlotBench, our benchmark",
      "text": [
+      "We start with known measurements and vary the layout, axes, units or prompt. We also test published figures against source data from the authors.",
       "The two best models get more than 99% of the points right on single plots at high effort. Figures with several panels are harder: 63 of the 66 settings that gave complete answers did worse on the same measurements.",
       "Passing a physics check does not prove that a reading is right. In one example, the values fit the equation at all 55 points, and 4 of the 94 measurements were right."
      ]
     }
    ],
-   "overview": "Overview of the benchmark",
+   "overview": "Overview of database construction with MLLMs",
    "summary": "Why materials databases need data from figures, how the benchmark works, and the main results for 18 model versions.",
    "img": "chart",
-   "home_img": "assets/home/figures-to-data.webp",
-   "short": "Figures to Data"
+   "home_img": "assets/flat/covers/database-construction.svg",
+   "short": "Database Construction with MLLMs"
   },
   {
    "id": "agent-workspace",
-   "name": "Agent Workspace",
+   "name": "Agent TE Workspace",
    "report": null,
-   "line": "A command line and five agent skills for thermoelectric data.",
+   "line": "TEDEX, a command line with five agent skills for thermoelectric data.",
    "lede": "A command line and five agent skills <em>for thermoelectric data.</em>",
    "intro": "TEDEX takes in instrument exports and literature tables, and returns publication figures, XRD refinements and phonon and band-transport fits, each with the CSV and JSON behind it. Every figure in this section was made with TEDEX 1.5 from public demo data.",
    "updated": "November 2026",
@@ -309,9 +307,8 @@
        "wrap": "ws",
        "kind": "Interactive",
        "title": "Getting started with TEDEX",
-       "dark_img": "assets/articles/live-console-dark.webp",
        "dek": "Replay a command or an agent request in the live console, then set up your own project folder.",
-       "img": "thumb",
+       "img": "assets/flat/covers/live-console.svg",
        "intro": "The console replays real TEDEX runs on public data. Try the same task in both modes to see how an agent chooses a command and when it asks for a missing value.",
        "sections": [
         {
@@ -323,7 +320,13 @@
          "title": "Installation and folders",
          "old_slug": "installation-and-project-folders"
         }
-       ]
+       ],
+       "keywords": [
+        "software",
+        "agents",
+        "analysis"
+       ],
+       "alt": "A terminal with a typed command and the plot it returns, above a row of keys."
       },
       {
        "slug": "five-agent-skills",
@@ -331,8 +334,13 @@
        "kind": "Explainer",
        "title": "The five agent skills",
        "dek": "What each skill covers, the order they run in, and when the agent asks for input.",
-       "img": "thumb",
-       "intro": "TEDEX keeps its domain knowledge in five skills that don't overlap, and an agent loads one only when a request needs it. Every skill routes work through the same <code>te</code> commands, so a figure an agent makes is the figure you would get by typing the command yourself."
+       "img": "assets/flat/covers/five-agent-skills.svg",
+       "intro": "TEDEX keeps its domain knowledge in five skills that don't overlap, and an agent loads one only when a request needs it. Every skill routes work through the same <code>te</code> commands, so a figure an agent makes is the figure you would get by typing the command yourself.",
+       "keywords": [
+        "software",
+        "agents"
+       ],
+       "alt": "Five hexagons for setup, data processing, plotting, XRD and physics models."
       }
      ],
      "heading": "Getting started",
@@ -350,7 +358,7 @@
        "kind": "Examples",
        "title": "Eight cases and a figure gallery",
        "dek": "Follow a request from prompt to plot, or replay the command behind any figure in the gallery.",
-       "img": "thumb",
+       "img": "assets/flat/covers/eight-worked-cases.svg",
        "intro": "The eight cases cover band models, XRD refinement, device cooling and more. Each uses public or desensitized demo data from the <code>showcase/</code> folder. Run the commands from the TEDEX repository root.",
        "sections": [
         {
@@ -362,16 +370,21 @@
          "title": "Figure gallery",
          "old_slug": "figure-gallery"
         }
-       ]
+       ],
+       "keywords": [
+        "software",
+        "agents",
+        "analysis"
+       ],
+       "alt": "Eight small framed figures, including curves, diffraction peaks, bands and a heat map."
       },
       {
        "slug": "materials-database",
        "wrap": "ws",
        "kind": "Explainer",
        "title": "Materials records and tests",
-       "dark_img": "assets/articles/materials-database-dark.webp",
        "dek": "How TEDEX combines lab and literature data, flags uncertain fits and checks its results with 102 tests.",
-       "img": "thumb",
+       "img": "assets/flat/covers/materials-database.svg",
        "intro": "I keep lab samples and literature samples in the same JSON format and edit them in a Markdown ledger. Before plotting or ranking samples, TEDEX converts each property table to 15 standard columns in SI units.",
        "sections": [
         {
@@ -383,7 +396,13 @@
          "title": "Tests and diagnostics",
          "old_slug": "tests-and-reliability"
         }
-       ]
+       ],
+       "keywords": [
+        "software",
+        "database",
+        "analysis"
+       ],
+       "alt": "A data record between braces, with one value flagged and a large check mark."
       }
      ],
      "text": [
@@ -391,10 +410,147 @@
      ]
     }
    ],
-   "overview": "Overview of the Agent Workspace",
+   "overview": "Overview of the Agent TE Workspace",
    "summary": "What TEDEX does, how the command line and the agent skills work together, and where to see examples.",
-   "img": "assets/home/agent-workspace.svg",
-   "home_img": "assets/home/agent-workspace.webp"
+   "img": "assets/flat/covers/agent-te-workspace.svg"
+  },
+  {
+   "id": "plastic-te",
+   "name": "Thermoelectric Materials",
+   "report": null,
+   "line": "Ductile inorganic semiconductors for thermoelectric cooling and power.",
+   "lede": "Inorganic semiconductors that <em>deform like metals</em> (not polymers) for thermoelectric cooling and power.",
+   "intro": "From solid-state cooling to heat-powered flexible electronics, I study how thermoelectric performance and mechanical behavior can be designed together.",
+   "updated": "November 2026",
+   "groups": [
+    {
+     "name": "My studies",
+     "articles": [
+      {
+       "slug": "ductile-ag2ssete-thermoelectrics",
+       "view": "plastic-te-ag2ssete",
+       "wrap": "pt",
+       "kind": "Study",
+       "title": "Ductile Ag₂(S,Se,Te) thermoelectrics",
+       "dek": "Cubic alloys with up to 97% tensile elongation, 30 μm rolled foils and a flexible in-plane device.",
+       "intro": "High-entropy design in the pseudo-ternary Ag₂S–Ag₂Se–Ag₂Te system connects cubic crystal structure, tensile ductility and thermoelectric transport. The study appeared in <i>Advanced Energy Materials</i> in 2024.",
+       "img": "assets/flat/covers/ductile-ag2ssete-thermoelectrics.svg",
+       "alt": "Two dog-bone specimens before and after extension. The longer gauge section narrows under tension.",
+       "keywords": [
+        "original-research",
+        "silver",
+        "ductility",
+        "flexible"
+       ]
+      },
+      {
+       "slug": "ag2se-fracture-toughness",
+       "view": "plastic-te-ag2se",
+       "wrap": "pt",
+       "kind": "Study",
+       "title": "Fracture toughness of Ag₂Se-based thermoelectrics",
+       "dek": "Compressive plasticity, strength and crack resistance of Ag₂Se₁₋ₓTeₓ, with a <i>zT</i> of 1.1 at 380 K.",
+       "intro": "Our Ag₂Se₁₋ₓTeₓ study connects near-room-temperature thermoelectric performance with compressibility, strength and resistance to crack propagation. It appeared in <i>National Science Open</i> in 2025.",
+       "img": "assets/flat/covers/ag2se-fracture-toughness.svg",
+       "alt": "Two lower rollers support a beam with a central V-notch on the tensile face. A third roller applies load above the notch.",
+       "keywords": [
+        "original-research",
+        "silver",
+        "mechanics"
+       ]
+      }
+     ],
+     "heading": "My studies on Ag<sub>2</sub>(S,Se,Te)",
+     "text": [
+      "My work examines thermoelectric transport and mechanical properties in the Ag<sub>2</sub>(S,Se,Te) family, focusing on compressive plasticity and fracture toughness in Ag<sub>2</sub>Se-based alloys and tensile ductility in cubic Ag<sub>2</sub>(S,Se,Te).",
+      "The two routes are complementary: the Ag<sub>2</sub>Se-based alloys deform in compression and resist cracking but stay brittle in bending, while the cubic Ag<sub>2</sub>(S,Se,Te) alloys stretch in tension and roll into foils."
+     ]
+    },
+    {
+     "name": "Heat and electricity",
+     "articles": [
+      {
+       "slug": "thermoelectric-device-calculators",
+       "view": "plastic-te-applications",
+       "wrap": "pt te-lab",
+       "kind": "Interactive",
+       "title": "Thermoelectric device calculators",
+       "dek": "Cooling efficiency, module cooling power and power generation, with adjustable material and device values.",
+       "intro": "Three calculators built on one simple device model. The assumptions are listed at the end.",
+       "img": "assets/flat/covers/thermoelectric-device-calculators.svg",
+       "alt": "Holes h⁺ move through the red p-type leg and electrons e⁻ through the blue n-type leg. During cooling the DC source drives both carriers down from the cold plate, where heat is absorbed. During generation both carriers move up from the hot plate, and current through the external wire lights a bulb.",
+       "keywords": [
+        "explainer",
+        "cooling"
+       ]
+      }
+     ],
+     "heading": "Heat and electricity",
+     "text": [
+      "Harvesting a temperature difference offers a potential route to battery-free power supplies, while electrically driven thermoelectric devices provide solid-state cooling. Cooling uses electrical power; generation requires a temperature difference."
+     ]
+    },
+    {
+     "name": "Mechanics",
+     "articles": [
+      {
+       "slug": "ductility-map-of-semiconductors",
+       "view": "plastic-te",
+       "wrap": "pt",
+       "kind": "Interactive",
+       "title": "Ductility map of semiconductors",
+       "dek": "Band gap and elongation for semiconductors and ceramics, with metals as a reference.",
+       "img": "assets/flat/covers/ductility-map-of-semiconductors.svg",
+       "alt": "Selected points from the article's approximate log–log map. Tensile elongation increases upward and band gap to the right. The equimolar Ag₂(S,Se,Te) alloy reaches about 97% elongation. Silicon is shown near 0.1%. Near-zero-gap references are omitted.",
+       "intro": "Strength, toughness, and plasticity help determine fabrication yield, device reliability, and where a semiconductor can be used. Thin geometries enable elastic bending; intrinsically plastic materials also allow permanent shaping.<a class=\"pt-cite\" href=\"#ref-1\" data-te-jump=\"ref-1\" aria-label=\"Reference 1\">[1]</a><a class=\"pt-cite\" href=\"#ref-2\" data-te-jump=\"ref-2\" aria-label=\"Reference 2\">[2]</a><a class=\"pt-cite\" href=\"#ref-3\" data-te-jump=\"ref-3\" aria-label=\"Reference 3\">[3]</a>",
+       "keywords": [
+        "explainer",
+        "ductility"
+       ]
+      },
+      {
+       "slug": "stress-strain-curves",
+       "view": "plastic-te-mechanics",
+       "wrap": "pt",
+       "kind": "Explainer",
+       "title": "Stress–strain curves of semiconductors",
+       "dek": "Strength, elasticity, plasticity and toughness, and what each one means for a device.",
+       "img": "assets/flat/covers/stress-strain-curves.svg",
+       "alt": "Two schematic responses. The steep blue curve ends in brittle fracture at low strain. A ductile specimen stretches along the light red curve, necks after peak stress and then fractures. The curves and specimen dimensions are illustrative.",
+       "intro": "Strength, elastic limits, plastic deformation, and resistance to fracture matter at different stages of a device’s life. No single mechanical metric describes them all.<a class=\"pt-cite\" href=\"#ref-1\" data-te-jump=\"ref-1\" aria-label=\"Reference 1\">[1]</a>",
+       "keywords": [
+        "explainer",
+        "mechanics",
+        "ductility"
+       ]
+      },
+      {
+       "slug": "flexibility-and-thickness",
+       "view": "plastic-te-mechanics",
+       "wrap": "pt",
+       "kind": "Interactive",
+       "title": "Flexibility and thickness in semiconductors",
+       "dek": "How thickness and bend radius set the strain in a sheet, with an interactive bending model.",
+       "img": "assets/flat/covers/flexibility-and-thickness.svg",
+       "alt": "Three conducting tracks on a thin sheet bend together. The sheet flexes between two rows of contact pads, following the same profile as the tracks.",
+       "intro": "Flexibility connects mechanical properties to the shape and motion of an application. Start with the required deformation, then choose the material and architecture.",
+       "keywords": [
+        "explainer",
+        "mechanics",
+        "flexible"
+       ]
+      }
+     ],
+     "heading": "Mechanics and flexibility",
+     "text": [
+      "Strength, toughness, and plasticity help determine fabrication yield, device reliability, and where a semiconductor can be used. Thin geometries enable elastic bending; intrinsically plastic materials also allow permanent shaping."
+     ]
+    }
+   ],
+   "overview": "Overview of thermoelectric materials",
+   "summary": "What plastic thermoelectric materials are, how they convert heat and electricity, why their mechanical behavior matters, and my work on silver chalcogenides.",
+   "img": "assets/flat/covers/overview.svg",
+   "alt": "A broad semiconductor ribbon loops through a half twist. The two colours distinguish the overlapping folds, and a fine line follows the foil around the loop."
   }
  ]
 }

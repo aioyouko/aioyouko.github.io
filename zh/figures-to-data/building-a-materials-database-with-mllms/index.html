@@ -1,0 +1,208 @@
+<!doctype html>
+<!-- Built by site-source/build.py. Edit the files in site-source/ instead of this page. -->
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="一条样品记录要包含什么，读图容易错在哪里，准确的数据要花多少钱，以及六条实用建议。" />
+    <title>用大模型构建材料数据库 | Heyang Chen</title>
+    <link rel="canonical" href="https://aioyouko.github.io/zh/figures-to-data/building-a-materials-database-with-mllms/" />
+    <link rel="alternate" hreflang="en" href="https://aioyouko.github.io/figures-to-data/building-a-materials-database-with-mllms/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://aioyouko.github.io/zh/figures-to-data/building-a-materials-database-with-mllms/" />
+    <link rel="icon" href="../../../favicon.ico?v=2" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../../../assets/profile/favicon-32.png?v=2" />
+    <link rel="apple-touch-icon" href="../../../assets/profile/apple-touch-icon.png" />
+    <link rel="stylesheet" href="../../../assets/bench.css?v=20270101covers1" />
+    <link rel="stylesheet" href="../../../assets/cation.css?v=20270101covers1" />
+    <link rel="stylesheet" href="../../../assets/blog.css?v=20270101covers1" />
+    <script>try{var t=localStorage.getItem("te-theme")||localStorage.getItem("tepb-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  </head>
+  <body class="blog-bench">
+    <a class="blog-skip" href="#main">跳到正文</a>
+    <header class="header" data-header>
+      <a class="brand" href="../../../zh/" aria-label="Heyang Chen 的主页"><span class="brand-mark" aria-hidden="true"><img src="../../../assets/profile/cat-avatar-popout.png" alt="" width="36" height="48" decoding="async" /></span><span>Heyang Chen</span></a>
+      <nav class="site-nav" aria-label="主导航" id="siteNav">
+        <a href="../../../zh/">首页</a>
+        <a href="../../../zh/blog/" aria-current=page class=is-active>博客</a>
+        <a href="../../../zh/#about">关于我</a>
+        <a href="../../../zh/#contact">联系</a>
+      </nav>
+      <div class="header-tools">
+        <a class="language-switch" href="../../../figures-to-data/building-a-materials-database-with-mllms/" lang="en" hreflang="en">English</a>
+        <button class="theme-toggle" type="button" aria-label="深色模式" aria-pressed="false" title="切换至深色模式" id="themeBtn"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.75a7.25 7.25 0 0 0 0 14.5z" fill="currentColor"/></svg></button>
+        <button class="nav-toggle" type="button" aria-label="展开或收起导航" aria-expanded="false" id="navToggle" aria-controls="siteNav"><span></span><span></span></button>
+      </div>
+    </header>
+    <main id="main">
+<div class="shell blog-article">
+<header class="blog-head">
+  <p class="blog-crumb"><a href="../../../zh/blog/">博客</a><span aria-hidden="true">/</span><a href="../../../zh/figures-to-data/">用大模型构建数据库</a><span aria-hidden="true">/</span>从图表到数据库</p>
+  <h1>用大模型构建材料数据库</h1>
+  <p class="blog-dek">一条样品记录要包含什么，读图容易错在哪里，准确的数据要花多少钱，以及六条实用建议。</p>
+  <p class="blog-meta">互动演示 · 7 分钟 · 2027 年 1 月</p>
+  <p class="blog-keywords"><span class="blog-tags"><a class="k-original-research" href="../../../zh/blog/#keyword-original-research">原创研究</a><a class="k-database" href="../../../zh/blog/#keyword-database">数据库构建</a><a class="k-units" href="../../../zh/blog/#keyword-units">单位错误</a></span></p>
+<img class="blog-cover" src="../../../assets/flat/covers/building-a-materials-database-with-mllms.svg" width="640" height="360" alt="抽屉里放着三份样品记录，分别是文字、曲线图和晶体结构。" /><nav class="blog-links blog-jumps" aria-label="文章目录"><a href="#background">样品记录</a><a href="#bottleneck">读图错误</a><a href="#cost">成本与准确率</a><a href="#practice">建库建议</a></nav></header>
+<section class="block" id="background">
+    <div class="bg">
+      <div class="part-head">
+        <p>材料的成分、工艺和性能分散在论文的正文、表格和曲线里。建库的第一步，是把同一样品的信息汇成一条记录。</p>
+        <ul class="needs">
+          <li><b>样品信息</b>　准确的化学式、掺杂量和样品形态。</li>
+          <li><b>合成工艺</b>　制备方法、温度、时间和压力。</li>
+          <li><b>结构与物理性质</b>　晶体结构、成键、能带和声子。</li>
+          <li><b>性能数据</b>　每条实测曲线都要统一到国际单位制，并与相应样品一一对应。</li>
+          <li><b>校验与溯源</b>　相关物理量要相互吻合，每个数值都能追溯到原图。</li>
+        </ul>
+      </div>
+      <div class="oc"><div class="code-win" aria-label="结构化材料数据记录示例（JSON）">
+      <div class="code-bar">
+        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="fname">material_record.json</span>
+        <button type="button" class="hl-btn" id="hlBtn" aria-pressed="false">高亮评测字段</button>
+      </div>
+      <pre class="code" id="codeBlock"><code><span class="blk" data-k="id"><span class="p">{</span>
+  <span class="k">"record_id"</span>: <span class="s">"demo-0001"</span>,
+  <span class="k">"material"</span>: {
+    <span class="k">"formula"</span>: <span class="s">"Ag2Se0.9Te0.1"</span>,
+    <span class="k">"doping"</span>: { <span class="k">"element"</span>: <span class="s">"Te"</span>, <span class="k">"x"</span>: <span class="n">0.10</span> },
+    <span class="k">"form"</span>: <span class="s">"polycrystalline bulk"</span>
+  },</span>
+<span class="blk" data-k="syn">  <span class="k">"synthesis"</span>: {
+    <span class="k">"method"</span>: <span class="s">"melting + spark plasma sintering"</span>,
+    <span class="k">"steps"</span>: [
+      { <span class="k">"step"</span>: <span class="s">"melt"</span>, <span class="k">"T_K"</span>: <span class="n">1273</span>, <span class="k">"time_h"</span>: <span class="n">12</span> },
+      { <span class="k">"step"</span>: <span class="s">"SPS"</span>,  <span class="k">"T_K"</span>: <span class="n">723</span>,  <span class="k">"pressure_MPa"</span>: <span class="n">50</span> }
+    ],
+    <span class="k">"relative_density"</span>: <span class="n">0.975</span>
+  },</span>
+<span class="blk" data-k="phys">  <span class="k">"crystal_structure"</span>: {
+    <span class="k">"system"</span>: <span class="s">"orthorhombic"</span>, <span class="k">"space_group"</span>: <span class="s">"P2_12_12_1"</span>,
+    <span class="k">"lattice_A"</span>: { <span class="k">"a"</span>: <span class="n">4.33</span>, <span class="k">"b"</span>: <span class="n">7.06</span>, <span class="k">"c"</span>: <span class="n">7.76</span> },
+    <span class="k">"coordination"</span>: [
+      { <span class="k">"site"</span>: <span class="s">"Ag1"</span>, <span class="k">"polyhedron"</span>: <span class="s">"AgSe4 tetrahedron"</span>, <span class="k">"CN"</span>: <span class="n">4</span> },
+      { <span class="k">"site"</span>: <span class="s">"Ag2"</span>, <span class="k">"polyhedron"</span>: <span class="s">"AgSe3 triangle"</span>,    <span class="k">"CN"</span>: <span class="n">3</span> }
+    ],
+    <span class="k">"bonding"</span>: <span class="s">"mixed ionic-covalent Ag-Se; weak, anharmonic Ag bonds"</span>
+  },
+  <span class="k">"electronic_structure"</span>: {
+    <span class="k">"band_gap_eV"</span>: <span class="n">0.12</span>, <span class="k">"gap_type"</span>: <span class="s">"direct"</span>, <span class="k">"carrier_type"</span>: <span class="s">"n"</span>,
+    <span class="k">"cb_valley_degeneracy"</span>: <span class="n">1</span>, <span class="k">"m_eff_me"</span>: <span class="n">0.21</span>
+  },
+  <span class="k">"phonons"</span>: {
+    <span class="k">"debye_temperature_K"</span>: <span class="n">165</span>, <span class="k">"sound_velocity_m_s"</span>: <span class="n">1510</span>, <span class="k">"gruneisen"</span>: <span class="n">2.1</span>,
+    <span class="k">"low_lying_optical_THz"</span>: <span class="n">1.0</span>,
+    <span class="k">"key_feature"</span>: <span class="s">"soft Ag modes scatter heat-carrying acoustic phonons"</span>
+  },</span>
+<span class="blk test" data-k="prop">  <span class="k">"plot_records"</span>: [
+    { <span class="k">"quantity_id"</span>: <span class="s">"seebeck_coefficient"</span>, <span class="k">"y_unit"</span>: <span class="s">"V/K"</span>,
+      <span class="k">"x_values"</span>: [<span class="n">300</span>, <span class="n">350</span>, <span class="n">400</span>], <span class="k">"y_values"</span>: [<span class="n">-1.20e-4</span>, <span class="n">-1.31e-4</span>, <span class="n">-1.40e-4</span>] },
+    { <span class="k">"quantity_id"</span>: <span class="s">"electrical_conductivity"</span>, <span class="k">"y_unit"</span>: <span class="s">"S/m"</span>,
+      <span class="k">"x_values"</span>: [<span class="n">300</span>, <span class="n">350</span>, <span class="n">400</span>], <span class="k">"y_values"</span>: [<span class="n">1.00e5</span>, <span class="n">0.92e5</span>, <span class="n">0.85e5</span>] },
+    { <span class="k">"quantity_id"</span>: <span class="s">"thermal_conductivity"</span>, <span class="k">"y_unit"</span>: <span class="s">"W/(m K)"</span>,
+      <span class="k">"x_values"</span>: [<span class="n">300</span>, <span class="n">350</span>, <span class="n">400</span>], <span class="k">"y_values"</span>: [<span class="n">0.80</span>, <span class="n">0.78</span>, <span class="n">0.76</span>] },
+    { <span class="k">"quantity_id"</span>: <span class="s">"dimensionless_figure_of_merit"</span>, <span class="k">"y_unit"</span>: <span class="s">"1"</span>,
+      <span class="k">"x_values"</span>: [<span class="n">300</span>, <span class="n">350</span>, <span class="n">400</span>], <span class="k">"y_values"</span>: [<span class="n">0.54</span>, <span class="n">0.71</span>, <span class="n">0.88</span>] }
+  ],</span>
+<span class="blk test" data-k="ver">  <span class="k">"verification"</span>: [
+    { <span class="k">"relation_id"</span>: <span class="s">"zt_from_s_sigma_kappa"</span>, <span class="k">"shared_point_count"</span>: <span class="n">3</span>,
+      <span class="k">"max_relative_deviation"</span>: <span class="n">0.004</span>, <span class="k">"verdict"</span>: <span class="s">"consistent"</span> }
+  ],</span>
+<span class="blk" data-k="src">  <span class="k">"provenance"</span>: {
+    <span class="k">"doi"</span>: <span class="s">"10.0000/demo"</span>, <span class="k">"figure"</span>: <span class="s">"Fig. 3"</span>, <span class="k">"panels"</span>: [<span class="s">"a"</span>, <span class="s">"b"</span>, <span class="s">"c"</span>, <span class="s">"d"</span>]
+  }
+<span class="p">}</span></span></code></pre>
+      <div class="code-legend">
+        <span><i class="sw id"></i>成分与合成工艺</span>
+        <span><i class="sw phys"></i>结构、能带与声子</span>
+        <span><i class="sw prop"></i>输运性质曲线（从图中提取）</span>
+        <span><i class="sw ver"></i>物理一致性检验</span>
+        <span><i class="sw src"></i>数据来源</span>
+      </div>
+      <p class="code-note">在代码框内滚动可查看完整记录。这里用的是示例数据。<code>plot_records</code> 和 <code>verification</code> 两个字段采用 TE-PlotBench 规定的输出格式。</p>
+    </div></div>
+    </div>
+    <div class="oc"><div class="pipe" aria-label="从论文到数据库">
+    <div class="pipe-step"><span class="pk">论文</span><b>正文、表格、图片</b></div>
+    <span class="pipe-arrow" aria-hidden="true">→</span>
+    <div class="pipe-step hot"><span class="pk">关键难点</span><b>图表 → 数值</b><small>TE-PlotBench 评测环节</small></div>
+    <span class="pipe-arrow" aria-hidden="true">→</span>
+    <div class="pipe-step"><span class="pk">记录</span><b>样品、单位、数值</b></div>
+    <span class="pipe-arrow" aria-hidden="true">→</span>
+    <div class="pipe-step hot"><span class="pk">校验</span><b><var>PF</var> = <var>S</var>²<var>σ</var>, <var>zT</var> = <var>PF</var>·<var>T</var>/<var>κ</var></b><small>TE-PlotBench 评测环节</small></div>
+    <span class="pipe-arrow" aria-hidden="true">→</span>
+    <div class="pipe-step"><span class="pk">数据库</span><b>材料筛选、新材料发现、模型训练</b></div>
+  </div></div>
+    <div class="oc whybox"><div class="panel">
+        <h3>为什么选热电材料？</h3>
+        <p>同一样品的多项性能满足特定的物理关系，可以跨子图核对读数。</p>
+        <div class="eq"><span><var>PF</var> = <var>S</var>²<var>σ</var></span><span><var>zT</var> = <var>PF</var>·<var>T</var> / <var>κ</var><sub>tot</sub></span></div>
+        <div class="unit-demo" aria-label="示例：塞贝克系数的单位读错了">
+          <div class="box"><span>将坐标轴上的 mV/K 误读为 μV/K</span><b class="num"><var>S</var> 只有实际值的 1/1,000</b></div>
+          <span class="arrow" aria-hidden="true">→</span>
+          <div class="box bad"><span>计算 <var>PF</var> 和 <var>zT</var> 时要对其平方</span><b class="num">结果只有实际值的 1/10⁶</b></div>
+        </div>
+      </div></div>
+  </section>
+<section class="block" id="bottleneck" aria-labelledby="bnT">
+    <div class="part-head">
+      <h2 id="bnT">读图容易错在哪里？</h2>
+      <p>模型要找到数据点，对应到样品，再读出坐标、换算单位。任何一步出错，都可能得到一条平滑却错误的曲线。<a href="../../../zh/figures-to-data/where-mllms-struggle-with-scientific-plots/">《多模态大模型读科学图表，难在哪里？》</a>用可以操作的图表逐一讲解了这四个问题。</p>
+    </div>
+    <div class="tips">
+      <div><h3><a href="../../../zh/figures-to-data/where-mllms-struggle-with-scientific-plots/#markers">数据点重叠</a></h3><p>用线性刻度时，电导率较低的曲线挤在一起。Claude Opus 5.5 在 94 个点中读对了 65 个，换成对数刻度后全部读对。</p></div>
+      <div><h3><a href="../../../zh/figures-to-data/where-mllms-struggle-with-scientific-plots/#names">样品名</a></h3><p>样品名之间往往只差几个数字。抄错一个数字，整条曲线就会归到另一种材料名下。</p></div>
+      <div><h3><a href="../../../zh/figures-to-data/where-mllms-struggle-with-scientific-plots/#units">单位标错</a></h3><p>我们故意标错了一些单位。模型发现了其中的 67%，但只还原了 41% 的数据点。</p></div>
+      <div><h3><a href="../../../zh/figures-to-data/where-mllms-struggle-with-scientific-plots/#calculated">读出来的，还是算出来的？</a></h3><p>数值符合公式，也可能是因为模型直接用公式算出了它们。在 Qwen 4 Max 的一次回答中，功率因子全部符合公式，94 个实测点却只读对了 9 个。</p></div>
+    </div>
+  </section>
+<section class="part" id="cost" aria-labelledby="costT">
+      <div class="part-head"><h2 id="costT">准确的数据要花多少钱？</h2><p>设定需要的准确率和图的数量，图中会标出达标配置里最便宜的一种。</p></div>
+      <div class="keys"><div><strong>$0.03</strong><p>每张单图，GPT-6.1 Sol 低推理强度</p></div><div><strong>$0.16</strong><p>每张论文原图，GPT-6.1 Sol 高推理强度</p></div><div><strong>$0.32</strong><p>每张多子图，GPT-6.1 Sol 最高推理强度</p></div></div>
+      <div class="card">
+      <div class="ctl" style="margin-top:0">
+        <span>图表类型 <span class="seg" id="taskSeg" role="group" aria-label="图表类型"></span></span>
+        <label>最低准确率 <input type="range" id="need" min="50" max="99" value="95" aria-label="数据点准确率（百分比）"> <b class="num" id="needV" style="color:var(--ink);min-width:36px">95%</b></label>
+        <label>图片数量 <input type="number" id="count" min="1" max="1000000" value="1000" style="width:104px"></label>
+      </div>
+      <p class="say" id="costSay" aria-live="polite"></p>
+      <div id="costPlot" style="margin-top:14px"></div>
+      <div class="legend" id="costLegend"></div>
+      <p class="note">每个标记代表一个模型在某一推理强度下的结果。数值相对误差在 5% 以内、温度误差在 5 K 以内，才算读对。成本按 2026 年 11 月至 12 月的公开定价估算，包含推理 token 的费用。<span id="costCut"></span></p>
+      <details class="tbl"><summary>查看表格</summary><div class="scroll" id="costTbl"></div></details>
+    </div>
+      <details class="deep" id="d-cost"><summary><b>各类测试中读取一张图的成本</b><span>涵盖全部模型和推理强度</span></summary>
+<div class="oc"><div class="chart-card" id="chart-cost">
+        <h3>各类测试中读取一张图的成本</h3>
+        <p class="sub">每行代表一个模型，圆点分别对应不同的推理强度，虚线标出所有配置的成本中位数。</p>
+        <div class="controls cost-pick"><div class="seg" role="group" aria-label="测试集"><button type="button" data-cs="s" aria-pressed="true">单图</button><button type="button" data-cs="m" aria-pressed="false">多子图</button><button type="button" data-cs="p" aria-pressed="false">论文原图</button></div></div>
+        <div class="legend cost-legend"></div>
+        <div id="oCostPlot"></div>
+        <p class="fnote">按 2026 年 11 月至 12 月的公开定价估算，包含推理 token 的费用。多子图部分采用 22 张无错标的图，使用简短提示词。</p>
+        <details class="table-view"><summary>查看表格</summary><div class="scroll"><table id="oCostTable"></table></div></details>
+        <div class="tooltip" id="oCostTip" role="status"></div>
+      </div></div>
+</details>
+    </section>
+<section class="part" id="practice" aria-labelledby="tipsT">
+    <div class="part-head"><h2 id="tipsT">用模型读图建库的六条建议</h2></div>
+    <div class="tips">
+      <div><h3>保留原始读数</h3><p>把每张子图的原始读数连同子图编号、单位一起存下来。另设字段保存修正值和计算值，让使用者一眼就能区分数据来源。</p></div>
+      <div><h3>用独立读取的数据交叉检验</h3><p>用代码重新做一遍物理一致性检验。只有公式两边的数据分别独立读取，检验才有意义。可以分开请求模型读取各张子图，也可以对照论文正文和表格进行核实。</p></div>
+      <div><h3>发现不一致，先标记再纠正</h3><p>只有 3 张子图时，即使模型发现数值相差 10 倍，也可能找错有问题的标签。在我们的测试中，20 次倍率换算错误里有 19 次改动了原本标注正确的子图。</p></div>
+      <div><h3>用你实际要处理的图做测试</h3><p>在低推理强度下，GPT-6.1 Sol 读单图时的数据点准确率达到 98.6%，读多子图时却只有 50.7%。</p></div>
+      <div><h3>根据测试结果选择推理强度</h3><p>对表现最好的模型来说，读单图用低档就够了。多子图通常需要更高的推理强度，但直接调到最高档也可能导致任务彻底失败。</p></div>
+      <div><h3>预留足够的输出长度</h3><p>在我们的测试中，一张六子图需要输出 30 条曲线。遇到截断或空白回答，应标记为失败并重新运行，避免把它们当作有效结果入库。</p></div>
+    </div>
+    <div class="go"><a href="../../../extractbench/explorer/">打开曲线浏览器（英文）</a><a href="../../../extractbench/explorer/methods.html">评测方法与数据下载（英文）</a></div>
+  </section>
+<nav class="blog-more" aria-label="本系列其他文章"><a class="blog-next" href="../../../zh/figures-to-data/where-mllms-struggle-with-scientific-plots/"><span>上一篇</span><b>多模态大模型读科学图表，难在哪里？</b></a><a class="blog-next" href="../../../zh/figures-to-data/te-plotbench-design-and-results/"><span>下一篇</span><b>TE-PlotBench 的设计与结果</b></a><a class="blog-all" href="../../../zh/figures-to-data/">用大模型构建数据库：概览</a></nav>
+</div>
+    </main>
+    <footer class="blog-footer"><div class="blog-shell"><span>Heyang Chen</span><span><a href="../../../zh/blog/">博客</a><a href="../../../zh/#about">关于我</a><a href="../../../zh/#contact">联系</a></span></div></footer>
+    <div class="tip" id="tip" role="status"></div>
+    <script src="../../../assets/language.js?v=20270101covers1"></script>
+    <script src="../../../assets/bench-zh.js?v=20270101covers1"></script>
+    <script src="../../../assets/cation.js?v=20270101covers1"></script>
+    <script src="../../../assets/te-illustrations.js?v=20270101covers1"></script>
+  </body>
+</html>

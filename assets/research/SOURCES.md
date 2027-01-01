@@ -2,13 +2,13 @@
 
 ## Plastic TE illustrations
 
-The nine covers and eighteen explanatory diagrams in `assets/flat/` are editable SVGs with light and dark palettes. Three diagrams have separate narrow layouts. The covers use simplified geometries for orientation. The quantitative ductility map still reads `ductility-map-data.js`.
+The twenty covers and eighteen explanatory diagrams in `assets/flat/` are editable SVGs with light and dark palettes. Three diagrams have separate narrow layouts. The covers use simplified geometries for orientation. Curves on the covers of Research Notes, Database Construction with MLLMs and Agent TE Workspace are drawn by hand and show no measured data. The quantitative ductility map still reads `ductility-map-data.js`.
 
 The nine drawings in `assets/flat/studies/` summarize selected results from the articles below. Five cover composition, tensile elongation, transport, rolled foils and a device from AEM (2024). Three cover mechanical properties, subgrain boundaries and transport from NSO (2025). The stress–strain comparison is a schematic based on InfoMat (2021), Fig. 1A. The boundary drawing illustrates the arrangement of dislocations. The original TEM image, published plots and the 2024 timeline photograph remain available by selecting the corresponding illustrations.
 
 ## Earlier blog covers and article diagrams
 
-The seven WebP covers in `assets/articles/plastic-te/` and the two WebP homepage illustrations in `assets/home/` were created with OpenAI ImageGen. They depict concepts, with illustrative geometry and lighting. The experimental photographs and published figures appear separately in the articles with their credits.
+The seven WebP covers in `assets/articles/plastic-te/` were created with OpenAI ImageGen. They depict concepts, with illustrative geometry and lighting. The experimental photographs and published figures appear separately in the articles with their credits.
 
 The two SVG covers in `assets/articles/plastic-te/` are editable. The ductility map uses selected points from `ductility-map-data.js` on logarithmic axes and omits the separate near-zero-gap strip. The stress–strain cover contrasts two schematic responses without a numerical scale. The earlier animated study thumbnails remain in `assets/research/`.
 

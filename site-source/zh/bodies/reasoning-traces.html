@@ -16,7 +16,7 @@
     </div>
     <div class="card" role="tabpanel" id="pane0" aria-labelledby="tab0">
       <h3>5 个样品的实际测量温度各不相同</h3>
-      <p class="sub">短线代表实际测量温度，圆点代表模型返回的温度。这里沿用<a href="#bottleneck">三类读图错误</a>中的六子图。</p>
+      <p class="sub">短线代表实际测量温度，圆点代表模型返回的温度。这里沿用<a href="{{page:extractbench/#demo}}">完整报告（英文）</a>中的六子图。</p>
       <div class="ctl"><label>模型 <select id="gridSel"></select></label></div>
       <div id="gridPlot" style="margin-top:12px"></div>
       <p class="say" id="gridSay" aria-live="polite"></p>
@@ -24,7 +24,7 @@
     </div>
     <div class="card" role="tabpanel" id="pane1" aria-labelledby="tab1" hidden>
       <h3>样品名只差一个数字</h3>
-      <p class="sub">在<a href="#bottleneck">三类读图错误</a>用到的六子图中，图例里有 4 个样品的名称含有 0.76。DeepSeek（1214）把其中 3 个写成了 0.75。</p>
+      <p class="sub">在<a href="{{page:extractbench/#demo}}">完整报告（英文）</a>用到的六子图中，图例里有 4 个样品的名称含有 0.76。DeepSeek（1214）把其中 3 个写成了 0.75。</p>
       <div class="subs">
         <div><span>样品 1</span><b>0.76</b><span aria-hidden="true">→</span><b>0.76</b><small>匹配成功</small></div>
         <div class="bad"><span>样品 3</span><b>0.76</b><span aria-hidden="true">→</span><b>0.75</b><small>每张子图有 21 个点无法匹配</small></div>
@@ -36,7 +36,7 @@
     </div>
     <div class="card" role="tabpanel" id="pane2" aria-labelledby="tab2" hidden>
       <h3>符合物理公式，并不意味着读数准确</h3>
-      <p class="sub">这里仍使用<a href="#bottleneck">三类读图错误</a>中的六子图。每个圆点代表一个模型。越靠右，模型返回的功率因子与 <var>S</var>²<var>σ</var> 越吻合。越靠上，功率因子与实测值越吻合。</p>
+      <p class="sub">这里仍使用<a href="{{page:extractbench/#demo}}">完整报告（英文）</a>中的六子图。每个圆点代表一个模型。越靠右，模型返回的功率因子与 <var>S</var>²<var>σ</var> 越吻合。越靠上，功率因子与实测值越吻合。</p>
       <div id="calcPlot" style="margin-top:12px"></div>
       <p class="say"><b>DeepSeek（1214）返回的 55 个功率因子全部精确等于 <var>S</var>²<var>σ</var>。</b>如果用同一公式算出功率因子，再代回去检验，结果必然通过，也就无法检验读数是否准确。</p>
       <p class="note">其他模型也有类似表现。在 GPT-5.6 系列的 488 次回答中，有 75 次返回的所有功率因子都与 <var>S</var>²<var>σ</var> 一致，精确到最后一位小数。这提示模型可能用公式计算了这些数值，但仅凭回答还无法证实。</p>

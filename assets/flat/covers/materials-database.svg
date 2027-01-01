@@ -1,0 +1,23 @@
+<svg id="still" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="title desc">
+  <title id="title">A checked record</title>
+  <desc id="desc">A record between two braces, with one value flagged in yellow and a large check mark.</desc>
+  <style>
+    :root{--paper:#F1F5F8;--ink:#203951;--muted:#536C82;--blue:#477DBD;--red:#DC655D;--teal:#18847E;--gold:#EDAE4B;--pale:#CEE0F3;--soft:#BDE5D9;--pink:#F7D5D0;--white:#FFFFFF;--navy:#1B3551;--sheet:#FFFFFF;--line:#B9CADA;--deep:#17525B;--frame:#1B3551}
+    @media (prefers-color-scheme:dark){:root{--paper:#1E273D;--ink:#DFE9FB;--muted:#A9BBD7;--blue:#8AB8F3;--red:#F58C88;--teal:#74CFBF;--gold:#F5C67B;--pale:#31496D;--soft:#244D50;--pink:#623A4C;--white:#FFFFFF;--navy:#192C46;--sheet:#2A3654;--line:#51668B;--deep:#3E8F8A;--frame:#101A2E}}
+  </style>
+  <rect width="640" height="360" fill="var(--paper)"/>
+  <g transform="rotate(-6 300 180)"><rect x="196" y="48" width="238" height="262" rx="12" fill="var(--blue)" /></g>
+  <rect x="196" y="46" width="238" height="268" rx="12" fill="var(--sheet)" stroke="var(--ink)" stroke-width="5"/>
+  <rect x="198.5" y="48.5" width="233" height="40" rx="9" fill="var(--ink)" />
+  <path d="M222 68H310" fill="none" stroke="var(--sheet)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="226" cy="120" r="8" fill="var(--teal)" /><path d="M250 120H310M344 120H406" fill="none" stroke="var(--muted)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="226" cy="154" r="8" fill="var(--teal)" /><path d="M250 154H296M330 154H406" fill="none" stroke="var(--muted)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="226" cy="222" r="8" fill="var(--teal)" /><path d="M250 222H318M352 222H406" fill="none" stroke="var(--muted)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="226" cy="256" r="8" fill="var(--teal)" /><path d="M250 256H290M324 256H406" fill="none" stroke="var(--muted)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="206" y="170" width="218" height="34" rx="6" fill="var(--gold)" opacity=".38"/>
+  <path d="M226 177L235 195H217Z" fill="var(--gold)" stroke="var(--gold)" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M250 187H310M344 187H406" fill="none" stroke="var(--ink)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M150 76C112 76 132 180 92 180C132 180 112 284 150 284" fill="none" stroke="var(--red)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M490 76C528 76 508 180 548 180C508 180 528 284 490 284" fill="none" stroke="var(--red)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="440" cy="284" r="46" fill="var(--teal)" stroke="var(--paper)" stroke-width="6"/><path d="M419.3 284L434.825 299.525L460.7 268.475" fill="none" stroke="var(--paper)" stroke-width="9.200000000000001" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

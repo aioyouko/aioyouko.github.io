@@ -46,7 +46,7 @@ def check(root):
     for s in series:
         routes.append(s["id"] + "/")
         for group in s["groups"]:
-            routes.extend(f'{s["id"]}/{a["slug"]}/' for a in group["articles"])
+            routes.extend(a.get("path", f'{s["id"]}/{a["slug"]}/') for a in group["articles"] if "ref" not in a)
     for route in routes:
         en = root / route / "index.html"
         zh = root / "zh" / route / "index.html"

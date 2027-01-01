@@ -35,23 +35,25 @@ If a merge conflicts, resolve and commit it before continuing. Preserve the Extr
 
 ## Homepage and articles
 
-`blog/` lists 19 articles across three series. Plastic TE Materials has eight articles, Figures to Data has seven and Agent Workspace has four. Each series has an overview page. Edit the sources in `site-source/` and then run the build.
+`blog/` lists 16 articles in four sections, each with an overview page: Research Notes (`research-notes/`, two articles of its own and three listed from other sections), Database Construction with MLLMs (`figures-to-data/`, four), Agent TE Workspace (`agent-workspace/`, four) and Thermoelectric Materials (`plastic-te/`, six). The folder names are older than the section names and stay as they are, so published links keep working. Edit the sources in `site-source/` and then run the build.
 
 ```sh
 python3 site-source/build.py                 # writes index.html, the blog page, the overview pages and the articles
 python3 site-source/build.py --out /tmp/site # preview that opens from a folder
 ```
 
-- `site-source/site.json` defines sections, overview text, article titles, summaries, order and images. Set `home_img` for a separate homepage thumbnail. An `alt` description also enables the cover beside the title on the article or overview page. Plastic TE uses theme-aware SVGs in `assets/flat/covers/`, `assets/flat/diagrams/` and `assets/flat/studies/`. On study pages, `data-te-figure` and `data-figure-alt` refer to the original paper figure in `assets/research/`, while the thumbnail and its alt text describe the illustrated summary.
-- A merged article's `sections` list supplies the jump links under its title. Each `id` must exist in the body. Use `old_slug` to send a former article URL to that section and preserve existing bookmarks.
+- `site-source/site.json` defines sections, overview text, article titles, summaries, order and images. `short` is the section name on the homepage, in the blog index and in breadcrumbs when `name` is a longer title. An article that moved to another section keeps its published address in `path`. `swap` replaces a section cut from the report with a short file in `site-source/bodies/`; the Chinese body holds its own version. `{"ref": "<slug>"}` in a group lists an article of another section there too, without a second page. Set `home_img` for a separate homepage thumbnail. An `alt` description also enables the cover beside the title on the article or overview page. All four sections use theme-aware SVGs in `assets/flat/covers/`, `assets/flat/diagrams/` and `assets/flat/studies/`. On study pages, `data-te-figure` and `data-figure-alt` refer to the original paper figure in `assets/research/`, while the thumbnail and its alt text describe the illustrated summary.
+- A merged article's `sections` list supplies the jump links under its title. Each `id` must exist in the body. Use `old_slug` (one name or a list) to send a former article URL to that section and preserve existing bookmarks.
 - `site-source/home.html`: homepage, About and Contact.
-- `site-source/bodies/<slug>.html`: text of the Plastic TE Materials and Agent Workspace articles.
-- `"wrap": "bench"` in `site.json` marks a Figures to Data article that has its own text in `bodies/<slug>.html` and uses the TE-PlotBench look and chart helpers. Its `css` and `js` lists name extra files. `where-mllms-struggle-with-scientific-plots` uses `assets/reading-article.css`, `assets/reading-article.js` and the points in `assets/reading-article-data.js`.
+- `site-source/bodies/<slug>.html`: text of the Research Notes, Agent TE Workspace and Thermoelectric Materials articles.
+- `"wrap": "bench"` in `site.json` marks a Database Construction with MLLMs article that has its own text in `bodies/<slug>.html` and uses the TE-PlotBench look and chart helpers. Its `css` and `js` lists name extra files. `where-mllms-struggle-with-scientific-plots` uses `assets/reading-article.css`, `assets/reading-article.js` and the points in `assets/reading-article-data.js`.
 - The other TE-PlotBench articles, `assets/bench.css` and `assets/bench.js` are cut from `extractbench/index.html`. Edit that report, then build.
-- The build also extracts the report’s Catppuccin Latte and Macchiato colours into `assets/workspace-colors.css`. Style Agent Workspace code blocks in `assets/workspace.css` and use `dark_img` in `site.json` for an optional dark thumbnail.
+- The build also extracts the report’s Catppuccin Latte and Macchiato colours into `assets/workspace-colors.css`. Style Agent TE Workspace code blocks in `assets/workspace.css` and use `dark_img` in `site.json` for an optional dark thumbnail.
 - `assets/blog.css`: homepage, overview pages and the frame around each article. Change `V` in `build.py` after editing CSS or JavaScript.
 
-To add an article, write `bodies/<slug>.html`, add an entry to `site.json` and build. Old addresses such as `/#plastic-te` redirect to the new pages. Because the homepage includes TE-PlotBench, the articles live on `demo`; do not merge an older homepage from `main` over them.
+The homepage and the blog page list the sections one below the other. Each article shows its `keywords` after the title. The names are in `keywords` at the top of both `site.json` files. The first keyword says where the article comes from: `original-research`, `reading-note`, `software` or `explainer`. The others name its topics. `blog/#keyword-<id>` shows only the articles with that keyword. `"pinned": true` puts an article first in every section that lists it.
+
+To add an article, such as a new research note, write `bodies/<slug>.html` and `zh/bodies/<slug>.html`, add its entry to `site.json` and `zh/site.json`, and build. Old addresses such as `/#plastic-te` redirect to the new pages. Because the homepage includes TE-PlotBench, the articles live on `demo`; do not merge an older homepage from `main` over them.
 
 ### English and Simplified Chinese
 

@@ -1,92 +1,12 @@
 <!doctype html>
-<!-- Built by site-source/build.py. Edit the files in site-source/ instead of this page. -->
+<!-- Built by site-source/build.py. -->
 <html lang="zh-CN">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="以 95% 准确率为例，哪种配置读图最省钱？" />
-    <title>读图成本与准确率 | Heyang Chen</title>
-    <link rel="canonical" href="https://aioyouko.github.io/zh/figures-to-data/cost-and-accuracy/" />
-    <link rel="alternate" hreflang="en" href="https://aioyouko.github.io/figures-to-data/cost-and-accuracy/" />
-    <link rel="alternate" hreflang="zh-CN" href="https://aioyouko.github.io/zh/figures-to-data/cost-and-accuracy/" />
-    <link rel="icon" href="../../../favicon.ico?v=2" sizes="any" />
-    <link rel="icon" type="image/png" sizes="32x32" href="../../../assets/profile/favicon-32.png?v=2" />
-    <link rel="apple-touch-icon" href="../../../assets/profile/apple-touch-icon.png" />
-    <link rel="stylesheet" href="../../../assets/bench.css?v=20270101read2" />
-    <link rel="stylesheet" href="../../../assets/cation.css?v=20270101read2" />
-    <link rel="stylesheet" href="../../../assets/blog.css?v=20270101read2" />
-    <script>try{var t=localStorage.getItem("te-theme")||localStorage.getItem("tepb-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+    <title>文章已迁移 | Heyang Chen</title>
+    <link rel="canonical" href="https://aioyouko.github.io/zh/figures-to-data/building-a-materials-database-with-mllms/" />
+    <script>location.replace("../../../zh/figures-to-data/building-a-materials-database-with-mllms/" + location.search + (location.hash || "#cost"))</script>
+    <noscript><meta http-equiv="refresh" content="0; url=../../../zh/figures-to-data/building-a-materials-database-with-mllms/#cost" /></noscript>
   </head>
-  <body class="blog-bench">
-    <a class="blog-skip" href="#main">跳到正文</a>
-    <header class="header" data-header>
-      <a class="brand" href="../../../zh/" aria-label="Heyang Chen 的主页"><span class="brand-mark" aria-hidden="true"><img src="../../../assets/profile/cat-avatar-popout.png" alt="" width="36" height="48" decoding="async" /></span><span>Heyang Chen</span></a>
-      <nav class="site-nav" aria-label="主导航" id="siteNav">
-        <a href="../../../zh/">首页</a>
-        <a href="../../../zh/blog/" aria-current=page class=is-active>博客</a>
-        <a href="../../../zh/#about">关于我</a>
-        <a href="../../../zh/#contact">联系</a>
-      </nav>
-      <div class="header-tools">
-        <a class="language-switch" href="../../../figures-to-data/cost-and-accuracy/" lang="en" hreflang="en">English</a>
-        <button class="theme-toggle" type="button" aria-label="深色模式" aria-pressed="false" title="切换至深色模式" id="themeBtn"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.75a7.25 7.25 0 0 0 0 14.5z" fill="currentColor"/></svg></button>
-        <button class="nav-toggle" type="button" aria-label="展开或收起导航" aria-expanded="false" id="navToggle" aria-controls="siteNav"><span></span><span></span></button>
-      </div>
-    </header>
-    <main id="main">
-<div class="shell blog-article">
-<header class="blog-head">
-  <p class="blog-crumb"><a href="../../../zh/blog/">博客</a><span aria-hidden="true">/</span><a href="../../../zh/figures-to-data/">从图表到数据</a><span aria-hidden="true">/</span>评测结果</p>
-  <h1>读图成本与准确率</h1>
-  <p class="blog-dek">以 95% 准确率为例，哪种配置读图最省钱？</p>
-  <p class="blog-meta">互动演示 · 3 分钟 · 2026 年 12 月</p>
-</header>
-<section class="part" id="cost">
-      <div class="keys"><div><strong>$0.03</strong><p>每张单图，GPT-6.1 Sol 低推理强度</p></div><div><strong>$0.16</strong><p>每张论文原图，GPT-6.1 Sol 高推理强度</p></div><div><strong>$0.32</strong><p>每张多子图，GPT-6.1 Sol 最高推理强度</p></div></div>
-      <div class="card">
-      <div class="ctl" style="margin-top:0">
-        <span>图表类型 <span class="seg" id="taskSeg" role="group" aria-label="图表类型"></span></span>
-        <label>最低准确率 <input type="range" id="need" min="50" max="99" value="95" aria-label="数据点准确率（百分比）"> <b class="num" id="needV" style="color:var(--ink);min-width:36px">95%</b></label>
-        <label>图片数量 <input type="number" id="count" min="1" max="1000000" value="1000" style="width:104px"></label>
-      </div>
-      <p class="say" id="costSay" aria-live="polite"></p>
-      <div id="costPlot" style="margin-top:14px"></div>
-      <div class="legend" id="costLegend"></div>
-      <p class="note">每个标记代表一个模型在某一推理强度下的结果。数值相对误差在 5% 以内、温度误差在 5 K 以内，才算读对。成本按 2026 年 11 月至 12 月的公开定价估算，包含推理 token 的费用。<span id="costCut"></span></p>
-      <details class="tbl"><summary>查看表格</summary><div class="scroll" id="costTbl"></div></details>
-    </div>
-      <details class="deep" id="d-cost"><summary><b>各类测试中读取一张图的成本</b><span>涵盖全部模型和推理强度</span></summary>
-<div class="oc"><div class="chart-card" id="chart-cost">
-        <h3>各类测试中读取一张图的成本</h3>
-        <p class="sub">每行代表一个模型，圆点分别对应不同的推理强度，虚线标出所有配置的成本中位数。</p>
-        <div class="controls cost-pick"><div class="seg" role="group" aria-label="测试集"><button type="button" data-cs="s" aria-pressed="true">单图</button><button type="button" data-cs="m" aria-pressed="false">多子图</button><button type="button" data-cs="p" aria-pressed="false">论文原图</button></div></div>
-        <div class="legend cost-legend"></div>
-        <div id="oCostPlot"></div>
-        <p class="fnote">按 2026 年 11 月至 12 月的公开定价估算，包含推理 token 的费用。多子图部分采用 22 张无错标的图，使用简短提示词。</p>
-        <details class="table-view"><summary>查看表格</summary><div class="scroll"><table id="oCostTable"></table></div></details>
-        <div class="tooltip" id="oCostTip" role="status"></div>
-      </div></div>
-</details>
-    </section>
-<section class="part" id="practice" aria-labelledby="tipsT">
-    <div class="part-head"><h2 id="tipsT">用模型读图建库的六条建议</h2></div>
-    <div class="tips">
-      <div><h3>保留原始读数</h3><p>把每张子图的原始读数连同子图编号、单位一起存下来。另设字段保存修正值和计算值，让使用者一眼就能区分数据来源。</p></div>
-      <div><h3>用独立读取的数据交叉检验</h3><p>用代码重新做一遍物理一致性检验。只有公式两边的数据分别独立读取，检验才有意义。可以分开请求模型读取各张子图，也可以对照论文正文和表格进行核实。</p></div>
-      <div><h3>发现不一致，先标记再纠正</h3><p>只有 3 张子图时，即使模型发现数值相差 10 倍，也可能找错有问题的标签。在我们的测试中，20 次倍率换算错误里有 19 次改动了原本标注正确的子图。</p></div>
-      <div><h3>用你实际要处理的图做测试</h3><p>在低推理强度下，GPT-6.1 Sol 读单图时的数据点准确率达到 98.6%，读多子图时却只有 50.7%。</p></div>
-      <div><h3>根据测试结果选择推理强度</h3><p>对表现最好的模型来说，读单图用低档就够了。多子图通常需要更高的推理强度，但直接调到最高档也可能导致任务彻底失败。</p></div>
-      <div><h3>预留足够的输出长度</h3><p>在我们的测试中，一张六子图需要输出 30 条曲线。遇到截断或空白回答，应标记为失败并重新运行，避免把它们当作有效结果入库。</p></div>
-    </div>
-    <div class="go"><a href="../../../extractbench/explorer/">打开曲线浏览器（英文）</a><a href="../../../extractbench/explorer/methods.html">评测方法与数据下载（英文）</a></div>
-  </section>
-<nav class="blog-more" aria-label="本系列其他文章"><a class="blog-next" href="../../../zh/figures-to-data/reasoning-traces/"><span>上一篇</span><b>模型读图推理回放</b></a><a class="blog-all" href="../../../zh/figures-to-data/">TE-PlotBench 评测概览</a></nav>
-</div>
-    </main>
-    <footer class="blog-footer"><div class="blog-shell"><span>Heyang Chen</span><span><a href="../../../zh/blog/">博客</a><a href="../../../zh/#about">关于我</a><a href="../../../zh/#contact">联系</a></span></div></footer>
-    <div class="tip" id="tip" role="status"></div>
-    <script src="../../../assets/language.js?v=20270101read2"></script>
-    <script src="../../../assets/bench-zh.js?v=20270101read2"></script>
-    <script src="../../../assets/cation.js?v=20270101read2"></script>
-  </body>
+  <body><a href="../../../zh/figures-to-data/building-a-materials-database-with-mllms/#cost">前往文章</a></body>
 </html>

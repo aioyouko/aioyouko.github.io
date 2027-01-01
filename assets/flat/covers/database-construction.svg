@@ -1,0 +1,21 @@
+<svg id="still" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="title desc">
+  <title id="title">From figures to a database</title>
+  <desc id="desc">Points on a plotted curve travel along dotted lines into a database drawn as three stacked discs.</desc>
+  <style>
+    :root{--paper:#F1F5F8;--ink:#203951;--muted:#536C82;--blue:#477DBD;--red:#DC655D;--teal:#18847E;--gold:#EDAE4B;--pale:#CEE0F3;--soft:#BDE5D9;--pink:#F7D5D0;--white:#FFFFFF;--navy:#1B3551;--sheet:#FFFFFF;--line:#B9CADA;--deep:#17525B;--frame:#1B3551}
+    @media (prefers-color-scheme:dark){:root{--paper:#1E273D;--ink:#DFE9FB;--muted:#A9BBD7;--blue:#8AB8F3;--red:#F58C88;--teal:#74CFBF;--gold:#F5C67B;--pale:#31496D;--soft:#244D50;--pink:#623A4C;--white:#FFFFFF;--navy:#192C46;--sheet:#2A3654;--line:#51668B;--deep:#3E8F8A;--frame:#101A2E}}
+  </style>
+  <rect width="640" height="360" fill="var(--paper)"/>
+  <rect x="44" y="62" width="240" height="236" rx="10" fill="var(--sheet)" stroke="var(--ink)" stroke-width="5"/>
+  <path d="M70 92V266H262" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M88 226C94.7 222.7 114.7 216.7 128 206C141.3 195.3 154.7 174.0 168 162C181.3 150.0 194.7 141.7 208 134C221.3 126.3 241.3 119.0 248 116" fill="none" stroke="var(--red)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" /><circle cx="88" cy="226" r="7" fill="var(--red)" stroke="var(--sheet)" stroke-width="2.5"/><circle cx="128" cy="206" r="7" fill="var(--red)" stroke="var(--sheet)" stroke-width="2.5"/><circle cx="168" cy="162" r="7" fill="var(--red)" stroke="var(--sheet)" stroke-width="2.5"/><circle cx="208" cy="134" r="7" fill="var(--red)" stroke="var(--sheet)" stroke-width="2.5"/><circle cx="248" cy="116" r="7" fill="var(--red)" stroke="var(--sheet)" stroke-width="2.5"/>
+  <path d="M88 246C94.7 245.0 114.7 244.0 128 240C141.3 236.0 154.7 226.7 168 222C181.3 217.3 194.7 218.0 208 212C221.3 206.0 241.3 190.3 248 186" fill="none" stroke="var(--blue)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" /><rect x="81.7" y="239.7" width="12.6" height="12.6" rx="2" fill="var(--blue)" stroke="var(--sheet)" stroke-width="2.5"/><rect x="121.7" y="233.7" width="12.6" height="12.6" rx="2" fill="var(--blue)" stroke="var(--sheet)" stroke-width="2.5"/><rect x="161.7" y="215.7" width="12.6" height="12.6" rx="2" fill="var(--blue)" stroke="var(--sheet)" stroke-width="2.5"/><rect x="201.7" y="205.7" width="12.6" height="12.6" rx="2" fill="var(--blue)" stroke="var(--sheet)" stroke-width="2.5"/><rect x="241.7" y="179.7" width="12.6" height="12.6" rx="2" fill="var(--blue)" stroke="var(--sheet)" stroke-width="2.5"/>
+  <path d="M262 116C330 84 372 96 408 118" fill="none" stroke="var(--red)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 15"/>
+  <path d="M262 186C320 186 360 190 400 200" fill="none" stroke="var(--blue)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 15"/>
+  <path d="M404 236V280A92 26 0 0 0 588 280V236Z" fill="var(--teal)" /><path d="M528.2 236V304.18A92 26 0 0 0 588 280V236Z" fill="#000" opacity=".28"/><ellipse cx="496" cy="236" rx="92" ry="26" fill="var(--pale)" stroke="var(--teal)" stroke-width="5"/>
+  <path d="M404 170V214A92 26 0 0 0 588 214V170Z" fill="var(--blue)" /><path d="M528.2 170V238.18A92 26 0 0 0 588 214V170Z" fill="#000" opacity=".28"/><ellipse cx="496" cy="170" rx="92" ry="26" fill="var(--pale)" stroke="var(--blue)" stroke-width="5"/>
+  <path d="M404 104V148A92 26 0 0 0 588 148V104Z" fill="var(--red)" /><path d="M528.2 104V172.18A92 26 0 0 0 588 148V104Z" fill="#000" opacity=".28"/><ellipse cx="496" cy="104" rx="92" ry="26" fill="var(--pale)" stroke="var(--red)" stroke-width="5"/>
+  <circle cx="428" cy="146" r="7" fill="var(--white)" />
+  <circle cx="428" cy="212" r="7" fill="var(--white)" />
+  <circle cx="428" cy="278" r="7" fill="var(--white)" />
+</svg>

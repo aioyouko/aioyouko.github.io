@@ -1,0 +1,18 @@
+<svg id="still" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="title desc">
+  <title id="title">Records in a drawer</title>
+  <desc id="desc">Three sample records stand in an open file drawer. One shows a curve, one a crystal structure and one text.</desc>
+  <style>
+    :root{--paper:#F1F5F8;--ink:#203951;--muted:#536C82;--blue:#477DBD;--red:#DC655D;--teal:#18847E;--gold:#EDAE4B;--pale:#CEE0F3;--soft:#BDE5D9;--pink:#F7D5D0;--white:#FFFFFF;--navy:#1B3551;--sheet:#FFFFFF;--line:#B9CADA;--deep:#17525B;--frame:#1B3551}
+    @media (prefers-color-scheme:dark){:root{--paper:#1E273D;--ink:#DFE9FB;--muted:#A9BBD7;--blue:#8AB8F3;--red:#F58C88;--teal:#74CFBF;--gold:#F5C67B;--pale:#31496D;--soft:#244D50;--pink:#623A4C;--white:#FFFFFF;--navy:#192C46;--sheet:#2A3654;--line:#51668B;--deep:#3E8F8A;--frame:#101A2E}}
+  </style>
+  <rect width="640" height="360" fill="var(--paper)"/>
+  <g transform="rotate(-9 206 136)"><rect x="150" y="56" width="112" height="170" rx="9" fill="var(--sheet)" stroke="var(--ink)" stroke-width="4.5"/><rect x="152" y="58" width="108" height="22" rx="7" fill="var(--blue)" /><path d="M172 102H240M172 120H228M172 138H240M172 156H216" fill="none" stroke="var(--muted)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /></g>
+  <g transform="rotate(9 428 136)"><rect x="372" y="56" width="112" height="170" rx="9" fill="var(--sheet)" stroke="var(--ink)" stroke-width="4.5"/><rect x="374" y="58" width="108" height="22" rx="7" fill="var(--gold)" /><path d="M454.0 111.0L454.0 141.0L428.0 156.0L402.0 141.0L402.0 111.0L428.0 96.0Z" fill="none" stroke="var(--teal)" stroke-width="5"/><circle cx="454.0" cy="111.0" r="7" fill="var(--teal)" /><circle cx="454.0" cy="141.0" r="7" fill="var(--gold)" /><circle cx="428.0" cy="156.0" r="7" fill="var(--teal)" /><circle cx="402.0" cy="141.0" r="7" fill="var(--gold)" /><circle cx="402.0" cy="111.0" r="7" fill="var(--teal)" /><circle cx="428.0" cy="96.0" r="7" fill="var(--gold)" /></g>
+  <g transform="rotate(0 318 114)"><rect x="262" y="34" width="112" height="170" rx="9" fill="var(--sheet)" stroke="var(--ink)" stroke-width="4.5"/><rect x="264" y="36" width="108" height="22" rx="7" fill="var(--red)" /><path d="M282 74V132H356" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /><path d="M294 120C297.0 118.3 306.0 114.7 312 110C318.0 105.3 324.0 96.3 330 92C336.0 87.7 345.0 85.3 348 84" fill="none" stroke="var(--red)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /><circle cx="294" cy="120" r="5.5" fill="var(--red)" stroke="var(--sheet)" stroke-width="2.5"/><circle cx="312" cy="110" r="5.5" fill="var(--red)" stroke="var(--sheet)" stroke-width="2.5"/><circle cx="330" cy="92" r="5.5" fill="var(--red)" stroke="var(--sheet)" stroke-width="2.5"/><circle cx="348" cy="84" r="5.5" fill="var(--red)" stroke="var(--sheet)" stroke-width="2.5"/></g>
+  <path d="M112 186H528L556 214H84Z" fill="var(--deep)" />
+  <rect x="84" y="208" width="472" height="112" rx="8" fill="var(--teal)" />
+  <rect x="104" y="226" width="432" height="76" rx="6" fill="none" stroke="var(--white)" stroke-width="3" opacity=".45"/>
+  <rect x="240" y="240" width="160" height="30" rx="5" fill="var(--sheet)" />
+  <path d="M262 255H378" fill="none" stroke="var(--muted)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M276 286H364" fill="none" stroke="var(--frame)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

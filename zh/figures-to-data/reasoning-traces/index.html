@@ -12,9 +12,9 @@
     <link rel="icon" href="../../../favicon.ico?v=2" sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href="../../../assets/profile/favicon-32.png?v=2" />
     <link rel="apple-touch-icon" href="../../../assets/profile/apple-touch-icon.png" />
-    <link rel="stylesheet" href="../../../assets/bench.css?v=20270101read2" />
-    <link rel="stylesheet" href="../../../assets/cation.css?v=20270101read2" />
-    <link rel="stylesheet" href="../../../assets/blog.css?v=20270101read2" />
+    <link rel="stylesheet" href="../../../assets/bench.css?v=20270101covers1" />
+    <link rel="stylesheet" href="../../../assets/cation.css?v=20270101covers1" />
+    <link rel="stylesheet" href="../../../assets/blog.css?v=20270101covers1" />
     <script>try{var t=localStorage.getItem("te-theme")||localStorage.getItem("tepb-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
   </head>
   <body class="blog-bench">
@@ -36,11 +36,12 @@
     <main id="main">
 <div class="shell blog-article">
 <header class="blog-head">
-  <p class="blog-crumb"><a href="../../../zh/blog/">博客</a><span aria-hidden="true">/</span><a href="../../../zh/figures-to-data/">从图表到数据</a><span aria-hidden="true">/</span>评测结果</p>
+  <p class="blog-crumb"><a href="../../../zh/blog/">博客</a><span aria-hidden="true">/</span><a href="../../../zh/figures-to-data/">用大模型构建数据库</a><span aria-hidden="true">/</span>评测</p>
   <h1>模型读图推理回放</h1>
   <p class="blog-dek">回放 Qwen 4 Max、Kimi K3 和 DeepSeek V4.1 Flash（1214）的 10 次读图记录。</p>
   <p class="blog-meta">互动演示 · 3 分钟 · 2026 年 12 月</p>
-</header>
+  <p class="blog-keywords"><span class="blog-tags"><a class="k-original-research" href="../../../zh/blog/#keyword-original-research">原创研究</a><a class="k-benchmark" href="../../../zh/blog/#keyword-benchmark">评测基准</a><a class="k-reasoning" href="../../../zh/blog/#keyword-reasoning">模型推理</a></span></p>
+<img class="blog-cover" src="../../../assets/flat/covers/reasoning-traces.svg" width="640" height="360" alt="播放器正在回放模型逐点读取曲线的过程，上方有一个思考气泡。" /></header>
 <p class="blog-intro">领域知识既能帮模型识别错标的单位，也可能让它忽略图上的实际标注。</p>
 <section class="part" id="knowledge">
       <p class="trc-sub">选择一条记录回放，配合原图和实测值核对读数。点击子图可放大查看。英文引文保留原貌。</p>
@@ -60,7 +61,7 @@
     </div>
     <div class="card" role="tabpanel" id="pane0" aria-labelledby="tab0">
       <h3>5 个样品的实际测量温度各不相同</h3>
-      <p class="sub">短线代表实际测量温度，圆点代表模型返回的温度。这里沿用<a href="../../../zh/figures-to-data/common-errors-in-figure-reading/#bottleneck">三类读图错误</a>中的六子图。</p>
+      <p class="sub">短线代表实际测量温度，圆点代表模型返回的温度。这里沿用<a href="../../../extractbench/#demo">完整报告（英文）</a>中的六子图。</p>
       <div class="ctl"><label>模型 <select id="gridSel"></select></label></div>
       <div id="gridPlot" style="margin-top:12px"></div>
       <p class="say" id="gridSay" aria-live="polite"></p>
@@ -68,7 +69,7 @@
     </div>
     <div class="card" role="tabpanel" id="pane1" aria-labelledby="tab1" hidden>
       <h3>样品名只差一个数字</h3>
-      <p class="sub">在<a href="../../../zh/figures-to-data/common-errors-in-figure-reading/#bottleneck">三类读图错误</a>用到的六子图中，图例里有 4 个样品的名称含有 0.76。DeepSeek（1214）把其中 3 个写成了 0.75。</p>
+      <p class="sub">在<a href="../../../extractbench/#demo">完整报告（英文）</a>用到的六子图中，图例里有 4 个样品的名称含有 0.76。DeepSeek（1214）把其中 3 个写成了 0.75。</p>
       <div class="subs">
         <div><span>样品 1</span><b>0.76</b><span aria-hidden="true">→</span><b>0.76</b><small>匹配成功</small></div>
         <div class="bad"><span>样品 3</span><b>0.76</b><span aria-hidden="true">→</span><b>0.75</b><small>每张子图有 21 个点无法匹配</small></div>
@@ -80,7 +81,7 @@
     </div>
     <div class="card" role="tabpanel" id="pane2" aria-labelledby="tab2" hidden>
       <h3>符合物理公式，并不意味着读数准确</h3>
-      <p class="sub">这里仍使用<a href="../../../zh/figures-to-data/common-errors-in-figure-reading/#bottleneck">三类读图错误</a>中的六子图。每个圆点代表一个模型。越靠右，模型返回的功率因子与 <var>S</var>²<var>σ</var> 越吻合。越靠上，功率因子与实测值越吻合。</p>
+      <p class="sub">这里仍使用<a href="../../../extractbench/#demo">完整报告（英文）</a>中的六子图。每个圆点代表一个模型。越靠右，模型返回的功率因子与 <var>S</var>²<var>σ</var> 越吻合。越靠上，功率因子与实测值越吻合。</p>
       <div id="calcPlot" style="margin-top:12px"></div>
       <p class="say"><b>DeepSeek（1214）返回的 55 个功率因子全部精确等于 <var>S</var>²<var>σ</var>。</b>如果用同一公式算出功率因子，再代回去检验，结果必然通过，也就无法检验读数是否准确。</p>
       <p class="note">其他模型也有类似表现。在 GPT-5.6 系列的 488 次回答中，有 75 次返回的所有功率因子都与 <var>S</var>²<var>σ</var> 一致，精确到最后一位小数。这提示模型可能用公式计算了这些数值，但仅凭回答还无法证实。</p>
@@ -97,13 +98,14 @@
         <details class="tbl"><summary>查看表格</summary><div class="scroll" id="verTbl"></div></details>
       </div>
     </section>
-<nav class="blog-more" aria-label="本系列其他文章"><a class="blog-next" href="../../../zh/figures-to-data/wrong-units-in-figures/"><span>上一篇</span><b>单位标错了，模型能发现吗？</b></a><a class="blog-next" href="../../../zh/figures-to-data/cost-and-accuracy/"><span>下一篇</span><b>读图成本与准确率</b></a><a class="blog-all" href="../../../zh/figures-to-data/">TE-PlotBench 评测概览</a></nav>
+<nav class="blog-more" aria-label="本系列其他文章"><a class="blog-next" href="../../../zh/figures-to-data/te-plotbench-design-and-results/"><span>上一篇</span><b>TE-PlotBench 的设计与结果</b></a><a class="blog-all" href="../../../zh/figures-to-data/">用大模型构建数据库：概览</a></nav>
 </div>
     </main>
     <footer class="blog-footer"><div class="blog-shell"><span>Heyang Chen</span><span><a href="../../../zh/blog/">博客</a><a href="../../../zh/#about">关于我</a><a href="../../../zh/#contact">联系</a></span></div></footer>
     <div class="tip" id="tip" role="status"></div>
-    <script src="../../../assets/language.js?v=20270101read2"></script>
-    <script src="../../../assets/bench-zh.js?v=20270101read2"></script>
-    <script src="../../../assets/cation.js?v=20270101read2"></script>
+    <script src="../../../assets/language.js?v=20270101covers1"></script>
+    <script src="../../../assets/bench-zh.js?v=20270101covers1"></script>
+    <script src="../../../assets/cation.js?v=20270101covers1"></script>
+    <script src="../../../assets/te-illustrations.js?v=20270101covers1"></script>
   </body>
 </html>

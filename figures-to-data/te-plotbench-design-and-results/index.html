@@ -1,0 +1,310 @@
+<!doctype html>
+<!-- Built by site-source/build.py. Edit the files in site-source/ instead of this page. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="How we test models on 90 figures with known measurements, and how well they read single plots, multi-panel figures and figures with a wrong unit." />
+    <title>TE-PlotBench: design and results | Heyang Chen</title>
+    <link rel="canonical" href="https://aioyouko.github.io/figures-to-data/te-plotbench-design-and-results/" />
+    <link rel="alternate" hreflang="en" href="https://aioyouko.github.io/figures-to-data/te-plotbench-design-and-results/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://aioyouko.github.io/zh/figures-to-data/te-plotbench-design-and-results/" />
+    <link rel="icon" href="../../favicon.ico?v=2" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../../assets/profile/favicon-32.png?v=2" />
+    <link rel="apple-touch-icon" href="../../assets/profile/apple-touch-icon.png" />
+    <link rel="stylesheet" href="../../assets/bench.css?v=20270101covers1" />
+    <link rel="stylesheet" href="../../assets/cation.css?v=20270101covers1" />
+    <link rel="stylesheet" href="../../assets/blog.css?v=20270101covers1" />
+    <script>try{var t=localStorage.getItem("te-theme")||localStorage.getItem("tepb-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  </head>
+  <body class="blog-bench">
+    <a class="blog-skip" href="#main">Skip to content</a>
+    <header class="header" data-header>
+      <a class="brand" href="../../" aria-label="Heyang Chen homepage"><span class="brand-mark" aria-hidden="true"><img src="../../assets/profile/cat-avatar-popout.png" alt="" width="36" height="48" decoding="async" /></span><span>Heyang Chen</span></a>
+      <nav class="site-nav" aria-label="Primary navigation" id="siteNav">
+        <a href="../../">Home</a>
+        <a href="../../blog/" aria-current=page class=is-active>Blog</a>
+        <a href="../../#about">About</a>
+        <a href="../../#contact">Contact</a>
+      </nav>
+      <div class="header-tools">
+        <a class="language-switch" href="../../zh/figures-to-data/te-plotbench-design-and-results/" lang="zh-CN" hreflang="zh-CN">中文</a>
+        <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode" id="themeBtn"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.75a7.25 7.25 0 0 0 0 14.5z" fill="currentColor"/></svg></button>
+        <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" id="navToggle" aria-controls="siteNav"><span></span><span></span></button>
+      </div>
+    </header>
+    <main id="main">
+<div class="shell blog-article">
+<header class="blog-head">
+  <p class="blog-crumb"><a href="../../blog/">Blog</a><span aria-hidden="true">/</span><a href="../../figures-to-data/">Database Construction with MLLMs</a><span aria-hidden="true">/</span>Benchmark</p>
+  <h1>TE-PlotBench: design and results</h1>
+  <p class="blog-dek">How we test models on 90 figures with known measurements, and how well they read single plots, multi-panel figures and figures with a wrong unit.</p>
+  <p class="blog-meta">Results · 9 min read · Updated January 2027</p>
+  <p class="blog-keywords"><span class="blog-tags"><a class="k-original-research" href="../../blog/#keyword-original-research">Original research</a><a class="k-benchmark" href="../../blog/#keyword-benchmark">Benchmark</a><a class="k-units" href="../../blog/#keyword-units">Unit errors</a></span></p>
+<img class="blog-cover" src="../../assets/flat/covers/te-plotbench-design-and-results.svg" width="640" height="360" alt="A clipboard with three figure tests. Two are marked right, and the one with a wrong panel is marked wrong." /><nav class="blog-links blog-jumps" aria-label="On this page"><a href="#design">Design</a><a href="#reading">Single plots and multi-panel figures</a><a href="#faults">Wrong units</a><a href="#repeat">Repeated readings</a></nav></header>
+<p class="blog-intro">We draw figures from laboratory measurements and keep the numbers, so every returned point can be scored. Then we change the layout, the axis, the units or the prompt. A last set uses published figures with source data from the authors. We test consistency separately on 56 figures with correct labels.</p>
+<section class="block" id="design">
+    <div class="facts">
+      <div><strong>90</strong><span>figures with known measurements</span></div>
+      <div><strong>19,803</strong><span>points to recover in 129 questions</span></div>
+      <div><strong>18</strong><span>model versions from six providers</span></div>
+      <div><strong>69</strong><span>settings, each a model at one effort level</span></div>
+    </div>
+    <span id="methods"></span>
+    <div class="tracks2">
+      <div class="card"><p class="eyebrow">36 single plots</p><h3>Can the model read one plot?</h3><ul><li>Three datasets, six properties</li><li>Each property drawn twice, with other units or a log axis</li><li>2,988 points</li></ul></div>
+      <div class="card"><p class="eyebrow">39 figures with several panels</p><h3>Can it keep linked panels straight?</h3><ul><li>Three or six panels that share one legend</li><li>22 without a fault, 17 with one wrong unit planted on purpose</li><li>Each asked with a plain and a detailed prompt, 13,536 points</li></ul></div>
+      <div class="card"><p class="eyebrow">15 published figures</p><h3>Does it work on real papers?</h3><ul><li>From <i>Nature Materials</i> and <i>Nature Communications</i>, 2021 to 2026</li><li>Insets, mixed °C and K, literature curves, Hall data</li><li>3,279 points</li></ul></div>
+    </div>
+    <div class="defs">
+      <div><h3>What counts as right</h3><p>The value is within 5% and the temperature is within 5 K. We always divide by all measured points, so missing points count as wrong. A model cannot do well by returning only the easy ones.</p></div>
+      <div><h3>What counts as fixing a fault</h3><p>Three separate scores: did the model notice a wrong unit, did it name the right panel, and how many of that panel’s points did it return with the corrected value within 10%?</p></div>
+      <div><h3>What to keep in mind</h3><p>Each question was asked once per setting. All figures show thermoelectric data. Effort levels and output limits differ between providers. DeepSeek V4.1 Flash was tested in two versions, 1017 and 1214. Every chart names the version. Charts with nine models use 1214.</p></div>
+    </div>
+  </section>
+<section class="part" id="reading" aria-labelledby="readT">
+      <div class="part-head"><h2 id="readT">The best models can read one plot. Several at once is harder.</h2></div>
+      <div class="keys"><div><strong>99%</strong><p>of points right in single plots for GPT-6.1 Sol and GPT-6 Astra at high effort</p></div><div><strong>8 of 9</strong><p>main models do worse at high effort when the same measurements appear in figures with several panels</p></div><div><strong>0%</strong><p>from Opus, Sonnet and Haiku 5.5 at max effort with several panels. Every answer hit the output limit</p></div></div>
+      <div class="oc"><div class="chart-card wide ring-card" id="chart-rings" data-init="single">
+      <div class="ring-head">
+        <div>
+          <h3>Every model at every effort level</h3>
+          <p class="sub">Each bar is one model at one effort level. It splits all the points in the figures by how far off the value was. Temperature is not counted here. Hover or tap a bar for the numbers.</p>
+        </div>
+        <div class="controls" style="flex-direction:column;align-items:flex-end">
+          <div class="seg" role="group" aria-label="Figure type"><button type="button" data-ds="single" aria-pressed="true">Single plots · 36</button><button type="button" data-ds="multi" aria-pressed="false">Several panels · 78 questions</button></div>
+          <div class="seg sub" role="group" aria-label="Multi-panel condition" hidden><button type="button" data-sub="multi" aria-pressed="true">All</button><button type="button" data-sub="cn" aria-pressed="false">No fault · plain</button><button type="button" data-sub="cd" aria-pressed="false">No fault · detailed</button><button type="button" data-sub="fn" aria-pressed="false">Fault · plain</button><button type="button" data-sub="fd" aria-pressed="false">Fault · detailed</button></div>
+        </div>
+      </div>
+      <div class="legend r-legend"></div>
+      <div class="mean-row r-mean"></div>
+      <div class="ring-grid"></div>
+      <details class="table-view"><summary>Show as a table</summary><div class="scroll"><table class="r-table"></table></div></details>
+      <div class="tooltip r-tip" role="status"></div>
+    </div></div>
+      <div class="card">
+      <h3>Points read correctly, from one panel to several</h3>
+      <div class="ctl">
+        <span>Reasoning effort <span class="seg" id="effSeg" role="group" aria-label="Reasoning effort"></span></span>
+        <span>Count a point when <span class="seg" id="metSeg" role="group" aria-label="What counts as correct"></span></span>
+        <span>Models <span class="seg" id="setSeg" role="group" aria-label="Models shown"></span></span>
+      </div>
+      <div class="legend"><span><i class="ring" style="border-color:var(--teal)"></i>Single plots</span><span><i style="background:var(--teal)"></i>Better or equal with several panels</span><span><i style="background:var(--no)"></i>Worse with several panels</span></div>
+      <div id="readPlot" style="margin-top:10px"></div>
+      <p class="say" id="readSay" aria-live="polite"></p>
+      <p class="note">12 single plots and 22 figures without unit faults, drawn from the same source data. A value counts when it is within 5%. A temperature counts when it is within 5 K. Panel size and the number of curves change along with the layout, so this compares figure types and does not isolate one cause.</p>
+      <details class="tbl"><summary>Show as a table</summary><div class="scroll" id="readTbl"></div></details>
+    </div>
+      <div class="card">
+        <h3>Do real papers behave the same way?</h3>
+        <p class="sub" id="pubSub"></p>
+        <div class="ctl"><span>Show <span class="seg" id="pubSeg" role="group" aria-label="View"></span></span></div>
+        <div class="scroll-x" id="pubWrap"><div id="pubPlot"></div></div>
+        <div class="legend" id="pubLegend"></div>
+        <p class="say" id="pubSay" aria-live="polite"></p>
+        <details class="tbl"><summary>Show as a table</summary><div class="scroll" id="pubTbl"></div></details>
+      </div>
+      <details class="deep" id="d-heat"><summary><b>Which properties are hard to read?</b><span>All settings, by property and dataset</span></summary>
+<div class="oc"><div class="chart-card wide" id="chart-heat">
+      <div class="ring-head">
+        <div>
+          <h3>Which properties are hard to read in a single plot?</h3>
+          <p class="sub">Each cell is split into one strip per effort level, lowest on the left. Click a column to sort by it.</p>
+        </div>
+        <div class="controls"><div class="seg" role="group" aria-label="Error threshold"><button type="button" data-th="0" aria-pressed="true">5%</button><button type="button" data-th="1" aria-pressed="false">10%</button><button type="button" data-th="2" aria-pressed="false">15%</button></div></div>
+      </div>
+      <div class="hm-legend"><span id="hmLabel">Y10 (%)</span><div class="hm-ramp" id="hmRamp"></div></div>
+      <div class="hm-wrap"><div class="hm" id="heat" role="table" aria-label="Single-panel scores by model series, figure subset and property"></div></div>
+      <p class="fnote">The first column and the property columns average the figures. The dataset columns pool the points of 12 figures.</p>
+      <details class="table-view"><summary>Show as a table</summary><div class="scroll"><table id="heatTable"></table></div></details>
+      <div class="tooltip" id="heatTip" role="status"></div>
+    </div></div>
+</details>
+      <details class="deep" id="d-sr"><summary><b>Why conductivity and resistivity fail</b><span>Wrong property, wrong power of ten, or a crowded axis</span></summary>
+<div class="oc"><div class="chart-card wide" id="chart-sr">
+      <h3>Why conductivity and resistivity fail</h3>
+      <p class="sub" id="srIntro"></p>
+      <div class="sr-stats" id="srStats"></div>
+      <div class="sr-block">
+        <h4><b>1</b>What a failed answer looks like</h4>
+        <p class="sub">Hollow grey: the measured curves. Filled: what the model returned, drawn as given on the same log axis. The shapes are close to the real ones. The arrow shows how far off the numbers are.</p>
+        <div class="controls"><div class="seg" role="group" aria-label="Example" id="exSeg"></div></div>
+        <div class="ex-grid"><div class="ex-plot" id="exPlot"></div><div class="ex-card" id="exCard"></div></div>
+      </div>
+      <div class="sr-block">
+        <h4><b>2</b>How far off: returned value ÷ true value</h4>
+        <p class="sub">One dot per failed answer, at the median ratio over its points. <var>σ</var> plots are above the line, <var>ρ</var> below. A dot that sits on a whole power of ten points to a unit or label mistake, not a reading mistake. Hover over a dot for details.</p>
+        <div class="legend" id="srLegend"></div>
+        <div class="sr-svg sr-dots" id="srRuler"></div>
+        <div class="cause-bars" id="srCause"></div>
+      </div>
+      <div class="sr-block">
+        <h4><b>3</b>Linear axes squash small values</h4>
+        <p class="sub">Each subset draws the same <var>σ</var> and <var>ρ</var> curves twice, once on a linear and once on a log y-axis. When values span two orders of magnitude, the low curves sit almost on the x-axis of a linear plot.</p>
+        <div class="sr-two">
+          <div><h5>Median over 69 settings, points within 5%</h5><div class="legend"><span><i style="background:transparent;border:2px solid var(--bar-n)"></i>linear axis</span><span><i style="background:var(--bar-d)"></i>log axis</span></div><div class="sr-svg" id="srPairs"></div></div>
+          <div><h5>Points within 5% by size of the true value (Set 1, all settings)</h5><div class="legend"><span><i style="background:var(--bar-n);border-radius:2px"></i>linear axis</span><span><i style="background:var(--bar-d);border-radius:2px"></i>log axis</span></div><div class="sr-svg" id="srBins"></div></div>
+        </div>
+      </div>
+      <div class="sr-block">
+        <h4><b>4</b>Which settings fail, and what they reported</h4>
+        <p class="sub">Settings with at least one failed <var>σ</var>/<var>ρ</var> figure, out of 12. Click a row for each case; hover a row to find its dots in chart 2.</p>
+        <div class="fmt-wrap" style="margin-top:0"><table class="sr-table" id="srTable"></table></div>
+      </div>
+      <div class="tooltip" id="srTip" role="status"></div>
+    </div></div>
+</details>
+      <details class="deep" id="d-sm"><summary><b>Every setting: single plots against several panels</b><span>And where the points go under five conditions</span></summary>
+<div class="two"><div class="oc"><div class="chart-card" id="chart-sm">
+        <h3 id="smTitle">Same curves, single vs combined panels</h3>
+        <p class="sub" id="smSub"></p>
+        <div class="controls"><div class="seg" role="group" aria-label="View"><button type="button" data-smv="sm" aria-pressed="true">Single → multi</button><button type="button" data-smv="fc" aria-pressed="false">Faulty vs other panels</button></div><div class="seg" role="group" aria-label="Prompt"><button type="button" data-prompt="n" aria-pressed="true">Plain prompt</button><button type="button" data-prompt="d" aria-pressed="false">Detailed prompt</button></div></div>
+        <div class="legend" id="smLegend"></div>
+        <div id="smChart"></div>
+        <details class="table-view"><summary>Show as a table</summary><div class="scroll"><table id="smTable"></table></div></details>
+        <div class="tooltip" id="smTip" role="status"></div>
+      </div></div><div class="oc"><div class="chart-card" id="chart-bands">
+        <h3>The same measurements under five conditions</h3>
+        <p class="sub">Average over all 69 settings. The number on the right is the share of points within 5%. Several panels mainly add missing points.</p>
+        <div class="legend" id="bandLegend"></div>
+        <div class="bands" id="bands"></div>
+      </div></div></div>
+</details>
+      <details class="deep" id="d-fmt"><summary><b>Did the model return the format we asked for?</b><span>Valid, wrong structure, unreadable or cut off</span></summary>
+<div class="oc"><div class="chart-card wide" id="chart-format">
+      <div class="ring-head">
+        <div>
+          <h3>Did the model return the format we asked for?</h3>
+          <p class="sub">Share of answers that match the JSON format. Answers with the wrong structure are still scored. Answers that cannot be read or were cut off score nothing.</p>
+        </div>
+        <div class="controls" style="flex-direction:column;align-items:flex-end">
+          <div class="seg" role="group" aria-label="Figure type"><button type="button" data-ds="single" aria-pressed="true">Single plots · 36</button><button type="button" data-ds="multi" aria-pressed="false">Several panels · 78 questions</button></div>
+          <div class="seg sub" role="group" aria-label="Multi-panel condition" hidden><button type="button" data-sub="multi" aria-pressed="true">All</button><button type="button" data-sub="cn" aria-pressed="false">No fault · plain</button><button type="button" data-sub="cd" aria-pressed="false">No fault · detailed</button><button type="button" data-sub="fn" aria-pressed="false">Fault · plain</button><button type="button" data-sub="fd" aria-pressed="false">Fault · detailed</button></div>
+        </div>
+      </div>
+      <div class="legend" id="fmtLegend"></div>
+      <div class="mean-row" id="fmtMean"></div>
+      <div class="fmt-wrap"><table class="fmt-table" id="fmtTable"></table></div>
+      <p class="fnote">Gemini 3.1 Pro and Qwen 3.8 Max have a thinking switch in place of effort levels. It is shown under high. Qwen 3.8 Max with a 48k thinking budget is under xhigh.</p>
+      <div class="tooltip" id="fmtTip" role="status"></div>
+    </div></div>
+</details>
+    </section>
+<section class="part" id="faults" aria-labelledby="faultT">
+      <div class="part-head"><h2 id="faultT">Finding a wrong unit is not the same as recovering the data.</h2><p>In 17 figures we printed one wrong unit on purpose.</p></div>
+      <div class="keys"><div><strong>67 → 58 → 41%</strong><p>of faults noticed, of right panels named, of points recovered, over all settings with the plain prompt</p></div><div><strong>12 → 49</strong><p>of 69 settings named the wrong <var>PF</var> label once three more panels added a second equation</p></div><div><strong>19 of 20</strong><p>scaling mistakes by the nine main models changed a panel that was labelled correctly</p></div></div>
+      <div class="two"><div class="oc"><div class="chart-card" id="chart-funnel">
+        <h3>From noticing a wrong unit to recovering the data</h3>
+        <p class="sub">69 settings and 17 figures. The detailed prompt says that one unit is wrong, so noticing it there is mostly following instructions.</p>
+        <div class="legend"><span><i style="background:var(--bar-n);border-radius:2px"></i>Plain prompt</span><span><i style="background:var(--bar-d);border-radius:2px"></i>Detailed prompt</span></div>
+        <div class="funnel" id="funnel"></div>
+      </div></div><div class="oc"><div class="chart-card" id="chart-faults">
+        <h3>Which wrong units are hardest to undo?</h3>
+        <p class="sub">Share of points recovered. Thick bar: plain prompt. Thin bar: detailed prompt.</p>
+        <table class="fault-table" id="faultTable"></table>
+      </div></div></div>
+      <div class="card">
+      <h3>All 17 faults: found, and then recovered?</h3>
+      <p class="sub">A ring means the model named the right panel. The filled part shows how many of that panel’s points it recovered. A grey dot without a ring means it recovered points but did not name the panel.</p>
+      <div class="ctl">
+        <span>Prompt <span class="seg" id="fpSeg" role="group" aria-label="Prompt"></span></span>
+        <span>Reasoning effort <span class="seg" id="feSeg" role="group" aria-label="Reasoning effort"></span></span>
+      </div>
+      <div class="scroll-x"><div id="faultPlot" style="min-width:680px"></div></div>
+      <p class="say" id="faultSay" aria-live="polite"></p>
+      <p class="note">Recovered points have the corrected value within 10%. The detailed prompt says that there is one fault and gives the equations. The plain prompt does not.</p>
+      <details class="tbl"><summary>Show as a table</summary><div class="scroll" id="faultTbl"></div></details>
+    </div>
+      <div class="oc"><div class="chart-card wide" id="fault-example">
+      <h3>One wrong label, four answers</h3>
+      <p class="sub" id="fxIntro"></p>
+      <div class="fx-grid">
+        <div class="fx-left">
+          <figure class="fx-fig"><div id="fxFig"></div><figcaption>Redrawn from the figure&#39;s true values, with the axis labels it printed. The planted fault is the <var>σ</var> axis label of panel (b), marked in red.</figcaption></figure>
+          <div class="fx-counts" id="fxCounts"></div>
+        </div>
+        <div class="fx-right">
+          <div class="controls"><div class="seg" role="group" aria-label="Answer" id="fxSeg"></div></div>
+          <ol class="fx-steps" id="fxSteps"></ol>
+          <div class="code-win fx-code">
+            <div class="code-bar"><div class="dots" aria-hidden="true"><i></i><i></i><i></i></div><span class="fname" id="fxName">answer</span></div>
+            <pre class="code" id="fxCode" tabindex="0" aria-label="The model's answer, trimmed"></pre>
+            <div class="code-legend"><span><i class="sw prop"></i>find: unit_verdict, presentation</span><span><i class="sw ver"></i>locate: localized_issue</span><span><i class="sw phys"></i>recover and check: verification</span></div>
+            <div class="code-legend" style="border-top:0;padding-top:6px"><span><i class="mk ok"></i>right call</span><span><i class="mk bad"></i>wrong call</span><span><i class="mk cue"></i>clue or caveat</span></div>
+            <div class="code-note">The model&#39;s own answer, trimmed for length (… marks cuts). Highlights mark the lines that decide the outcome. The scores come from our scoring script.</div>
+          </div>
+          <p class="fx-say" id="fxSay"></p>
+        </div>
+      </div>
+    </div></div>
+      <details class="deep" id="d-pc"><summary><b>What a more detailed prompt changes</b><span>The two prompts side by side, and the change for every setting</span></summary>
+<div class="oc"><div class="chart-card wide" id="prompt-compare">
+      <h3>What a more detailed prompt changes</h3>
+      <p class="sub">Every figure with several panels was asked twice. The plain prompt lets the model judge the units and work out its own checks. The detailed prompt gives the equations and, for the figures with a fault, says that one exists.</p>
+      <div class="pc-code">
+        <div class="code-win"><div class="code-bar"><div class="dots" aria-hidden="true"><i></i><i></i><i></i></div><span class="fname">plain prompt (excerpt)</span></div><pre class="code" id="pcN" tabindex="0"></pre></div>
+        <div class="code-win"><div class="code-bar"><div class="dots" aria-hidden="true"><i></i><i></i><i></i></div><span class="fname">detailed prompt for a figure with a fault (excerpt)</span></div><pre class="code" id="pcD" tabindex="0"></pre></div>
+      </div>
+      <div class="legend" style="margin-top:10px"><span><i style="background:var(--ctp-yellow);border-radius:2px"></i>find: is a fault expected?</span><span><i style="background:var(--ctp-pink);border-radius:2px"></i>locate: how many issues to name</span><span><i style="background:var(--ctp-mauve);border-radius:2px"></i>check: who supplies the equations</span></div>
+      <p class="fnote">Colours mark the lines that tell the model what to expect and which equations to check.</p>
+      <div class="sr-block">
+        <h4><b>A</b>What changes when the prompt says a fault exists</h4>
+        <div class="controls"><div class="seg" role="group" aria-label="Prompt" id="pcSeg"><button type="button" data-pc="n" aria-pressed="true">Plain</button><button type="button" data-pc="d" aria-pressed="false">Detailed</button><button type="button" data-pc="c" aria-pressed="false">Change</button></div></div>
+        <div class="sr-two">
+          <div><h5 id="blameTitle">Which panel was blamed (% of answers)</h5><div class="blame-wrap"><table class="blame" id="blame"></table></div><p class="fnote">All 69 settings. No panel: the answer did not report a fault or did not name one panel. No answer: it was cut off or could not be read. Rows: property carrying the planted fault (number of figures). Outlined: the correct panel. <var>σ</var> and <var>ρ</var> share one column.</p></div>
+          <div><h5 id="locTitle">Each setting: panel found and points recovered</h5><div class="sr-svg" id="locPlot"></div></div>
+        </div>
+      </div>
+      <div class="sr-block">
+        <h4><b>B</b>Does the detailed prompt raise the scores?</h4>
+        <p class="sub">Detailed minus plain, in percentage points. One dot per setting. The diamond is the median.</p>
+        <div class="sr-svg" id="pairPlot"></div>
+      </div>
+      <div class="tooltip" id="pcTip" role="status"></div>
+    </div></div>
+</details>
+    </section>
+<section class="part" id="repeat" aria-labelledby="repT">
+      <div class="part-head"><h2 id="repT">Getting the same answer twice does not make it right.</h2><p>The same 564 points appear in 16 to 46 questions, with other layouts, units or prompts. That shows whether a model reads a point the same way each time.</p></div>
+      <div class="card">
+      <h3>A model can give the same wrong answer every time</h3>
+      <p class="sub">Each measured point appears in 16 to 46 questions. This shows what happened to those repeated readings, at high effort.</p>
+      <div class="ctl"><label>Property <select id="robSel"></select></label></div>
+      <div class="legend"><span><i class="sq" style="background:var(--rep)"></i>Repeated and right</span><span><i class="sq" style="background:var(--repbad)"></i>Repeated but wrong</span><span><i class="sq" style="background:var(--vary)"></i>Changes between figures</span><span><i class="sq" style="background:var(--gone)"></i>Not returned or not matched</span></div>
+      <div id="robPlot" style="margin-top:10px"></div>
+      <p class="say" id="robSay" aria-live="polite"></p>
+      <p class="note">Repeated means within 5 K and a factor of 1.10 of the model’s own usual reading. Right means within 5 K and 10% of the measurement.</p>
+      <details class="tbl"><summary>Show as a table</summary><div class="scroll" id="robTbl"></div></details>
+    </div>
+      <div class="card">
+        <h3>More effort makes the readings steadier for most models</h3>
+        <p class="sub">Share of all repeated readings that were returned and agree with the model’s own usual reading.</p>
+        <div id="effPlot" style="margin-top:12px"></div>
+        <div class="legend"><span class="efl"></span></div>
+        <p class="note">Usual means the model’s own median: within 5 K and a factor of 1.10. This does not say that the reading is right.</p>
+        <details class="tbl"><summary>Show as a table</summary><div class="scroll" id="effTbl"></div></details>
+      </div>
+      <details class="deep" id="d-rob"><summary><b>Is it the temperature or the value that moves?</b><span>Six properties, by model and effort level</span></summary>
+<div class="card" id="mvCard">
+        <h3>It depends on the property</h3>
+        <p class="sub">The same measurements come back in many figures. Here a reading counts as moved when it is more than 5 K, or more than 10% in value, away from the model’s own usual reading of that point.</p>
+        <div class="ctl"><span>Compare <span class="seg" role="group" aria-label="Compare" id="mvV"></span></span><label id="mvML">Model <select id="mvM"></select></label><label id="mvPL">Property <select id="mvP"></select></label><span>Effort <span class="seg" role="group" aria-label="Effort" id="mvE"></span></span></div>
+        <div class="legend" id="mvKey"></div>
+        <div id="mvPlot" style="margin-top:12px"></div>
+        <p class="say" id="mvSay" aria-live="polite"></p>
+        <p class="note">Shares are out of the readings that could be matched to a measurement. The usual reading is the median over the 56 figures without a fault, and it can itself be wrong. A setting is left out when fewer than half of its points came back at least three times.</p>
+        <details class="tbl"><summary>Show as a table</summary><div class="scroll" id="mvTbl"></div></details>
+      </div>
+</details>
+    </section>
+<nav class="blog-more" aria-label="More in this series"><a class="blog-next" href="../../figures-to-data/building-a-materials-database-with-mllms/"><span>Previous</span><b>Building a materials database with MLLMs</b></a><a class="blog-next" href="../../figures-to-data/reasoning-traces/"><span>Next</span><b>Reasoning traces from three models</b></a><a class="blog-all" href="../../figures-to-data/">Overview of database construction with MLLMs</a></nav>
+</div>
+    </main>
+    <footer class="blog-footer"><div class="blog-shell"><span>Heyang Chen</span><span><a href="../../blog/">Blog</a><a href="../../#about">About</a><a href="../../#contact">Contact</a></span></div></footer>
+    <div class="tip" id="tip" role="status"></div>
+    <script src="../../assets/language.js?v=20270101covers1"></script>
+    <script src="../../assets/bench.js?v=20270101covers1"></script>
+    <script src="../../assets/cation.js?v=20270101covers1"></script>
+    <script src="../../assets/te-illustrations.js?v=20270101covers1"></script>
+  </body>
+</html>

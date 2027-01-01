@@ -8,12 +8,35 @@
     "te-seebeck", "te-peltier", "te-seebeck-mobile", "te-peltier-mobile"
   ]);
   const images = [];
+  const drawings = [];
   for (const el of document.querySelectorAll('img[src*="assets/flat/"], source[srcset*="assets/flat/"]')) {
     const attr = el.matches("source") ? "srcset" : "src";
     const src = el.getAttribute(attr);
     const name = src.split("/").pop().replace(/\.svg$/, "");
-    if (animated.has(name)) images.push({ el, attr, src });
+    drawings.push({ el, attr });
+    if (animated.has(name)) images.push({ el, attr });
   }
+
+  // Safari draws an embedded SVG in the system theme, whatever the page shows. When the two
+  // differ, load the copy of each drawing that has the page's theme fixed (see build.py).
+  const system = matchMedia("(prefers-color-scheme: dark)");
+  const root = document.documentElement;
+  const report = document.querySelector(".blog-bench"); // report articles keep the theme on <html>
+  function matchTheme() {
+    const dark = !report ? document.body.classList.contains("te-dark")
+      : root.dataset.theme ? root.dataset.theme === "dark" : system.matches;
+    const folder = dark === system.matches ? "" : dark ? "dark/" : "light/";
+    for (const { el, attr } of drawings) {
+      const now = el.getAttribute(attr);
+      const next = now.replace(/assets\/flat\/(?:light\/|dark\/)?/, "assets/flat/" + folder);
+      if (next !== now) el.setAttribute(attr, next);
+    }
+  }
+  const themes = new MutationObserver(matchTheme);
+  themes.observe(document.body, { attributes: true, attributeFilter: ["class"] });
+  themes.observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+  system.addEventListener("change", matchTheme);
+  matchTheme();
   if (!images.length) return;
 
   const first = images[0].el;
@@ -48,9 +71,10 @@
 
   function render() {
     const view = paused ? (mode === "generation" ? "still-gen" : "still") : mode;
-    for (const { el, attr, src } of images) {
-      const next = view ? src + "#" + view : src;
-      if (el.getAttribute(attr) !== next) el.setAttribute(attr, next);
+    for (const { el, attr } of images) {
+      const now = el.getAttribute(attr);
+      const next = now.split("#")[0] + (view ? "#" + view : "");
+      if (next !== now) el.setAttribute(attr, next);
     }
     for (const [id, button] of options) {
       button.setAttribute("aria-pressed", String(id === mode));

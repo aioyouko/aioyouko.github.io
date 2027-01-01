@@ -18,7 +18,7 @@ SRC = pathlib.Path(__file__).resolve().parent
 REPO = SRC.parent
 PREVIEW = "--out" in sys.argv
 OUT = pathlib.Path(sys.argv[sys.argv.index("--out") + 1]) if PREVIEW else REPO
-V = "20270101covers1"  # shared CSS and JS
+V = "20270101covers2"  # shared CSS and JS
 ASSET_V = {"reading-article": V + "-axis1"}  # version article-only assets independently
 
 report = (REPO / "extractbench/index.html").read_text()
@@ -580,11 +580,23 @@ def bench_assets():
     write("assets/bench-zh.js", chinese_bench(js))
 
 
+def drawing_themes():
+    """Write a light and a dark copy of each drawing, for pages whose theme differs from the system's."""
+    for kind in ("covers", "diagrams", "studies"):
+        for f in sorted((REPO / "assets/flat" / kind).glob("*.svg")):
+            svg = f.read_text()
+            for theme, palette in (("light", ""), ("dark", r"\1")):
+                fixed, n = re.subn(r"@media \(prefers-color-scheme:dark\)\{(:root\{[^{}]*\})\}", palette, svg)
+                assert n == 1, f
+                write(f"assets/flat/{theme}/{kind}/{f.name}", fixed)
+
+
 if PREVIEW:
     OUT.mkdir(parents=True, exist_ok=True)
     shutil.copytree(REPO / "assets", OUT / "assets", dirs_exist_ok=True)
     shutil.copy(REPO / "favicon.ico", OUT)
 bench_assets()
+drawing_themes()
 for LANG in ("en", "zh-CN"):
     ZH = LANG == "zh-CN"
     PREFIX = tr("", "zh/")

@@ -1,0 +1,115 @@
+<svg id="still" xmlns="http://www.w3.org/2000/svg" width="460" height="255" viewBox="0 0 460 255" role="img" aria-labelledby="seebeck-title seebeck-desc">
+  <title id="seebeck-title">Seebeck power generation</title>
+  <desc id="seebeck-desc">Heat enters the hot bottom plate and leaves through the cold top plate. The temperature difference drives current through the load from the n-type leg to the p-type leg. Holes rise through the red p-type leg and electrons rise through the blue n-type leg.</desc>
+  <style>
+    :root{--paper:#F1F5F8;--ink:#203951;--muted:#536C82;--blue:#477DBD;--red:#DC655D;--teal:#18847E;--gold:#EDAE4B;--pale:#CEE0F3;--soft:#BDE5D9;--pink:#F7D5D0;--white:#FFFFFF;--navy:#1B3551;--hot:#AD433D;--cold:#2B5E9F;--deep:#086862}
+    :root{--paper:#1E273D;--ink:#DFE9FB;--muted:#A9BBD7;--blue:#8AB8F3;--red:#F58C88;--teal:#74CFBF;--gold:#F5C67B;--pale:#31496D;--soft:#244D50;--pink:#623A4C;--white:#FFFFFF;--navy:#192C46;--hot:#FFAAA4;--cold:#A9D2FF;--deep:#8BE3CF}
+  </style>
+  <style>
+    @keyframes heat-in {
+      0%   { transform: translateY(-8px); opacity: .35 }
+      60%  { opacity: 1 }
+      100% { transform: translateY(5px); opacity: .35 }
+    }
+    @keyframes heat-out {
+      0%   { transform: translateY(-5px); opacity: .35 }
+      40%  { opacity: 1 }
+      100% { transform: translateY(10px); opacity: .35 }
+    }
+    @keyframes drift {
+      0%   { transform: translateY(-2px); opacity: .55 }
+      14%, 83% { opacity: 1 }
+      100% { transform: translateY(13px); opacity: .55 }
+    }
+    @keyframes current { to { stroke-dashoffset: 36 } }
+    @keyframes glow {
+      0%, 100% { opacity: .28 }
+      50% { opacity: 1 }
+    }
+    .flow { opacity: 0 }
+    @media (prefers-reduced-motion: no-preference) {
+      .incoming { animation: heat-in 1.8s linear -.85s infinite }
+      .charge { animation: drift 1.8s linear -.3s infinite }
+      .outgoing { animation: heat-out 1.8s linear -1.5s infinite }
+      .flow { opacity: 1; animation: current 1s linear infinite }
+      .rays { animation: glow 1.8s ease-in-out infinite }
+    }
+    /* Fragment fallback for image hosts that do not forward motion preferences. */
+    :root:target * { animation: none !important }
+    :root:target .flow { opacity: 0 }
+  </style>
+  <defs>
+    <pattern id="seebeck-hatch" width="8" height="8" patternUnits="userSpaceOnUse">
+      <path d="M-2 2L2-2M0 8L8 0M6 10L10 6" stroke="var(--paper)" stroke-width="1.3" stroke-opacity=".38"/>
+    </pattern>
+  </defs>
+  <rect width="460" height="255" fill="var(--paper)"/>
+  <g transform="translate(230 10)" fill="var(--ink)" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="18">
+    <g transform="translate(0 28)">
+      <rect x="-90" width="180" height="16" fill="var(--blue)"/>
+      <rect x="-90" width="180" height="16" fill="url(#seebeck-hatch)"/>
+      <g transform="translate(0 -5) scale(1 -1)" fill="var(--blue)">
+        <path class="outgoing" d="M-51 0h6v12h6l-9 11-9-11h6ZM-3 0h6v12h6l-9 11-9-11h6ZM45 0h6v12h6l-9 11-9-11h6Z"/>
+      </g>
+      <text x="-163" y="3" font-weight="700">Cold side</text>
+      <text x="-163" y="26" fill="var(--cold)"><tspan font-size="22" font-style="italic" font-weight="700">T</tspan><tspan font-size="14" font-weight="700" dy="4">c</tspan></text>
+      <text x="163" y="3" fill="var(--cold)"><tspan font-size="22" font-style="italic" font-weight="700">Q</tspan><tspan font-size="14" font-weight="700" dy="4">c</tspan></text>
+      <text x="163" y="26">rejected</text>
+    </g>
+    <g transform="translate(0 142)">
+      <rect x="-90" width="180" height="16" fill="var(--red)"/>
+      <rect x="-90" width="180" height="16" fill="url(#seebeck-hatch)"/>
+      <g transform="translate(0 44) scale(1 -1)" fill="var(--red)">
+        <path class="incoming" d="M-51 0h6v12h6l-9 11-9-11h6ZM-3 0h6v12h6l-9 11-9-11h6ZM45 0h6v12h6l-9 11-9-11h6Z"/>
+      </g>
+      <text x="-163" y="3" font-weight="700">Hot side</text>
+      <text x="-163" y="26" fill="var(--hot)"><tspan font-size="22" font-style="italic" font-weight="700">T</tspan><tspan font-size="14" font-weight="700" dy="4">h</tspan></text>
+      <text x="163" y="3" fill="var(--hot)"><tspan font-size="22" font-style="italic" font-weight="700">Q</tspan><tspan font-size="14" font-weight="700" dy="4">h</tspan></text>
+      <text x="163" y="26">supplied</text>
+    </g>
+
+    <!-- The upper contact joins the legs. The two lower contacts are separate. -->
+    <path fill="var(--gold)" d="M-70 44H70v8H-70ZM-105 134H-26v8H-105ZM26 134H105v8H26Z"/>
+    <rect x="-67" y="52" width="38" height="82" fill="var(--red)"/>
+    <rect x="29" y="52" width="38" height="82" fill="var(--blue)"/>
+    <g fill="var(--paper)" font-size="23" font-weight="700">
+      <text x="-48" y="126">p</text>
+      <text x="48" y="126">n</text>
+    </g>
+
+    <!-- Holes and electrons move up. Conventional current is opposite to electron motion. -->
+    <g transform="translate(-48 95) scale(1 -1)" fill="#fff">
+      <g class="charge">
+        <circle r="10.5"/>
+        <path d="M-5.8 0H5.8M0-5.8V5.8" stroke="#9E3735" stroke-width="2.8"/>
+      </g>
+      <path d="M-7.5 26L0 33.5L7.5 26" fill="none" stroke="#fff" stroke-width="3.6"/>
+    </g>
+    <g transform="translate(48 95) scale(1 -1)" fill="#fff">
+      <g class="charge">
+        <circle r="10.5"/>
+        <path d="M-5.8 0H5.8" stroke="#204F8B" stroke-width="2.8"/>
+      </g>
+      <path d="M-7.5 26L0 33.5L7.5 26" fill="none" stroke="#fff" stroke-width="3.6"/>
+    </g>
+    <g font-weight="700">
+      <text x="-163" y="101" fill="var(--hot)">Holes</text>
+      <text x="163" y="101" fill="var(--cold)">Electrons</text>
+    </g>
+    <path d="M-130 95H-71" stroke="var(--red)" stroke-width="1.8"/>
+    <path d="M116 95H71" stroke="var(--blue)" stroke-width="1.8"/>
+
+    <!-- Conventional current in the external circuit. -->
+    <path d="M-105 138V216H105V138" fill="none" stroke="var(--ink)" stroke-width="4"/>
+    <path class="flow" d="M-105 138V216H105V138" fill="none" stroke="var(--gold)" stroke-width="2.4" stroke-dasharray="8 28"/>
+    <path d="M105 192l-7 -14h14Z"/>
+    <text x="121" y="193" font-size="22" font-style="italic" font-weight="700">I</text>
+    <rect x="-50" y="199" width="100" height="34" fill="var(--navy)"/>
+    <g transform="translate(-26 215)">
+      <path class="rays" d="M0 -9V-13M-7 -7L-10 -10M7 -7L10 -10M-9 0H-13M9 0H13M-7 7L-10 10M7 7L10 10" stroke="var(--gold)" stroke-width="2"/>
+      <path fill="var(--gold)" d="M-3.5 8V6a7 7 0 1 1 7 0V8Z"/>
+      <path d="M-3 11H3" stroke="var(--paper)" stroke-width="2.5"/>
+    </g>
+    <text x="15" y="222" fill="#ffffff" font-weight="700">Load</text>
+  </g>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="115" viewBox="0 0 280 115" role="img" aria-labelledby="skin-device-title skin-device-desc">
+  <title id="skin-device-title">A wearable sensor that conforms to skin</title>
+  <desc id="skin-device-desc">A flexible patch follows the curved surface of the skin. A pair of contacts connects to a central sensor through flexible traces.</desc>
+  <style>
+    :root{--paper:#F1F5F8;--ink:#203951;--muted:#536C82;--blue:#477DBD;--red:#DC655D;--teal:#18847E;--gold:#EDAE4B;--pale:#CEE0F3;--soft:#BDE5D9;--pink:#F7D5D0;--white:#FFFFFF;--navy:#1B3551;--hot:#AD433D;--cold:#2B5E9F;--deep:#086862}
+    
+  </style>
+  <rect width="280" height="115" fill="var(--paper)"/>
+  <g stroke-linejoin="round">
+    <path d="M15 73C57 73 78 45 138 45S219 73 265 73V104C219 104 198 76 138 76S57 104 15 104Z" fill="var(--pink)"/>
+    <g fill="none" stroke="var(--red)">
+      <path d="M15 74C57 74 78 46 138 46S219 74 265 74" stroke-width="5"/>
+      <path d="M16 86C57 86 78 58 138 58S219 86 264 86M21 96C60 96 80 68 138 68S217 96 259 96" stroke-width="3" stroke-dasharray=".2 9" stroke-linecap="round" opacity=".6"/>
+    </g>
+    <!-- The conductive traces follow the same contour as the patch. -->
+    <path d="M50 68C57 51 90 39 138 39S219 51 230 68" stroke="var(--teal)" stroke-width="5" fill="none"/>
+    <path d="M48 55C80 45 101 34 138 34S199 45 232 55" stroke="var(--teal)" stroke-width="24" stroke-linecap="round" fill="none"/>
+    <path d="M48 55C80 45 101 34 138 34S199 45 232 55" stroke="var(--soft)" stroke-width="20" stroke-linecap="round" fill="none"/>
+    <path d="M48 55C80 45 101 34 138 34S199 45 232 55" stroke="var(--ink)" stroke-width="2.8" fill="none"/>
+    <g stroke="var(--ink)" stroke-width="1.6" fill="var(--gold)">
+      <circle cx="50" cy="54.5" r="7.5"/>
+      <circle cx="230" cy="54.5" r="7.5"/>
+    </g>
+    <rect x="104" y="9" width="72" height="34" rx="7" fill="var(--ink)"/>
+    <path d="M113 27H124L129 22L135 35L142 16L148 27H155L158 24L161 27H167" stroke="var(--paper)" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+  </g>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" width="160" height="120" role="img" aria-labelledby="led-title led-desc">
+  <title id="led-title">A flexible generator lights an LED</title>
+  <desc id="led-desc">A curved array of thin thermoelectric blades follows the wrist. Wires from opposite ends of the array connect to the two leads of a glowing LED.</desc>
+  <style>
+    :root{--paper:#F1F5F8;--ink:#203951;--muted:#536C82;--blue:#477DBD;--red:#DC655D;--teal:#18847E;--gold:#EDAE4B;--pale:#CEE0F3;--soft:#BDE5D9;--pink:#F7D5D0;--white:#FFFFFF;--navy:#1B3551;--hot:#AD433D;--cold:#2B5E9F;--deep:#086862}
+    
+  </style>
+  <rect width="100%" height="100%" fill="var(--paper)"/>
+  <path d="M12 80V96Q12 108 24 108H128Q141 108 141 95V45M105 80H117Q128 80 128 68V45" fill="none" stroke="var(--ink)" stroke-width="3.5"/>
+  <path d="M18 94C20 36 97 36 99 94Z" fill="var(--soft)"/>
+  <path d="M16 84A43.4 43.4 0 0 1 102 84" stroke="var(--ink)" stroke-width="26" fill="none"/>
+  <path d="M16 84A43.4 43.4 0 0 1 102 84" stroke="var(--teal)" stroke-width="18" stroke-dasharray="4 3.1" fill="none"/>
+  <path d="M27 87A32.4 32.4 0 0 1 91 87" stroke="var(--red)" stroke-width="4" fill="none"/>
+  <path d="M44 93C50 86 38 82 44 75M58 93C64 86 52 82 58 75M72 93C78 86 66 82 72 75" stroke="var(--red)" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+  <g transform="translate(134 32)">
+    <path d="M-12 13V0A12 12 0 1 1 12 0V13Z" fill="var(--gold)"/>
+    <path d="M-5 11V4L-9 0M5 11V4L1 0" fill="none" stroke="var(--red)" stroke-width="3"/>
+    <rect x="-16" y="10" width="32" height="6" rx="2" fill="var(--red)"/>
+    <path d="M0 -18V-27M-12 -14L-19 -21M12 -14L19 -21M-18 -1H-27M17 -1H24" stroke="var(--gold)" stroke-width="3.5"/>
+  </g>
+</svg>

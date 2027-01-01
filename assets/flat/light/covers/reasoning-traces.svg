@@ -1,0 +1,26 @@
+<svg id="still" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="title desc">
+  <title id="title">Replay of a reading</title>
+  <desc id="desc">A video player replays a model reading a curve. Three thought bubbles rise from the traced points.</desc>
+  <style>
+    :root{--paper:#F1F5F8;--ink:#203951;--muted:#536C82;--blue:#477DBD;--red:#DC655D;--teal:#18847E;--gold:#EDAE4B;--pale:#CEE0F3;--soft:#BDE5D9;--pink:#F7D5D0;--white:#FFFFFF;--navy:#1B3551;--sheet:#FFFFFF;--line:#B9CADA;--deep:#17525B;--frame:#1B3551}
+    
+  </style>
+  <rect width="640" height="360" fill="var(--paper)"/>
+  <rect x="70" y="54" width="500" height="262" rx="18" fill="var(--frame)" stroke="var(--line)" stroke-width="2"/>
+  <rect x="90" y="74" width="460" height="176" rx="8" fill="var(--sheet)" />
+  <path d="M118 94V228H528" fill="none" stroke="var(--ink)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M140 206C150.0 203.3 179.7 199.3 200 190C220.3 180.7 240.3 152.3 262 150C283.7 147.7 307.0 179.7 330 176C353.0 172.3 370.3 139.7 400 128C429.7 116.3 490.0 109.7 508 106" fill="none" stroke="var(--line)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 12"/>
+  <path d="M140 206C150.0 203.3 179.7 199.3 200 190C220.3 180.7 240.3 152.3 262 150C283.7 147.7 318.7 171.7 330 176" fill="none" stroke="var(--teal)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /><circle cx="140" cy="206" r="9" fill="var(--teal)" stroke="var(--sheet)" stroke-width="2.5"/><circle cx="200" cy="190" r="9" fill="var(--teal)" stroke="var(--sheet)" stroke-width="2.5"/><circle cx="262" cy="150" r="9" fill="var(--teal)" stroke="var(--sheet)" stroke-width="2.5"/><circle cx="330" cy="176" r="9" fill="var(--teal)" stroke="var(--sheet)" stroke-width="2.5"/>
+  <circle cx="262" cy="124" r="5" fill="var(--gold)" />
+  <circle cx="272" cy="108" r="8" fill="var(--gold)" />
+  <rect x="252" y="28" width="164" height="68" rx="34" fill="var(--gold)" />
+  <circle cx="302" cy="62" r="8.5" fill="#203951" />
+  <circle cx="334" cy="62" r="8.5" fill="#203951" />
+  <circle cx="366" cy="62" r="8.5" fill="#203951" />
+  <path d="M104 270L104 302L130 286Z" fill="var(--white)" />
+  <path d="M156 286H540" fill="none" stroke="var(--muted)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M156 286H344" fill="none" stroke="var(--red)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="344" cy="286" r="13" fill="var(--white)" />
+  <circle cx="200" cy="286" r="5" fill="var(--gold)" />
+  <circle cx="262" cy="286" r="5" fill="var(--gold)" />
+</svg>

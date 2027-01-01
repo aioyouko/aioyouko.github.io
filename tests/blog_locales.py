@@ -40,6 +40,12 @@ def check(root):
         for case in data["tr"]:
             image = root / "assets/bench" / (case["image"] + ".png")
             assert image.is_file(), (case["id"], image)
+    # te-illustrations.js picks these copies when the page and system themes differ.
+    for drawing in (root / "assets/flat").glob("[cds]*/*.svg"):
+        if drawing.parent.name in ("covers", "diagrams", "studies"):
+            for theme in ("light", "dark"):
+                copy = root / "assets/flat" / theme / drawing.parent.name / drawing.name
+                assert "prefers-color-scheme" not in copy.read_text(), copy
     pages = {f: Page(f) for f in root.rglob("index.html") if "assets" not in f.relative_to(root).parts}
     series = json.loads((REPO / "site-source/site.json").read_text())["series"]
     routes = ["", "blog/"]

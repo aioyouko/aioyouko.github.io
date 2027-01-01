@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" width="160" height="120" role="img" aria-labelledby="watch-title watch-desc">
+  <title id="watch-title">Body heat powers a watch</title>
+  <desc id="watch-desc">Narrow thermoelectric blades line both sides of a watch strap. Upward arrows show heat entering the array from the wrist. The dial represents the powered watch.</desc>
+  <style>
+    :root{--paper:#F1F5F8;--ink:#203951;--muted:#536C82;--blue:#477DBD;--red:#DC655D;--teal:#18847E;--gold:#EDAE4B;--pale:#CEE0F3;--soft:#BDE5D9;--pink:#F7D5D0;--white:#FFFFFF;--navy:#1B3551;--hot:#AD433D;--cold:#2B5E9F;--deep:#086862}
+    :root{--paper:#1E273D;--ink:#DFE9FB;--muted:#A9BBD7;--blue:#8AB8F3;--red:#F58C88;--teal:#74CFBF;--gold:#F5C67B;--pale:#31496D;--soft:#244D50;--pink:#623A4C;--white:#FFFFFF;--navy:#192C46;--hot:#FFAAA4;--cold:#A9D2FF;--deep:#8BE3CF}
+  </style>
+  <rect width="100%" height="100%" fill="var(--paper)"/>
+  <rect x="6" y="36" width="148" height="48" rx="6" fill="var(--ink)"/>
+  <path d="M10 60H150" stroke="var(--blue)" stroke-width="36" stroke-dasharray="5 4"/>
+  <path d="M15 60H145" stroke="var(--teal)" stroke-width="36" stroke-dasharray="2.5 6.5"/>
+  <rect x="110" y="45" width="10" height="16" rx="3" fill="var(--red)"/>
+  <rect x="45" y="14" width="70" height="92" rx="17" fill="var(--ink)"/>
+  <circle cx="80" cy="56" r="28" fill="var(--paper)"/>
+  <path d="M80 31V37M80 75V81M55 56H61M99 56H105" stroke="var(--blue)" stroke-width="3.5"/>
+  <path d="M69 47L80 56L94 43" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <circle cx="80" cy="56" r="4" fill="var(--red)"/>
+  <rect x="69" y="91" width="22" height="5" rx="2.5" fill="var(--gold)"/>
+  <path d="M25 110V91L18 98M25 91L32 98M135 110V91L128 98M135 91L142 98" fill="none" stroke="var(--red)" stroke-width="3.5" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-labelledby="title desc">
+  <title id="title">Compression and resistance to cracking</title>
+  <desc id="desc">For Ag₂Se₀.₉Te₀.₁ the compression strain is 26.7 ± 4.5%, the compression strength is 279 ± 49 MPa, and independently measured fracture toughness is 4.5 ± 0.6 MPa m¹ᐟ².</desc>
+  <style>
+    :root{--paper:#F1F5F8;--ink:#203951;--muted:#536C82;--blue:#477DBD;--red:#DC655D;--teal:#18847E;--gold:#EDAE4B;--pale:#CEE0F3;--soft:#BDE5D9;--pink:#F7D5D0;--white:#FFFFFF;--navy:#1B3551;--hot:#AD433D;--cold:#2B5E9F;--deep:#086862}
+    
+  </style>
+  <rect width="100%" height="100%" fill="var(--paper)"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="20" font-weight="550" fill="var(--ink)">
+    <rect x="45" y="88" width="190" height="19" rx="3" fill="var(--ink)"/><rect x="45" y="237" width="190" height="19" rx="3" fill="var(--ink)"/>
+    <path d="M81 107Q53 172 81 237H199Q227 172 199 107Z" stroke="var(--blue)" stroke-linejoin="round" stroke-linecap="round" stroke-width="1" stroke-dasharray="none" fill="var(--blue)"/>
+    <path d="M85 78V267M195 78V267" stroke="var(--pale)" stroke-linejoin="round" stroke-linecap="round" stroke-width="3" stroke-dasharray="5 7" fill="none"/>
+    <g transform="translate(140 76) rotate(90)"><path d="M-45 0H0M-12 -11L0 0L-12 11" stroke="var(--red)" stroke-linejoin="round" stroke-linecap="round" stroke-width="5" stroke-dasharray="none" fill="none"/></g><g transform="translate(140 269) rotate(-90)"><path d="M-45 0H0M-12 -11L0 0L-12 11" stroke="var(--red)" stroke-linejoin="round" stroke-linecap="round" stroke-width="5" stroke-dasharray="none" fill="none"/></g>
+    <text x="282" y="60" font-size="21" font-weight="550" fill="var(--muted)" text-anchor="start">Compressive strain</text><text x="282" y="101" font-size="30" font-weight="680" fill="var(--ink)" text-anchor="start">26.7 ± 4.5%</text><text x="282" y="163" font-size="21" font-weight="550" fill="var(--muted)" text-anchor="start">Compressive strength</text><text x="282" y="204" font-size="30" font-weight="680" fill="var(--ink)" text-anchor="start">279 ± 49 MPa</text><path d="M282 228H590" fill="none" stroke="var(--pale)" stroke-width="2"/>
+    <text x="282" y="266" font-size="21" font-weight="550" fill="var(--muted)" text-anchor="start">Fracture toughness</text><text x="282" y="307" font-size="30" font-weight="680" fill="var(--deep)" text-anchor="start">4.5 ± 0.6 MPa m¹ᐟ²</text>
+
+  </g>
+</svg>

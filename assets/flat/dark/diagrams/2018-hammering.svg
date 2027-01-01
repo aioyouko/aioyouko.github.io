@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" width="160" height="120" role="img" aria-labelledby="hammer-title hammer-desc">
+  <title id="hammer-title">Hammering silver sulfide at room temperature</title>
+  <desc id="hammer-desc">Side views show a tall specimen on the left and a broad flattened disk under the hammer on the right. The arrow marks the direction of compression.</desc>
+  <style>
+    :root{--paper:#F1F5F8;--ink:#203951;--muted:#536C82;--blue:#477DBD;--red:#DC655D;--teal:#18847E;--gold:#EDAE4B;--pale:#CEE0F3;--soft:#BDE5D9;--pink:#F7D5D0;--white:#FFFFFF;--navy:#1B3551;--hot:#AD433D;--cold:#2B5E9F;--deep:#086862}
+    :root{--paper:#1E273D;--ink:#DFE9FB;--muted:#A9BBD7;--blue:#8AB8F3;--red:#F58C88;--teal:#74CFBF;--gold:#F5C67B;--pale:#31496D;--soft:#244D50;--pink:#623A4C;--white:#FFFFFF;--navy:#192C46;--hot:#FFAAA4;--cold:#A9D2FF;--deep:#8BE3CF}
+  </style>
+  <rect width="100%" height="100%" fill="var(--paper)"/>
+  <path d="M8 102H151" fill="none" stroke="var(--ink)" stroke-width="4"/>
+  <rect x="13" y="47" width="33" height="51" rx="4" fill="var(--blue)"/>
+  <path d="M19 54H40M19 60H40M19 66H40" stroke="var(--pale)" stroke-width="2.5"/>
+  <rect x="80" y="81" width="68" height="17" rx="7" fill="var(--blue)"/>
+  <path d="M89 87H139" stroke="var(--pale)" stroke-width="2.5"/>
+  <path d="M54 80H72M65 73L72 80L65 87" stroke="var(--ink)" stroke-width="3.5" stroke-linejoin="round" fill="none"/>
+  <g transform="rotate(12 114 32)">
+    <rect x="17" y="25" width="96" height="14" rx="6" fill="var(--red)"/>
+    <path d="M27 25V39M34 25V39M41 25V39" stroke="var(--gold)" stroke-width="3"/>
+    <path d="M95 10H133V20L129 25V40L135 45V53H93V45L99 40V25L95 20Z" fill="var(--ink)"/>
+    <path d="M93 48H135V54H93Z" fill="var(--gold)"/>
+    <circle cx="114" cy="32" r="5" fill="var(--paper)"/>
+  </g>
+  <path d="M110 59V74M103 67L110 74L117 67M88 65L94 73M132 65L126 73" fill="none" stroke="var(--red)" stroke-width="3.5" stroke-linejoin="round"/>
+</svg>

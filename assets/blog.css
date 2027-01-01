@@ -213,7 +213,8 @@ p.blog-dek.blog-dek { line-height: 1.36; }
   .blog-meta { white-space: normal; text-wrap: balance; }
 }
 
-/* The embedded illustrations read color-scheme from their host image. */
+/* The embedded illustrations read color-scheme from their host image. Safari ignores it, so
+   te-illustrations.js loads a light or dark copy when the page and system themes differ. */
 body { --drawing-paper: #f1f5f8; }
 body.te-dark { --drawing-paper: #1e273d; }
 img[src*="assets/flat/"] { color-scheme: light; background-color: var(--drawing-paper); }

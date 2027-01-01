@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-labelledby="title desc">
+  <title id="title">Six-leg in-plane generator</title>
+  <desc id="desc">Six foil legs connected thermally in parallel and electrically in series span a temperature difference of 30 K. The device with 50 μm foils delivered a maximum power of 12.8 μW.</desc>
+  <style>
+    :root{--paper:#F1F5F8;--ink:#203951;--muted:#536C82;--blue:#477DBD;--red:#DC655D;--teal:#18847E;--gold:#EDAE4B;--pale:#CEE0F3;--soft:#BDE5D9;--pink:#F7D5D0;--white:#FFFFFF;--navy:#1B3551;--hot:#AD433D;--cold:#2B5E9F;--deep:#086862}
+    :root{--paper:#1E273D;--ink:#DFE9FB;--muted:#A9BBD7;--blue:#8AB8F3;--red:#F58C88;--teal:#74CFBF;--gold:#F5C67B;--pale:#31496D;--soft:#244D50;--pink:#623A4C;--white:#FFFFFF;--navy:#192C46;--hot:#FFAAA4;--cold:#A9D2FF;--deep:#8BE3CF}
+  </style>
+  <rect width="100%" height="100%" fill="var(--paper)"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="20" font-weight="550" fill="var(--ink)">
+    <text x="181" y="42" font-size="23" font-weight="680" fill="var(--ink)" text-anchor="middle">ΔT = 30 K</text>
+    <rect x="40" y="67" width="283" height="38" rx="5" fill="var(--pink)"/><rect x="40" y="240" width="283" height="38" rx="5" fill="var(--pale)"/>
+    <text x="181" y="94" font-size="21" font-weight="550" fill="var(--hot)" text-anchor="middle">Hot side</text><text x="181" y="266" font-size="21" font-weight="550" fill="var(--cold)" text-anchor="middle">Cold side</text>
+    <path d="M80 114L103 233 M125 114L148 233 M170 114L193 233 M215 114L238 233 M260 114L283 233" stroke="var(--muted)" stroke-width="3" fill="none"/>
+    <rect x="58" y="110" width="22" height="124" rx="2" fill="var(--teal)"/><rect x="55" y="108" width="28" height="10" rx="1" fill="var(--gold)"/><rect x="55" y="229" width="28" height="10" rx="1" fill="var(--gold)"/>
+    <rect x="103" y="110" width="22" height="124" rx="2" fill="var(--teal)"/><rect x="100" y="108" width="28" height="10" rx="1" fill="var(--gold)"/><rect x="100" y="229" width="28" height="10" rx="1" fill="var(--gold)"/>
+    <rect x="148" y="110" width="22" height="124" rx="2" fill="var(--teal)"/><rect x="145" y="108" width="28" height="10" rx="1" fill="var(--gold)"/><rect x="145" y="229" width="28" height="10" rx="1" fill="var(--gold)"/>
+    <rect x="193" y="110" width="22" height="124" rx="2" fill="var(--teal)"/><rect x="190" y="108" width="28" height="10" rx="1" fill="var(--gold)"/><rect x="190" y="229" width="28" height="10" rx="1" fill="var(--gold)"/>
+    <rect x="238" y="110" width="22" height="124" rx="2" fill="var(--teal)"/><rect x="235" y="108" width="28" height="10" rx="1" fill="var(--gold)"/><rect x="235" y="229" width="28" height="10" rx="1" fill="var(--gold)"/>
+    <rect x="283" y="110" width="22" height="124" rx="2" fill="var(--teal)"/><rect x="280" y="108" width="28" height="10" rx="1" fill="var(--gold)"/><rect x="280" y="229" width="28" height="10" rx="1" fill="var(--gold)"/>
+    <text x="180" y="316" font-size="22" font-weight="550" fill="var(--ink)" text-anchor="middle">6 foil legs  ·  50 μm</text>
+    <text x="480" y="105" font-size="22" font-weight="550" fill="var(--muted)" text-anchor="middle">Peak power</text><text x="480" y="162" font-size="42" font-weight="710" fill="var(--deep)" text-anchor="middle">12.8 μW</text>
+    <path d="M374 192H590" stroke="var(--pale)" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" stroke-dasharray="none" fill="none"/>
+    <text x="480" y="231" font-size="22" font-weight="550" fill="var(--muted)" text-anchor="middle">Power density</text><text x="480" y="282" font-size="33" font-weight="680" fill="var(--ink)" text-anchor="middle">14.3 W m⁻²</text>
+
+  </g>
+</svg>

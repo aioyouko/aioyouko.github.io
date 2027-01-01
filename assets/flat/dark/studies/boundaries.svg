@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-labelledby="title desc">
+  <title id="title">Dislocations at a subgrain boundary</title>
+  <desc id="desc">A conceptual low-angle boundary with slightly offset atomic rows and a dislocation array. This drawing does not reconstruct the TEM image or establish a mechanism.</desc>
+  <style>
+    :root{--paper:#F1F5F8;--ink:#203951;--muted:#536C82;--blue:#477DBD;--red:#DC655D;--teal:#18847E;--gold:#EDAE4B;--pale:#CEE0F3;--soft:#BDE5D9;--pink:#F7D5D0;--white:#FFFFFF;--navy:#1B3551;--hot:#AD433D;--cold:#2B5E9F;--deep:#086862}
+    :root{--paper:#1E273D;--ink:#DFE9FB;--muted:#A9BBD7;--blue:#8AB8F3;--red:#F58C88;--teal:#74CFBF;--gold:#F5C67B;--pale:#31496D;--soft:#244D50;--pink:#623A4C;--white:#FFFFFF;--navy:#192C46;--hot:#FFAAA4;--cold:#A9D2FF;--deep:#8BE3CF}
+  </style>
+  <rect width="100%" height="100%" fill="var(--paper)"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="20" font-weight="550" fill="var(--ink)">
+    <defs><clipPath id="box"><rect x="38" y="79" width="564" height="200" rx="10"/></clipPath>
+    <pattern id="left" width="30" height="30" patternUnits="userSpaceOnUse"><circle cx="14" cy="14" r="6.5" fill="var(--blue)"/></pattern>
+    <pattern id="right" width="30" height="30" patternUnits="userSpaceOnUse" patternTransform="rotate(8 320 180)"><circle cx="14" cy="14" r="6.5" fill="var(--teal)"/></pattern></defs>
+    <text x="320" y="43" font-size="24" font-weight="680" fill="var(--ink)" text-anchor="middle">Subgrain boundary</text>
+    <path d="M320 54V79" stroke="var(--ink)" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" stroke-dasharray="none" fill="none"/>
+    <g clip-path="url(#box)">
+     <rect x="38" y="79" width="280" height="200" rx="0" fill="var(--pale)"/><rect x="318" y="79" width="284" height="200" rx="0" fill="var(--soft)"/>
+     <path fill="url(#left)" d="M38 79H301V279H38Z"/>
+     <path fill="url(#right)" d="M339 79H606V279H339Z"/>
+     <path d="M320 79V279" stroke="var(--muted)" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" stroke-dasharray="4 7" fill="none"/>
+     <circle cx="320" cy="116" r="19" fill="var(--paper)"/><path d="M308 123h24m-12 0v-17" stroke="var(--hot)" stroke-linejoin="round" stroke-linecap="round" stroke-width="4" stroke-dasharray="none" fill="none"/>
+    <circle cx="320" cy="177" r="19" fill="var(--paper)"/><path d="M308 184h24m-12 0v-17" stroke="var(--hot)" stroke-linejoin="round" stroke-linecap="round" stroke-width="4" stroke-dasharray="none" fill="none"/>
+    <circle cx="320" cy="238" r="19" fill="var(--paper)"/><path d="M308 245h24m-12 0v-17" stroke="var(--hot)" stroke-linejoin="round" stroke-linecap="round" stroke-width="4" stroke-dasharray="none" fill="none"/>
+    </g>
+    <text x="320" y="322" font-size="23" font-weight="660" fill="var(--hot)" text-anchor="middle">Dislocation array</text>
+
+  </g>
+</svg>

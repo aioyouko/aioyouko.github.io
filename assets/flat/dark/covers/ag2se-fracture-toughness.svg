@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="title desc">
+  <title id="title">Three-point bending</title>
+  <desc id="desc">Two lower rollers support a beam with a central V-notch on the tensile face. A third roller applies load above the notch.</desc>
+  <style>
+    :root{--paper:#F1F5F8;--ink:#203951;--muted:#536C82;--blue:#477DBD;--red:#DC655D;--teal:#18847E;--gold:#EDAE4B;--pale:#CEE0F3;--soft:#BDE5D9;--pink:#F7D5D0;--white:#FFFFFF;--navy:#1B3551;--hot:#AD433D;--cold:#2B5E9F;--deep:#086862}
+    :root{--paper:#1E273D;--ink:#DFE9FB;--muted:#A9BBD7;--blue:#8AB8F3;--red:#F58C88;--teal:#74CFBF;--gold:#F5C67B;--pale:#31496D;--soft:#244D50;--pink:#623A4C;--white:#FFFFFF;--navy:#192C46;--hot:#FFAAA4;--cold:#A9D2FF;--deep:#8BE3CF}
+  </style>
+
+  <defs>
+    <pattern id="hatch" patternUnits="userSpaceOnUse" width="11" height="11" patternTransform="rotate(38)">
+      <path d="M0 0V11" stroke="var(--blue)" stroke-width="4"/>
+    </pattern>
+    <path id="beam" d="M50 141H590V231H351L320 175L289 231H50Z"/>
+    <clipPath id="cut"><use href="#beam"/></clipPath>
+    <g id="support">
+      <circle r="43" fill="var(--ink)"/><circle r="26" fill="var(--paper)"/>
+      <circle r="15" fill="var(--blue)"/>
+    </g>
+  </defs>
+  <rect width="640" height="360" fill="var(--paper)"/>
+  <path d="M320 8V342" stroke="var(--red)" stroke-width="2" stroke-dasharray="6 6"/>
+  <circle cx="320" cy="88" r="53" fill="var(--red)"/>
+  <path d="M320 56V112M298 91L320 113L342 91" fill="none" stroke="#FFF9EB" stroke-width="10"/>
+  <use href="#support" x="138" y="274"/><use href="#support" x="502" y="274"/>
+  <path d="M52 318H224M416 318H588" stroke="var(--ink)" stroke-width="4"/>
+  <use href="#beam" fill="var(--blue)"/>
+  <g clip-path="url(#cut)">
+    <g stroke="var(--pale)" fill="none" stroke-width="3">
+      <circle cx="320" cy="192" r="35"/><circle cx="320" cy="192" r="51"/><circle cx="320" cy="192" r="67"/>
+      <circle cx="320" cy="192" r="83"/><circle cx="320" cy="192" r="99"/>
+    </g>
+    <path d="M280 238L320 165L360 238" fill="var(--gold)"/>
+  </g>
+  <path d="M52 323H224V336H52ZM416 323H588V336H416Z" fill="url(#hatch)"/>
+</svg>

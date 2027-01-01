@@ -1,0 +1,105 @@
+<svg id="still" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="title desc">
+  <title id="title">Ductility map of semiconductors</title>
+  <desc id="desc">Selected points from the article's approximate log–log map. Tensile elongation increases upward and band gap to the right. The equimolar Ag₂(S,Se,Te) alloy reaches about 97% elongation. Silicon is shown near 0.1%. Near-zero-gap references are omitted.</desc>
+  <style>
+    :root{--paper:#F1F5F8;--ink:#203951;--muted:#536C82;--blue:#477DBD;--red:#DC655D;--teal:#18847E;--gold:#EDAE4B;--pale:#CEE0F3;--soft:#BDE5D9;--pink:#F7D5D0;--white:#FFFFFF;--navy:#1B3551;--hot:#AD433D;--cold:#2B5E9F;--deep:#086862}
+    
+  </style>
+  <style>
+
+    .halo {opacity:0}
+    .guide {opacity:.25}
+    .value text {paint-order:stroke fill;stroke:var(--paper);stroke-width:6;stroke-linejoin:round}
+    @keyframes focus {
+      0%,6%,44%,100% {opacity:0;transform:scale(.75)}
+      11% {opacity:.78;transform:scale(1)}
+      28% {opacity:0;transform:scale(1.39)}
+      29% {opacity:0;transform:scale(.9)}
+      33% {opacity:.56;transform:scale(1)}
+      43% {opacity:0;transform:scale(1.44)}
+    }
+    @keyframes read {
+      0%,7%,46%,100% {opacity:.22;stroke-dashoffset:28}
+      14%,35% {opacity:.85;stroke-dashoffset:0}
+    }
+    @keyframes reveal {
+      0%,4%,46%,100% {opacity:.86}
+      11%,36% {opacity:1}
+    }
+    @media (prefers-reduced-motion:no-preference) {
+      .halo {animation:focus 8s ease-out infinite}
+      .guide {animation:read 8s ease-in-out infinite}
+      .value {animation:reveal 8s ease-in-out infinite}
+      .silicon :is(.halo,.guide,.value) {animation-delay:-4s}
+    }
+    :root:target * {animation:none!important}
+    @media (max-width:195px) {
+      .axis-titles,.alloy .value text:first-child {display:none}
+      .alloy .value {transform:translate(-233px,0) scale(1.38)}
+      .silicon .value {transform:translate(43px,8px) scale(1.32)}
+      .value text{font-weight:700}
+    }
+  </style>
+  <defs>
+    <g id="ductile"><circle r="11" fill="var(--red)" stroke="var(--red)" stroke-width="1.6"/></g>
+    <g id="blue"><rect x="-11" y="-11" width="22" height="22" rx="3.8" fill="var(--blue)" stroke="var(--blue)" stroke-width="1.5"/></g>
+    <g id="slate"><path d="M0 -13L13 0L0 13L-13 0Z" fill="var(--gold)" stroke="var(--gold)" stroke-width="1.5"/></g>
+  </defs>
+  <rect width="640" height="360" fill="var(--paper)"/>
+  <g fill="none">
+    <path d="M66 268H607M66 197H607M66 126H607M66 55H607M118 30V305M190.2 30V305M285.8 30V305M358 30V305M430.2 30V305M525.8 30V305M598 30V305" stroke="var(--muted)" stroke-width="1.2" opacity=".155"/>
+    <path d="M66 27V305H617" stroke="var(--ink)" stroke-width="3.6" stroke-linecap="round"/>
+    <path d="M56 268h10M56 197h10M56 126h10M56 55h10M118 305v9M190.2 305v9M285.8 305v9M358 305v9M430.2 305v9M525.8 305v9M598 305v9" stroke="var(--ink)" stroke-width="3"/>
+    <path d="M54 40L66 25L78 40M602 293L617 305L602 317" stroke="var(--ink)" stroke-width="3.6" stroke-linejoin="round"/>
+  </g>
+  <g font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="24" class="axis-titles" font-weight="500" fill="var(--ink)">
+    <text transform="translate(37 168) rotate(-90)" text-anchor="middle">Elongation</text>
+    <text x="340" y="343" text-anchor="middle">Band gap</text>
+  </g>
+  <g class="alloy" stroke="var(--red)" fill="none">
+    <path class="guide" d="M66 55.9H127.9V305" stroke-width="2.4" stroke-dasharray="7 7"/>
+  </g>
+  <g class="silicon" stroke="var(--blue)" fill="none">
+    <path class="guide" d="M66 268H367.9V305" stroke-width="2.4" stroke-dasharray="7 7"/>
+  </g>
+  <g>
+    <use href="#ductile" x="200.2" y="113.5" data-point="agcu-alloy-1"/>
+    <use href="#ductile" x="225.3" y="97.7" data-point="agcu-alloy-2"/>
+    <use href="#ductile" x="160.3" y="132.9" data-point="bi2te3"/>
+    <use href="#ductile" x="262.5" y="134.9" data-point="mg3sb2"/>
+    <use href="#ductile" x="363.1" y="152.7" data-point="ag2s"/>
+    <use href="#ductile" x="367.9" y="92.1" data-point="twisted-gagete"/>
+    <use href="#ductile" x="377" y="120.4" data-point="inse"/>
+    <use href="#ductile" x="435.3" y="123.1" data-point="gase"/>
+    <use href="#ductile" x="435.3" y="94.3" data-point="twisted-gase"/>
+    <use href="#ductile" x="461.5" y="74.6" data-point="agbr"/>
+    <use href="#blue" x="316.3" y="265.1" data-point="ge"/>
+    <use href="#blue" x="394.5" y="229.4" data-point="gaas"/>
+    <use href="#blue" x="472.5" y="262.4" data-point="sic"/>
+    <use href="#slate" x="517.1" y="239.7" data-point="si3n4"/>
+    <use href="#slate" x="544.8" y="246.6" data-point="aln"/>
+    <use href="#slate" x="583.5" y="274.9" data-point="al2o3"/>
+  </g>
+  <g font-family="Helvetica Neue,Helvetica,Arial,sans-serif" fill="var(--ink)">
+    <g class="alloy" transform="translate(127.9 55.9)">
+      <circle class="halo" r="26" stroke="var(--red)" stroke-width="2" fill="none"/>
+      <circle r="23.5" stroke="var(--red)" fill="var(--paper)" stroke-width="2.8"/>
+      <circle r="17" fill="var(--red)"/>
+      <path d="M25 0H47" stroke="var(--red)" stroke-width="2.8"/>
+      <g class="value">
+        <text x="57" y="8" font-size="27" letter-spacing="-.5" font-weight="500">Ag<tspan dy="5.5" font-size="20">2</tspan><tspan dy="-5.5">(S,Se,Te)</tspan></text>
+        <text x="215" y="9" font-size="36" font-weight="700" letter-spacing="-1" fill="var(--hot)">≈97%</text>
+      </g>
+    </g>
+    <g class="silicon" transform="translate(367.9 268)">
+      <circle class="halo" r="27" stroke="var(--blue)" stroke-width="2" fill="none"/>
+      <circle r="23.5" fill="var(--paper)" stroke="var(--blue)" stroke-width="2.8"/>
+      <rect x="-13" y="-13" width="26" height="26" rx="4" fill="var(--blue)"/>
+      <path d="M-24 -8L-65 -38H-95" stroke="var(--blue)" fill="none" stroke-width="2.8"/>
+      <g class="value">
+        <text x="-252" y="-29" font-size="28" font-weight="500">Si</text>
+        <text x="-212" y="-28" font-size="36" font-weight="700" letter-spacing="-1" fill="var(--cold)">≈0.1%</text>
+      </g>
+    </g>
+  </g>
+</svg>

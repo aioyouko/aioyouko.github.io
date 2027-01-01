@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="title desc">
+  <title id="title">A thermoelectric couple in cooling and generation modes</title>
+  <desc id="desc">Holes h⁺ move through the red p-type leg and electrons e⁻ through the blue n-type leg. During cooling the DC source drives both carriers down from the cold plate, where heat is absorbed. During generation both carriers move up from the hot plate, and current through the external wire lights a bulb.</desc>
+  <style>
+    :root{--paper:#F1F5F8;--ink:#203951;--muted:#536C82;--blue:#477DBD;--red:#DC655D;--teal:#18847E;--gold:#EDAE4B;--pale:#CEE0F3;--soft:#BDE5D9;--pink:#F7D5D0;--white:#FFFFFF;--navy:#1B3551;--hot:#AD433D;--cold:#2B5E9F;--deep:#086862}
+    :root{--paper:#1E273D;--ink:#DFE9FB;--muted:#A9BBD7;--blue:#8AB8F3;--red:#F58C88;--teal:#74CFBF;--gold:#F5C67B;--pale:#31496D;--soft:#244D50;--pink:#623A4C;--white:#FFFFFF;--navy:#192C46;--hot:#FFAAA4;--cold:#A9D2FF;--deep:#8BE3CF}
+  </style>
+
+  <style>
+    .gen { opacity:0 }
+    .stream { opacity:0 }
+    @keyframes show-cool { 0%,46%,100%{opacity:1} 50%,96%{opacity:0} }
+    @keyframes show-gen { 0%,46%,100%{opacity:0} 50%,96%{opacity:1} }
+    @keyframes through {
+      0% { transform:translateY(-60px); opacity:0 }
+      12%,88% { opacity:0 }
+      24%,76% { opacity:1 }
+      100% { transform:translateY(60px); opacity:0 }
+    }
+    @keyframes travel { to{stroke-dashoffset:-56} }
+    @keyframes transport {
+      0% { transform:translateY(-12px); opacity:0 }
+      25%,66% { opacity:1 }
+      100% { transform:translateY(13px); opacity:0 }
+    }
+    @keyframes absorb {
+      0% { transform:translateY(-12px); opacity:0 }
+      35% {opacity:1}
+      77% { transform:translateY(9px);opacity:1 }
+      100% { transform:translateY(13px); opacity:0 }
+    }
+    @keyframes contact {
+      0%,48%,100% { opacity:0 }
+      77% { opacity:.5 }
+    }
+    @keyframes light {
+      0%,46%,100%{opacity:.36;transform:scale(.86)}
+      21%,72%{opacity:1;transform:scale(1)}
+    }
+    @keyframes switch-on {
+      0%,47%,52%,99%,100% { opacity:0 }
+      56%,96% { opacity:1 }
+    }
+    @media (prefers-reduced-motion:no-preference) {
+      .cool { animation:show-cool 12s linear infinite }
+      .gen { animation:show-gen 12s linear infinite }
+      .carrier { animation:through 1.5s linear -.66s infinite }
+      .second { animation-delay:-1.41s }
+      .stream { opacity:1;animation:travel .5s linear infinite }
+      .packet { animation:transport 1.5s linear -.43s infinite }
+      .warmth { animation:absorb 1.5s ease-in -.43s infinite }
+      .uptake { animation:contact 1.5s ease-in-out -.43s infinite }
+      .reverse .carrier,.reverse .stream,.reverse .packet { animation-direction:reverse }
+      .radiate { animation:light 3s ease-in-out infinite }
+      .lit { animation:switch-on 12s linear infinite }
+    }
+    #cooling:target ~ .gen,#generation:target ~ .cool,#still:target ~ .gen,#still-gen:target ~ .cool {opacity:0;animation:none}
+    #cooling:target ~ .cool,#generation:target ~ .gen,#still:target ~ .cool,#still-gen:target ~ .gen {opacity:1;animation:none}
+    #generation:target ~ .gen .lit,#still-gen:target ~ .gen .lit {animation:none}
+    #still:target ~ * *,#still-gen:target ~ * * {animation:none}
+    #still:target ~ * .stream,#still-gen:target ~ * .stream,.second {opacity:0}
+  </style>
+  <defs>
+    <pattern id="hatch" width="14" height="14" patternUnits="userSpaceOnUse">
+      <path d="M-2 2L2-2M0 14L14 0M12 16L16 12" stroke="#fff" stroke-opacity=".33" stroke-width="2"/>
+    </pattern>
+    <path id="wire" d="M167 219H91Q58 219 58 252V284Q58 313 91 313H549Q582 313 582 284V252Q582 219 549 219H473"/>
+    <g id="charges" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="36" font-weight="bold" font-style="italic" text-anchor="middle">
+      <g fill="white"><circle cx="213" r="27"/><circle cx="399" r="27"/></g>
+      <text x="205" y="12" fill="#A13D3A">h</text>
+      <text x="391" y="12" fill="#275387">e</text>
+      <path d="M217 -9H232M224.5 -16.5V-1.5" stroke="#A13D3A" stroke-width="4.5"/>
+      <path d="M403 -9H418" stroke="#275387" stroke-width="4.5"/>
+    </g>
+    <clipPath id="legs"><path d="M181 84H273V212H181ZM367 84H459V212H367Z"/></clipPath>
+    <path id="arrows" fill="#fff" d="M253 116H260V168H268L256.5 184L245 168H253ZM439 116H446V168H454L442.5 184L431 168H439Z"/>
+    <path id="heat" d="M-5 -12H5V0H15L0 15L-15 0H-5Z"/>
+    <g id="top"><use href="#heat" x="212"/><use href="#heat" x="320"/><use href="#heat" x="428"/></g>
+    <g id="base"><use href="#heat" x="191"/><use href="#heat" x="449"/></g>
+    <path id="surface" d="M128 49H512V70H128ZM128 226H512V247H128Z"/>
+    <clipPath id="transfer"><path d="M110 0H530V49H110ZM110 247H530V301H110Z"/></clipPath>
+  </defs>
+  <g id="cooling"/><g id="generation"/><g id="still"/><g id="still-gen"/>
+  <rect width="640" height="360" fill="var(--paper)"/>
+  <path fill="var(--blue)" d="M128 49H512V70H128Z"/>
+  <path fill="var(--red)" d="M128 226H512V247H128Z"/>
+  <use href="#surface" fill="url(#hatch)"/>
+  <use href="#wire" stroke="var(--ink)" stroke-width="10" fill="none"/>
+  <path fill="var(--gold)" d="M171 70H469V84H171ZM161 212H283V226H161ZM357 212H479V226H357Z"/>
+  <path fill="var(--red)" d="M181 84H273V212H181Z"/>
+  <path fill="var(--blue)" d="M367 84H459V212H367Z"/>
+  <g font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-weight="bold" text-anchor="middle" font-size="64">
+    <text x="88" y="161" fill="var(--hot)">p</text><text x="552" y="161" fill="var(--cold)">n</text>
+    <path d="M120 147H170" stroke="var(--red)" stroke-width="4"/>
+    <path d="M470 147H520" stroke="var(--blue)" stroke-width="4"/>
+  </g>
+  <g class="cool">
+    <g clip-path="url(#legs)">
+      <g transform="translate(0 148)">
+        <g class="carrier"><use href="#charges"/></g>
+        <g class="carrier second"><use href="#charges"/></g>
+      </g>
+    </g>
+    <use href="#arrows"/>
+    <use class="stream" href="#wire" stroke="var(--gold)" stroke-width="5" stroke-linecap="round" stroke-dasharray="11 45" fill="none"/>
+    <path d="M565 285L582 256L599 285Z" fill="var(--ink)"/>
+    <g clip-path="url(#transfer)">
+      <path class="warmth" d="M264 10c-12 11 13 13 1 26M373 10c-12 11 13 13 1 26" stroke="var(--gold)" stroke-width="5" stroke-linecap="round" fill="none"/>
+      <g class="packet"><use href="#top" y="26" fill="var(--blue)"/><use href="#base" y="274" fill="var(--red)"/></g>
+    </g>
+    <rect class="uptake" x="128" y="49" width="384" height="9" fill="#D6F1F2" opacity="0"/>
+    <rect x="231" y="282" width="178" height="62" rx="31" fill="var(--navy)"/>
+    <text x="320" y="326" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-weight="bold" text-anchor="middle" font-size="36" fill="#fff">DC</text>
+    <path d="M249 313H273M367 313H391M379 301V325" stroke="var(--gold)" stroke-width="6"/>
+  </g>
+  <g class="gen reverse">
+    <g clip-path="url(#legs)">
+      <g transform="translate(0 148)">
+        <g class="carrier"><use href="#charges"/></g>
+        <g class="carrier second"><use href="#charges"/></g>
+      </g>
+    </g>
+    <use href="#arrows" transform="translate(0 296) scale(1 -1)"/>
+    <use class="stream" href="#wire" stroke="var(--gold)" stroke-width="5" stroke-linecap="round" stroke-dasharray="11 45" fill="none"/>
+    <path d="M565 256L582 285L599 256Z" fill="var(--ink)"/>
+    <g clip-path="url(#transfer)">
+      <g class="packet"><use href="#top" transform="translate(0 26) scale(1 -1)" fill="var(--blue)"/><use href="#base" transform="translate(0 274) scale(1 -1)" fill="var(--red)"/></g>
+    </g>
+    <g transform="translate(320 303)">
+      <circle r="35" fill="var(--ink)"/>
+      <circle r="29" fill="#E9EDED"/>
+      <g class="lit">
+        <circle r="29" fill="var(--gold)"/>
+        <path class="radiate" stroke="var(--gold)" stroke-width="6" stroke-linecap="round" d="M0 -43V-51M-21 -38L-26 -46M21 -38L26 -46M39 -20L49 -25M-39 -20L-49 -25M-42 3H-54M42 3H54M-36 23L-46 30M36 23L46 30"/>
+      </g>
+      <path fill="none" stroke="var(--ink)" stroke-width="4.5" stroke-linejoin="round" d="M-6 27L-12 -5L0 3L12 -5L6 27"/>
+      <rect x="-15" y="24" width="30" height="19" rx="4" fill="var(--ink)"/>
+      <path d="M-10 35H10" stroke="#fff" stroke-width="3.5"/>
+    </g>
+  </g>
+</svg>

@@ -94,6 +94,32 @@
   const axisModel = $('axSel');
   [...axisModel.options].forEach((o, i) => { o.textContent = D.names[i]; });
 
+  // The comparison rows and the narrow-screen select drive the same change handler.
+  function modelRows(card, headings, percentages, controls) {
+    const pick = card.querySelector('.ra-model');
+    const bar = value => H('span', { class: 'mb' },
+      H('u', { 'aria-hidden': 'true' }, H('i', { style: `width:${value}%` })), Math.round(value) + '%');
+    const buttons = D.names.map((name, i) => {
+      const values = percentages[i];
+      const label = headings.map((h, j) => h + ' ' + Math.round(values[j]) + '%').join(', ');
+      return H('button', { type: 'button', 'aria-label': name + ', ' + label, 'aria-controls': controls,
+        on: { click: e => {
+          pick.value = i;
+          pick.dispatchEvent(new Event('change'));
+          // Return to the plots after a tap below them, but leave keyboard focus in the list.
+          if (e.detail && card.querySelector('#axScores, .ra-plots').getBoundingClientRect().top < document.querySelector('.ra-nav').getBoundingClientRect().bottom) {
+            card.scrollIntoView({ block: 'start' });
+          }
+        } } }, H('span', {}, name), ...values.map(bar));
+    });
+    card.querySelector('.rows').append(H('div', { class: 'h', 'aria-hidden': 'true' },
+      H('span', {}, tr('Model', '模型')), ...headings.map(h => H('span', {}, h))), ...buttons);
+    return selected => {
+      pick.value = selected;
+      buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(selected === i)));
+    };
+  }
+
   /* Compare both scales using drawAxis's scoring flag and the same measured
    * denominator, even when a model omits points. */
   const total = D.axis.g.flat().length;
@@ -103,25 +129,11 @@
   }));
   const scales = [tr('Linear', '线性'), tr('Log', '对数')];
   const percent = n => Math.round(n * 100 / total) + '%';
-  const bar = ({ right: n }) => H('span', { class: 'mb' },
-    H('u', { 'aria-hidden': 'true' }, H('i', { style: `width:${n * 100 / total}%` })), percent(n));
-  const buttons = D.names.map((name, i) => {
-    const label = results[i].map(({ right }, j) => scales[j] + ' ' + percent(right)).join(', ');
-    return H('button', { type: 'button', 'aria-label': name + ', ' + label, 'aria-controls': 'axPlot axScores',
-      on: { click: e => {
-        axisModel.value = i;
-        axisModel.dispatchEvent(new Event('change'));
-        // A tap in the stacked layout can leave the updated plot off screen.
-        if (e.detail && $('axScores').getBoundingClientRect().top < document.querySelector('.ra-nav').getBoundingClientRect().bottom) {
-          $('axis-comparison').scrollIntoView({ block: 'start' });
-        }
-      } } }, H('span', {}, name), ...results[i].map(bar));
-  });
-  $('axRows').append(H('div', { class: 'h', 'aria-hidden': 'true' },
-    H('span', {}, tr('Model', '模型')), ...scales.map(scale => H('span', {}, scale))), ...buttons);
+  const selectAxis = modelRows($('axis-comparison'), scales,
+    results.map(pair => pair.map(({ right }) => right * 100 / total)), 'axPlot axScores');
   function updateScores() {
     const selected = +axisModel.value;
-    buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(selected === i)));
+    selectAxis(selected);
     const pair = results[selected], [linear, log] = pair;
     const gain = log.right - linear.right;
     const change = gain > 0 ? tr('more', '多') : tr('fewer', '少');
@@ -184,6 +196,10 @@
   const shape = [dot, dot, (x, y) => `M${x} ${y - 6}l6 6l-6 6l-6-6z`, (x, y) => `M${x - 4.4} ${y - 4.4}l8.8 8.8m0-8.8l-8.8 8.8`];
   // Transparent marks: where points overlap, the colour gets stronger.
   const look = (g, o = [0.38, 0.6, 0.75, 0.5][g]) => (g === 1 ? { fill: 'none', stroke: COLS[1], 'stroke-width': 1.3, opacity: o } : g === 3 ? { fill: 'none', stroke: COLS[3], 'stroke-width': 2.4, 'stroke-linecap': 'round', opacity: o } : { fill: COLS[g], opacity: o });
+  const groupKey = (label, g) => keyItem(S('path', { d: shape[g](9, 8), ...look(g, 0.85) }), label);
+  document.querySelectorAll('.ra-colors tbody td:first-child').forEach((cell, g) => {
+    cell.replaceChildren(groupKey(cell.textContent, g));
+  });
   const rows = (a) => { const o = []; for (let i = 0; i < a.length; i += 5) o.push(a.slice(i, i + 5)); return o; };
   const share = (p) => Math.round((100 * p.filter((q) => q[2] > 1).length) / p.length);
 
@@ -198,8 +214,12 @@
     s.append(S('line', { x1: x(0), y1: y(0), x2: x(k.max), y2: y(k.max), stroke: 'var(--ink)', 'stroke-width': 1 }));
     s.append(S('text', { x: 0, y: 13, class: 't-ink' }, tr(`${k.y} returned${k.u && ' (μW cm⁻¹ K⁻²)'}`, `模型返回的 ${k.y}${k.u && ' (μW cm⁻¹ K⁻²)'}`)),
       S('text', { x: (L + w - 8) / 2, y: ht - 5, 'text-anchor': 'middle', class: 't-ink' }, tr(`${k.x} from its readings`, `用模型读数算出的 ${k.x}`)));
+    // Keep dense point clouds legible as the side-by-side plots get narrower.
+    const scale = Math.min(1, w / 410);
     for (const g of [1, 0, 2, 3]) {
-      for (const q of pts) if (q[2] === g) s.append(S('path', { d: shape[g](+x(q[0]).toFixed(1), +y(q[1]).toFixed(1)), ...look(g) }));
+      const layer = S('g', { transform: `scale(${scale})` });
+      for (const q of pts) if (q[2] === g) layer.append(S('path', { d: shape[g](+(x(q[0]) / scale).toFixed(1), +(y(q[1]) / scale).toFixed(1)), ...look(g) }));
+      s.append(layer);
     }
     const ring = S('circle', { r: 9, fill: 'none', stroke: 'var(--ink)', 'stroke-width': 1.6, visibility: 'hidden' });
     s.append(ring);
@@ -218,29 +238,34 @@
     return s;
   }
 
-  const cards = [['raCheck3', ['PF3', 'zTp3']], ['raCheck6', ['PF6', 'zTp6', 'zTs6']]].filter(([id]) => $(id));
+  const cards = [
+    { card: $('raCheck3'), keys: ['PF3', 'zTp3'], headings: ['PF', 'zT'] },
+    { card: $('raCheck6'), keys: ['PF6', 'zTp6', 'zTs6'], headings: ['PF', 'zT (PF)', 'zT (S, σ)'] },
+  ];
   let model = 8; // DeepSeek V4.1 Flash (1214)
+  for (const check of cards) {
+    const { card, keys, headings } = check;
+    const pick = card.querySelector('[data-ra-model]');
+    pick.append(...D.names.map((n, i) => H('option', { value: i }, n)));
+    pick.addEventListener('change', () => { model = +pick.value; drawChecks(); });
+    check.shares = window.RA_POINTS.map(series => keys.map(key => share(rows(series[key]))));
+    check.select = modelRows(card, headings, check.shares, 'raFigure3 raFigure6');
+    check.boxes = keys.map(() => H('div', {}));
+    card.querySelector('.ra-plots').prepend(...check.boxes);
+    card.querySelector('.legend').append(...GROUP.map(groupKey),
+      keyItem(S('line', { x1: 1, x2: 17, y1: 15, y2: 1, stroke: 'var(--ink)' }), 'y = x'));
+  }
   function drawChecks() {
-    for (const [id, keys] of cards) {
-      const card = $(id), grid = card.querySelector('.ra-plots'), data = keys.map((k) => rows(window.RA_POINTS[model][k]));
-      if (!grid.children.length) grid.append(...keys.map(() => H('div', {})));
-      // Read every width before drawing, so the plots in a row keep the same size.
-      data.forEach((p, i) => grid.children[i].replaceChildren(plot(grid.children[i], keys[i].slice(0, -1), p)));
-      const all = id === 'raCheck3' ? data.flat() : data[0], count = [0, 1, 2, 3].map((g) => all.filter((q) => q[2] === g).length);
-      card.querySelector('.legend').replaceChildren(...[0, 1, 2, 3].map((g) => keyItem(S('path', { d: shape[g](9, 8), ...look(g, 0.85) }), GROUP[g])), keyItem(S('line', { x1: 1, x2: 17, y1: 15, y2: 1, stroke: 'var(--ink)' }), 'y = x'));
-      const name = D.names[model], sh = data.map(share);
-      rich(card.querySelector('.say'), id === 'raCheck3'
+    for (const { card, keys, boxes, shares, select } of cards) {
+      select(model);
+      const data = keys.map(k => rows(window.RA_POINTS[model][k]));
+      data.forEach((p, i) => boxes[i].replaceChildren(plot(boxes[i], keys[i].slice(0, -1), p)));
+      const all = data.flat(), count = GROUP.map((_, g) => all.filter(q => q[2] === g).length);
+      const name = D.names[model], sh = shares[model];
+      rich(card.querySelector('.say'), card.id === 'raCheck3'
         ? [[tr(`${name}: ${sh[0]}% of the PF values and ${sh[1]}% of the zT values are almost exact.`, `${name} 给出的 PF 中有 ${sh[0]}% 与计算值几乎一致，zT 中这一比例为 ${sh[1]}%。`)], tr(` Of all ${all.length} points, ${count[0] + count[2]} are right. Red alerts: ${count[3]}.`, `共 ${all.length} 个点，读对了 ${count[0] + count[2]} 个。图中有 ${count[3]} 个需要复核的红点。`)]
         : [[tr(`${name}: ${sh[0]}% of the PF values are almost exact.`, `${name} 给出的 PF 中有 ${sh[0]}% 与计算值几乎一致。`)], tr(` For zT it is ${sh[1]}% with the returned PF, and ${sh[2]}% with S and σ.`, `核对 zT 时，用模型给出的 PF 计算，这一比例为 ${sh[1]}%。改用 S 和 σ 计算，则为 ${sh[2]}%。`)]);
-      card.querySelector('select').value = model;
     }
   }
-  if (cards.length) {
-    for (const [id] of cards) {
-      const pick = $(id).querySelector('select');
-      pick.append(...D.names.map((n, i) => H('option', { value: i }, n)));
-      pick.addEventListener('change', (e) => { model = +e.target.value; drawChecks(); });
-    }
-    reg(drawChecks);
-  }
+  reg(drawChecks);
 })();

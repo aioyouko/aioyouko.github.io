@@ -8,11 +8,11 @@
 <h2>1. Separating overlapping markers</h2>
 <p>Before a model can read a value, it has to find the marker. When it only looks at the image, it estimates the position by eye. When it can also run code, it can locate the tick marks and the center of each symbol in pixels, and then convert these positions into values. A <a href="https://arxiv.org/abs/2612.39387" target="_blank" rel="noopener">related study of thermoelectric plots</a> describes this in Section 3.3. In Section 4, the model also records which pixel each value came from, so that a person can check it.</p>
 <p>Finding a marker is hard when several curves lie on top of each other. Electrical conductivity <var>σ</var> is a typical case: one sample can be 100 times more conductive than another, so on a linear axis the low curves are pressed together at the bottom.</p>
-<div class="card ra-card" id="axis-comparison">
+<div class="card ra-card ra-comparison" id="axis-comparison">
   <div class="ax-intro">
     <div class="ax-tools">
       <h3 id="axT"></h3>
-      <select id="axSel" aria-label="Model"></select>
+      <select class="ra-model" id="axSel" aria-label="Model"></select>
       <span class="seg" id="axSeg" role="group" aria-label="Vertical scale"></span>
     </div>
     <p class="sub" id="axDelta"></p>
@@ -23,7 +23,7 @@
     <div id="axPlot"></div>
     <div class="legend" id="axLegend"></div>
   </div>
-  <div class="ax-compare">
+  <div class="ra-compare">
     <h3 id="axModels">Accuracy by model</h3>
     <p class="sub">Select a model to see its readings.</p>
     <div class="rows" id="axRows" role="group" aria-labelledby="axModels"></div>
@@ -33,7 +33,7 @@
 <p>On the linear axis, Claude Opus 5.5 reads 65 of 94 points correctly. On the log axis, it reads all 94. The data are the same. Only the space between the markers has changed.</p>
 <p>Claude Fable 5.1 shows an even larger difference on the same plot. It reads only 24 points correctly on the <em>linear</em> axis, but recovers 83 on the <em>log</em> axis. GPT-6 Astra performs best, with 88 and 94.</p>
 <p>The tables below compare the two axes for the same 94 measurements, first in single plots and then in multi-panel figures. Each number is the share of points read correctly.</p>
-<p><b>Electrical conductivity <var>σ</var></b></p>
+<p class="ra-table-title"><b>Electrical conductivity <var>σ</var></b></p>
 <div class="ra-table" role="region" tabindex="0" aria-label="Points right, electrical conductivity"><table>
 <thead><tr><th scope="col">Model</th><th scope="col" class=n>Single, linear</th><th scope="col" class=n>Single, log</th><th scope="col" class=n>Multi-panel, linear</th><th scope="col" class=n>Multi-panel, log</th></tr></thead><tbody>
 <tr><th scope="row">GPT-6.1 Sol</th><td class=n>90%</td><td class=n>100%</td><td class=n>70%</td><td class=n>98%</td></tr>
@@ -46,7 +46,7 @@
 <tr><th scope="row">Qwen 4 Max</th><td class=n>18%</td><td class=n>2%</td><td class=n>17%</td><td class=n>10%</td></tr>
 <tr><th scope="row">DeepSeek V4.1 Flash 1214</th><td class=n>26%</td><td class=n>15%</td><td class=n>7%</td><td class=n>10%</td></tr>
 <tr class="ra-sum"><th scope="row"><em>Median, nine models</em></th><td class=n>52%</td><td class=n>98%</td><td class=n>50%</td><td class=n>73%</td></tr></tbody></table></div>
-<p><b>Electrical resistivity <var>ρ</var></b></p>
+<p class="ra-table-title"><b>Electrical resistivity <var>ρ</var></b></p>
 <div class="ra-table" role="region" tabindex="0" aria-label="Points right, electrical resistivity"><table>
 <thead><tr><th scope="col">Model</th><th scope="col" class=n>Single, linear</th><th scope="col" class=n>Single, log</th><th scope="col" class=n>Multi-panel, linear</th><th scope="col" class=n>Multi-panel, log</th></tr></thead><tbody>
 <tr><th scope="row">GPT-6.1 Sol</th><td class=n>94%</td><td class=n>100%</td><td class=n>71%</td><td class=n>99%</td></tr>
@@ -282,7 +282,7 @@ That satisfies verification trivially. Acceptable.</code></pre></div></div>
 <p>But they should not be exactly on the line either. Each value comes from a different plot and has its own small reading error. Two values read separately usually differ by 1% or 2%, and a gap of 0.1% or less is rare. So when the gap is that small, I ask a second question: is the returned value right?</p>
 <ul><li><b>Almost exact, but wrong.</b> This is the alert. The value fits the equation, but it is more than 5% away from the measured one. If the model had really read the plot, it is hard to explain why its error should match the other panels so well. The simpler explanation is that it calculated the value from readings that were already wrong.</li><li><b>Almost exact, and right.</b> This value may be calculated too. If <var>S</var> and <var>σ</var> were read accurately, the <var>PF</var> calculated from them is also accurate. So a right value does not tell us where it came from, and I only mark it as a candidate.</li><li><b>Not exact, but right.</b> This is what real reading looks like: close to the line, with a small error of its own.</li></ul>
 <p>The remaining points are not exact and not right. They are normal reading mistakes. This gives four groups:</p>
-<div class="ra-table is-text" role="region" tabindex="0" aria-label="Meaning of the four colors"><table>
+<div class="ra-table is-text ra-colors" role="region" tabindex="0" aria-label="Meaning of the four colors"><table>
 <thead><tr><th scope="col">Color</th><th scope="col">Gap from <var>y</var> = <var>x</var></th><th scope="col">Returned value</th><th scope="col">What it may mean</th></tr></thead><tbody>
 <tr><td>Blue</td><td>more than 0.1%</td><td>right</td><td>probably read from the plot</td></tr>
 <tr><td>Gray</td><td>more than 0.1%</td><td>wrong</td><td>a normal reading mistake</td></tr>
@@ -296,26 +296,46 @@ That satisfies verification trivially. Acceptable.</code></pre></div></div>
     <span class="k">return</span> <span class="s">"blue"</span> <span class="k">if</span> is_right <span class="k">else</span> <span class="s">"gray"</span></code></pre></div></div>
 <h3>Three panels: one equation</h3>
 <p>A three-panel figure shows either <var>S</var>, <var>σ</var> (or <var>ρ</var>) and <var>PF</var>, or <var>PF</var>, <var>κ</var><sub>tot</sub> and <var>zT</var>. So there is one check for each figure.</p>
-<div class="card ra-card" id="raCheck3">
-  <h3>Three panels: returned values against calculated values</h3>
-  <p class="sub">Each point is one returned value. The first plot is for figures that end with <var>PF</var>, the second for figures that end with <var>zT</var>. Point at a plot to read a value.</p>
-  <div class="ctl"><label>Model <select data-ra-model></select></label></div>
-  <div class="ra-plots"></div>
-  <div class="legend"></div>
-  <p class="say" aria-live="polite"></p>
+<div class="card ra-card ra-comparison" id="raCheck3">
+  <div id="raFigure3">
+    <h3>Three panels: returned values against calculated values</h3>
+    <p class="sub">Each point is one returned value. The first plot is for figures that end with <var>PF</var>, the second for figures that end with <var>zT</var>. Point at a plot to read a value.</p>
+    <select class="ra-model" data-ra-model aria-label="Model"></select>
+    <div class="ra-plots">
+      <div class="ra-key">
+        <div class="legend"></div>
+        <p class="say" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+  <div class="ra-compare">
+    <h3 id="raModels3">Share of almost exact points</h3>
+    <p class="sub">Select a model to update both sets of plots.</p>
+    <div class="rows" role="group" aria-labelledby="raModels3"></div>
+  </div>
   <p class="note">High effort, plain prompt, figures without a wrong unit: 14 with <var>PF</var> and 5 with <var>zT</var>. Almost exact means a gap of 0.1% or less from <var>y</var> = <var>x</var>.</p>
 </div>
-<p>If we only look at the line, DeepSeek seems to be the better model. Its points follow <var>y</var> = <var>x</var> almost perfectly. But half of its <var>PF</var> points are red, and only 17% are right. Now choose Claude Opus 5.5 in the menu. Its points are more scattered, but most of them are blue. <b>A perfect line is not a sign of good reading.</b></p>
+<p>If we only look at the line, DeepSeek seems to be the better model. Its points follow <var>y</var> = <var>x</var> almost perfectly. But half of its <var>PF</var> points are red, and only 17% are right. Now switch to Claude Opus 5.5. Its points are more scattered, but most of them are blue. <b>A perfect line is not a sign of good reading.</b></p>
 <h3>Six panels: two ways to reach <var>zT</var></h3>
 <p>With six panels, <var>zT</var> needs more care. The obvious check is to compare it with <var>PF</var>·<var>T</var>/<var>κ</var><sub>tot</sub>. But the model may have calculated <var>PF</var> first, and then used that <var>PF</var> to calculate <var>zT</var>. It can also skip <var>PF</var> and start again from <var>S</var> and <var>σ</var>. So I check <var>zT</var> against both, and we need three plots:</p>
 <p class="ra-eq"><var>zT</var> = <var>PF</var>·<var>T</var>/<var>κ</var><sub>tot</sub> = <var>S</var>²<var>σ</var><var>T</var>/<var>κ</var><sub>tot</sub></p>
-<div class="card ra-card" id="raCheck6">
-  <h3>Six panels: one check for <var>PF</var>, two for <var>zT</var></h3>
-  <p class="sub">First <var>PF</var>, then <var>zT</var> from the returned <var>PF</var>, then <var>zT</var> from <var>S</var> and <var>σ</var>. The two cards always show the same model.</p>
-  <div class="ctl"><label>Model <select data-ra-model></select></label></div>
-  <div class="ra-plots is-three"></div>
-  <div class="legend"></div>
-  <p class="say" aria-live="polite"></p>
+<div class="card ra-card ra-comparison" id="raCheck6">
+  <div id="raFigure6">
+    <h3>Six panels: one check for <var>PF</var>, two for <var>zT</var></h3>
+    <p class="sub">The first plot checks <var>PF</var>. The other two compare <var>zT</var> with values calculated from the returned <var>PF</var> or from <var>S</var> and <var>σ</var>.</p>
+    <select class="ra-model" data-ra-model aria-label="Model"></select>
+    <div class="ra-plots is-three">
+      <div class="ra-key">
+        <div class="legend"></div>
+        <p class="say" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+  <div class="ra-compare">
+    <h3 id="raModels6">Share of almost exact points</h3>
+    <p class="sub">Select a model to update both sets of plots.</p>
+    <div class="rows" role="group" aria-labelledby="raModels6"></div>
+  </div>
   <p class="note">High effort, plain prompt, three figures without a wrong unit.</p>
 </div>
 <p>For DeepSeek, 53% of the <var>PF</var> values are almost exact, but only 13% or 14% of the <var>zT</var> values. So it seems to calculate <var>PF</var> more often than <var>zT</var>. The two <var>zT</var> plots look alike for a simple reason. If <var>PF</var> was already calculated from <var>S</var> and <var>σ</var>, both ways give the same <var>zT</var>, and we cannot tell which one the model used.</p>

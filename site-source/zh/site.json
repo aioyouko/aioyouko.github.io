@@ -98,7 +98,7 @@
     "articles": {
       "where-mllms-struggle-with-scientific-plots": {
         "title": "多模态大模型读科学图表，难在哪里？",
-        "dek": "同一组数据，Claude Opus 5.5 在线性坐标下读对了 94 个点中的 65 个。只把纵轴换成对数刻度，94 个点就全读对了。",
+        "dek": "数据点重叠、样品名相似、单位标错，模型还能读准吗？有些看似精确的读数，其实是模型根据公式推算出来的。",
         "sections": {
           "markers": "数据点重叠",
           "names": "样品与图例",

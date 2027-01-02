@@ -19,7 +19,7 @@ REPO = SRC.parent
 PREVIEW = "--out" in sys.argv
 OUT = pathlib.Path(sys.argv[sys.argv.index("--out") + 1]) if PREVIEW else REPO
 V = "20270101covers2"  # shared CSS and JS
-ASSET_V = {"reading-article": V + "-axis1"}  # version article-only assets independently
+ASSET_V = {"reading-article": V + "-layout1"}  # version article-only assets independently
 
 report = (REPO / "extractbench/index.html").read_text()
 BENCH = json.JSONDecoder().raw_decode(report[report.index("const D=") + 8:])[0]

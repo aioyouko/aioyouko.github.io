@@ -4,7 +4,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="同一组数据，Claude Opus 5.5 在线性坐标下读对了 94 个点中的 65 个。只把纵轴换成对数刻度，94 个点就全读对了。" />
+    <meta name="description" content="数据点重叠、样品名相似、单位标错，模型还能读准吗？有些看似精确的读数，其实是模型根据公式推算出来的。" />
     <title>多模态大模型读科学图表，难在哪里？ | Heyang Chen</title>
     <link rel="canonical" href="https://aioyouko.github.io/zh/figures-to-data/where-mllms-struggle-with-scientific-plots/" />
     <link rel="alternate" hreflang="en" href="https://aioyouko.github.io/figures-to-data/where-mllms-struggle-with-scientific-plots/" />
@@ -15,7 +15,7 @@
     <link rel="stylesheet" href="../../../assets/bench.css?v=20270101covers2" />
     <link rel="stylesheet" href="../../../assets/cation.css?v=20270101covers2" />
     <link rel="stylesheet" href="../../../assets/blog.css?v=20270101covers2" />
-    <link rel="stylesheet" href="../../../assets/reading-article.css?v=20270101covers2-axis1" />
+    <link rel="stylesheet" href="../../../assets/reading-article.css?v=20270101covers2-layout1" />
     <script>try{var t=localStorage.getItem("te-theme")||localStorage.getItem("tepb-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
   </head>
   <body class="blog-bench">
@@ -39,7 +39,7 @@
 <header class="blog-head">
   <p class="blog-crumb"><a href="../../../zh/blog/">博客</a><span aria-hidden="true">/</span><a href="../../../zh/figures-to-data/">用大模型构建数据库</a><span aria-hidden="true">/</span>从图表到数据库</p>
   <h1>多模态大模型读科学图表，难在哪里？</h1>
-  <p class="blog-dek">同一组数据，Claude Opus 5.5 在线性坐标下读对了 94 个点中的 65 个。只把纵轴换成对数刻度，94 个点就全读对了。</p>
+  <p class="blog-dek">数据点重叠、样品名相似、单位标错，模型还能读准吗？有些看似精确的读数，其实是模型根据公式推算出来的。</p>
   <p class="blog-meta">研究笔记 · 31 分钟 · 2026 年 12 月</p>
   <p class="blog-keywords"><span class="blog-tags"><a class="k-original-research" href="../../../zh/blog/#keyword-original-research">原创研究</a><a class="k-benchmark" href="../../../zh/blog/#keyword-benchmark">评测基准</a><a class="k-database" href="../../../zh/blog/#keyword-database">数据库构建</a><a class="k-units" href="../../../zh/blog/#keyword-units">单位错误</a></span></p>
 </header>
@@ -76,11 +76,11 @@
 <h2>1. 数据点重叠，怎么读？</h2>
 <p>读数之前，模型要先找到数据点。只看图片，模型得目测每个点的位置。如果能运行代码，它就可以先确定坐标轴刻度和数据点中心的像素坐标，再换算出对应的数值。<a href="https://arxiv.org/abs/2612.39387" target="_blank" rel="noopener">一项关于热电材料图表的研究</a>在第 3.3 节介绍了这种方法。第 4 节还展示了模型如何记录每个读数对应的像素位置，方便人工复核。</p>
 <p>几条曲线挤在一起，连找点都成了难题。以电导率 <var>σ</var> 为例，不同样品的电导率能相差 100 倍。纵轴用线性刻度时，电导率较低的几条曲线都挤在图的底部。换成对数刻度会怎样？</p>
-<div class="card ra-card" id="axis-comparison">
+<div class="card ra-card ra-comparison" id="axis-comparison">
   <div class="ax-intro">
     <div class="ax-tools">
       <h3 id="axT"></h3>
-      <select id="axSel" aria-label="模型"></select>
+      <select class="ra-model" id="axSel" aria-label="模型"></select>
       <span class="seg" id="axSeg" role="group" aria-label="纵轴刻度"></span>
     </div>
     <p class="sub" id="axDelta"></p>
@@ -91,7 +91,7 @@
     <div id="axPlot"></div>
     <div class="legend" id="axLegend"></div>
   </div>
-  <div class="ax-compare">
+  <div class="ra-compare">
     <h3 id="axModels">各模型的读数准确率</h3>
     <p class="sub">选择一个模型，查看它读出的数据点。</p>
     <div class="rows" id="axRows" role="group" aria-labelledby="axModels"></div>
@@ -101,7 +101,7 @@
 <p>用线性刻度时，Claude Opus 5.5 在 94 个点中读对了 65 个。换成对数刻度后，94 个点全对。实测值一个都没变，只是原本挤在一起的点拉开了距离。</p>
 <p>Claude Fable 5.1 对刻度更敏感，读对的点从 24 个增加到 83 个。GPT-6 Astra 在两种刻度下的表现都最好，分别读对了 88 个和 94 个。</p>
 <p>再看其余模型。下面两张表分别列出电导率和电阻率的读数准确率，用的都是这 94 个实测点。每个模型有四列结果，前两列是单图，后两列是多子图。</p>
-<p><b>电导率 <var>σ</var></b></p>
+<p class="ra-table-title"><b>电导率 <var>σ</var></b></p>
 <div class="ra-table" role="region" tabindex="0" aria-label="电导率读数准确率"><table>
 <thead><tr><th scope="col">模型</th><th scope="col" class=n>单图（线性）</th><th scope="col" class=n>单图（对数）</th><th scope="col" class=n>多子图（线性）</th><th scope="col" class=n>多子图（对数）</th></tr></thead><tbody>
 <tr><th scope="row">GPT-6.1 Sol</th><td class=n>90%</td><td class=n>100%</td><td class=n>70%</td><td class=n>98%</td></tr>
@@ -114,7 +114,7 @@
 <tr><th scope="row">Qwen 4 Max</th><td class=n>18%</td><td class=n>2%</td><td class=n>17%</td><td class=n>10%</td></tr>
 <tr><th scope="row">DeepSeek V4.1 Flash 1214</th><td class=n>26%</td><td class=n>15%</td><td class=n>7%</td><td class=n>10%</td></tr>
 <tr class="ra-sum"><th scope="row"><em>9 个模型的中位数</em></th><td class=n>52%</td><td class=n>98%</td><td class=n>50%</td><td class=n>73%</td></tr></tbody></table></div>
-<p><b>电阻率 <var>ρ</var></b></p>
+<p class="ra-table-title"><b>电阻率 <var>ρ</var></b></p>
 <div class="ra-table" role="region" tabindex="0" aria-label="电阻率读数准确率"><table>
 <thead><tr><th scope="col">模型</th><th scope="col" class=n>单图（线性）</th><th scope="col" class=n>单图（对数）</th><th scope="col" class=n>多子图（线性）</th><th scope="col" class=n>多子图（对数）</th></tr></thead><tbody>
 <tr><th scope="row">GPT-6.1 Sol</th><td class=n>94%</td><td class=n>100%</td><td class=n>71%</td><td class=n>99%</td></tr>
@@ -365,7 +365,7 @@ That satisfies verification trivially. Acceptable.</code></pre></div></div>
 <li><b>与计算值略有偏差，和实测值吻合。</b>这样的点靠近参考线，又保留了独立读图时常见的小误差。</li>
 </ul>
 <p>剩下一类点既偏离计算值，也没读对，通常就是普通的读数错误。下图用四种颜色区分这四种情况。</p>
-<div class="ra-table is-text" role="region" tabindex="0" aria-label="四种颜色的含义"><table>
+<div class="ra-table is-text ra-colors" role="region" tabindex="0" aria-label="四种颜色的含义"><table>
 <thead><tr><th scope="col">颜色</th><th scope="col">与 <var>y</var> = <var>x</var> 的偏差</th><th scope="col">返回的数值</th><th scope="col">可能的含义</th></tr></thead><tbody>
 <tr><td>蓝色</td><td>大于 0.1%</td><td>正确</td><td>很可能是从图中读出的</td></tr>
 <tr><td>灰色</td><td>大于 0.1%</td><td>错误</td><td>普通的读数错误</td></tr>
@@ -379,26 +379,46 @@ That satisfies verification trivially. Acceptable.</code></pre></div></div>
     <span class="k">return</span> <span class="s">"blue"</span> <span class="k">if</span> is_right <span class="k">else</span> <span class="s">"gray"</span></code></pre></div></div>
 <h3>三张子图只能做一次检验</h3>
 <p>三子图有两种组合。一种展示 <var>S</var>、<var>σ</var>（或 <var>ρ</var>）和 <var>PF</var>，可以核对 <var>PF</var>。另一种展示 <var>PF</var>、<var>κ</var><sub>tot</sub> 和 <var>zT</var>，可以核对 <var>zT</var>。</p>
-<div class="card ra-card" id="raCheck3">
-  <h3>三子图中，模型给出的值与计算值有多接近？</h3>
-  <p class="sub">每个点代表模型给出的一个数值。第一张图比较功率因子 <var>PF</var>，第二张图比较热电优值 <var>zT</var>。指向数据点可查看具体数值。</p>
-  <div class="ctl"><label>模型 <select data-ra-model></select></label></div>
-  <div class="ra-plots"></div>
-  <div class="legend"></div>
-  <p class="say" aria-live="polite"></p>
+<div class="card ra-card ra-comparison" id="raCheck3">
+  <div id="raFigure3">
+    <h3>三子图中，模型给出的值与计算值有多接近？</h3>
+    <p class="sub">每个点代表模型给出的一个数值。第一张图比较功率因子 <var>PF</var>，第二张图比较热电优值 <var>zT</var>。指向数据点可查看具体数值。</p>
+    <select class="ra-model" data-ra-model aria-label="模型"></select>
+    <div class="ra-plots">
+      <div class="ra-key">
+        <div class="legend"></div>
+        <p class="say" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+  <div class="ra-compare">
+    <h3 id="raModels3">与计算值几乎一致的点占比</h3>
+    <p class="sub">选择一个模型，两组散点图会同步更新。</p>
+    <div class="rows" role="group" aria-labelledby="raModels3"></div>
+  </div>
   <p class="note">使用简短提示词，推理强度为 <em>high</em>。图中单位标注均正确，其中 14 张用于核对 <var>PF</var>，5 张用于核对 <var>zT</var>。“几乎一致”指模型给出的值与计算值之间的相对偏差不超过 0.1%。</p>
 </div>
-<p>先看 DeepSeek。它给出的数值几乎都贴着 <var>y</var> = <var>x</var> 这条线，乍看之下表现很好。可仔细看颜色，<var>PF</var> 图中约一半的点是红色的，读对的点只占 17%。再从菜单中选 Claude Opus 5.5，散点分布更宽，大多数却是蓝色。<b>点越贴近参考线，读数未必越准。</b></p>
+<p>先看 DeepSeek。它给出的数值几乎都贴着 <var>y</var> = <var>x</var> 这条线，乍看之下表现很好。可仔细看颜色，<var>PF</var> 图中约一半的点是红色的，读对的点只占 17%。再切换到 Claude Opus 5.5，散点分布更宽，大多数却是蓝色。<b>点越贴近参考线，读数未必越准。</b></p>
 <h3>六张子图可以用两种方法核对 <var>zT</var></h3>
 <p>有了六张子图，模型可以先算出 <var>PF</var>，再用它算出 <var>zT</var>，也可以直接从 <var>S</var> 和 <var>σ</var> 算起。我把这两种算法都和模型给出的 <var>zT</var> 作了比较。再加上对 <var>PF</var> 的检验，一共得到三张散点图。</p>
 <p class="ra-eq"><var>zT</var> = <var>PF</var>·<var>T</var>/<var>κ</var><sub>tot</sub> = <var>S</var>²<var>σ</var><var>T</var>/<var>κ</var><sub>tot</sub></p>
-<div class="card ra-card" id="raCheck6">
-  <h3>六子图中，哪些数值最接近计算结果？</h3>
-  <p class="sub">第一张图核对 <var>PF</var>。后两张图核对 <var>zT</var>，分别用模型给出的 <var>PF</var> 和模型给出的 <var>S</var>、<var>σ</var> 计算。切换模型时，上下两组散点图会同步更新。</p>
-  <div class="ctl"><label>模型 <select data-ra-model></select></label></div>
-  <div class="ra-plots is-three"></div>
-  <div class="legend"></div>
-  <p class="say" aria-live="polite"></p>
+<div class="card ra-card ra-comparison" id="raCheck6">
+  <div id="raFigure6">
+    <h3>六子图中，哪些数值最接近计算结果？</h3>
+    <p class="sub">第一张图核对 <var>PF</var>。另外两张图核对 <var>zT</var>，分别用模型给出的 <var>PF</var> 和 <var>S</var>、<var>σ</var> 计算。</p>
+    <select class="ra-model" data-ra-model aria-label="模型"></select>
+    <div class="ra-plots is-three">
+      <div class="ra-key">
+        <div class="legend"></div>
+        <p class="say" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+  <div class="ra-compare">
+    <h3 id="raModels6">与计算值几乎一致的点占比</h3>
+    <p class="sub">选择一个模型，两组散点图会同步更新。</p>
+    <div class="rows" role="group" aria-labelledby="raModels6"></div>
+  </div>
   <p class="note">使用简短提示词，推理强度为 <em>high</em>。3 张图的单位标注均正确。</p>
 </div>
 <p>DeepSeek 给出的 <var>PF</var> 中，53% 与计算值几乎一致。换成 <var>zT</var>，按两种算法得到的比例分别只有 13% 和 14%。这提示我们，DeepSeek 可能更常用计算来代替 <var>PF</var> 的读数。</p>
@@ -440,7 +460,7 @@ That satisfies verification trivially. Acceptable.</code></pre></div></div>
     <script src="../../../assets/language.js?v=20270101covers2"></script>
     <script src="../../../assets/bench-zh.js?v=20270101covers2"></script>
     <script src="../../../assets/reading-article-data.js?v=20270101covers2"></script>
-    <script src="../../../assets/reading-article.js?v=20270101covers2-axis1"></script>
+    <script src="../../../assets/reading-article.js?v=20270101covers2-layout1"></script>
     <script src="../../../assets/cation.js?v=20270101covers2"></script>
   </body>
 </html>
